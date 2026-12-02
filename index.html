@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#fa1e4e">
+<link rel="manifest" href="./manifest.json">
+<title>LEETERM[WEB]™* · 1.33.007.77*_testphase-001[ALPHA] | LEETED™ R14 PRO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112.5,600..800;125,700..900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root,
+[data-theme="dark"] {
+  --bg: #060608;
+  --surface-1: #0e0e10;
+  --surface-2: #15151a;
+  --fg-1: #f6f6f7;
+  --fg-2: #c9c9d0;
+  --fg-3: #828290;
+  --accent: #fa1e4e;
+  --accent-ink: #fa1e4e;
+  --acc-rgb: 250, 30, 78;
+  --glow: 0 0 18px rgba(250, 30, 78, .5);
+  --ok: #00d084;
+  --warn: #ffb800;
+  --err: #ff3b5c;
+  --info: #55acee;
+  --pink: #ec4899;
+  --border-1: rgba(255, 255, 255, .10);
+  --border-2: rgba(250, 30, 78, .42);
+  --cut: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  --cut-s: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+}
+[data-theme="light"] {
+  --bg: #f6f6f7;
+  --surface-1: #ffffff;
+  --surface-2: #ececf1;
+  --fg-1: #0e0e10;
+  --fg-2: #2c2c35;
+  --fg-3: #646472;
+  --accent: #fa1e4e;
+  --accent-ink: #c80a36;
+  --acc-rgb: 200, 10, 54;
+  --glow: 0 0 14px rgba(250, 30, 78, .25);
+  --border-1: rgba(14, 14, 16, .14);
+  --border-2: rgba(200, 10, 54, .45);
+}
+[data-theme="matrix"] {
+  --bg: #060608;
+  --surface-1: #0e0e10;
+  --surface-2: #121510;
+  --fg-1: #f6f6f7;
+  --fg-2: #c9c9d0;
+  --fg-3: #7f9468;
+  --accent: #b6ff00;
+  --accent-ink: #b6ff00;
+  --acc-rgb: 182, 255, 0;
+  --glow: 0 0 22px rgba(182, 255, 0, .72), 0 0 4px rgba(230, 255, 90, .85);
+  --border-1: rgba(182, 255, 0, .18);
+  --border-2: rgba(182, 255, 0, .55);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  background: var(--bg);
+  color: var(--fg-1);
+  font-family: 'Inter', system-ui, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 12% 10%, rgba(var(--acc-rgb), .12), transparent 38%),
+    radial-gradient(circle at 88% 85%, rgba(var(--acc-rgb), .08), transparent 40%),
+    linear-gradient(rgba(255, 255, 255, .02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .02) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+  z-index: 0;
+}
+
+.mono { font-family: 'JetBrains Mono', monospace; }
+.lt-disp {
+  font-family: 'Archivo', sans-serif;
+  font-stretch: 125%;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+.lt-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+}
+.lt-eyebrow::before { content: "// "; opacity: .8; }
+
+.wrap { position: relative; z-index: 1; max-width: 1360px; margin: 0 auto; padding: 18px 20px 110px; }
+
+/* Header */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 18px;
+  background: color-mix(in srgb, var(--surface-1) 92%, transparent);
+  backdrop-filter: blur(12px);
+  clip-path: var(--cut);
+  box-shadow: inset 0 0 0 1px var(--border-1);
+  margin-bottom: 18px;
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  background: var(--surface-2);
+  clip-path: var(--cut-s);
+  box-shadow: inset 0 0 0 1px var(--border-2), var(--glow);
+}
+.brand-title { font-size: 20px; font-weight: 800; line-height: 1.05; }
+.brand-title sup {
+  font-size: 10px;
+  color: var(--accent-ink);
+  vertical-align: super;
+  margin-left: 2px;
+  letter-spacing: .08em;
+}
+.brand-sub { font-size: 11px; color: var(--fg-3); margin-top: 2px; }
+
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.lt-seg {
+  display: inline-flex;
+  background: var(--surface-2);
+  padding: 3px;
+  clip-path: var(--cut-s);
+  box-shadow: inset 0 0 0 1px var(--border-1);
+}
+.lt-seg button {
+  border: 0;
+  background: transparent;
+  color: var(--fg-2);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 6px 10px;
+  cursor: pointer;
+  clip-path: var(--cut-s);
+  transition: background .16s ease, color .16s ease;
+}
+.lt-seg button.on {
+  background: var(--accent);
+  color: #060608;
+  box-shadow: var(--glow);
+}
+
+.lt-btn {
+  position: relative;
+  overflow: hidden;
+  border: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  font-family: 'Archivo', sans-serif;
+  font-stretch: 112%;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  background: var(--surface-2);
+  color: var(--fg-1);
+  clip-path: var(--cut-s);
+  box-shadow: inset 0 0 0 1px var(--border-1);
+  transition: transform .12s ease, box-shadow .16s ease, background .16s ease;
+  text-decoration: none;
+}
+.lt-btn:hover { box-shadow: inset 0 0 0 1px var(--border-2); transform: translateY(-1px); }
+.lt-btn:active { transform: translateY(1px); }
+.lt-btn.pri { background: var(--accent); color: #060608; box-shadow: var(--glow); }
+.lt-btn.ok { background: color-mix(in srgb, var(--ok) 18%, var(--surface-2)); color: var(--ok); box-shadow: inset 0 0 0 1px rgba(0, 208, 132, .45); }
+
+/* Led status pill */
+.led-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 11px;
+  background: var(--surface-2);
+  clip-path: var(--cut-s);
+  box-shadow: inset 0 0 0 1px var(--border-1);
+  font-size: 11px;
+}
+.lt-led {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ok);
+  box-shadow: 0 0 10px var(--ok);
+}
+.lt-led.warn { background: var(--warn); box-shadow: 0 0 10px var(--warn); }
+
+/* Hero & Grid */
+.hero {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+@media (max-width: 980px) { .hero { grid-template-columns: 1fr; } }
+
+.card {
+  contain: content;
+  background: var(--surface-1);
+  clip-path: var(--cut);
+  box-shadow: inset 0 0 0 1px var(--border-1);
+  padding: 20px;
+}
+.card-accent { box-shadow: inset 0 0 0 1px var(--border-2); }
+
+.ver-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  margin-bottom: 12px;
+  background: rgba(var(--acc-rgb), .12);
+  box-shadow: inset 0 0 0 1px var(--border-2);
+  clip-path: var(--cut-s);
+  font-size: 11px;
+  color: var(--accent-ink);
+}
+.hero h1 { font-size: clamp(24px, 3vw, 36px); line-height: 1.08; margin-bottom: 10px; }
+.hero p { color: var(--fg-2); font-size: 13.5px; line-height: 1.55; margin-bottom: 16px; }
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+@media (max-width: 720px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.lt-tile {
+  background: var(--surface-2);
+  clip-path: var(--cut-s);
+  box-shadow: inset 0 0 0 1px var(--border-1);
+  padding: 12px;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.lt-tile:hover {
+  transform: perspective(600px) rotateX(3deg) translateY(-2px);
+  box-shadow: inset 0 0 0 1px var(--border-2);
+}
+.lt-tile b { display: block; font-size: 16px; color: var(--fg-1); margin-top: 4px; }
+.lt-tile span { font-size: 11px; color: var(--fg-3); }
+
+/* QR & Share */
+.share-tabs { display: flex; gap: 8px; margin: 12px 0; }
+.qr-box {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 12px;
+  background: var(--surface-2);
+  clip-path: var(--cut-s);
+  box-shadow: inset 0 0 0 1px var(--border-1);
+}
+.qr-svg-wrap {
+  width: 128px;
+  height: 128px;
+  flex-shrink: 0;
+  background: #ffffff;
+  padding: 6px;
+  clip-path: var(--cut-s);
+}
+.qr-meta { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.url-chip {
+  font-size: 11px;
+  color: var(--fg-1);
+  background: var(--bg);
+  padding: 6px 8px;
+  box-shadow: inset 0 0 0 1px var(--border-1);
+  word-break: break-all;
+}
+
+/* Main Workspace Tabs & Explorer */
+.grid-2 { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; margin-bottom: 18px; }
+@media (max-width: 980px) { .grid-2 { grid-template-columns: 1fr; } }
+
+.filter-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 12px 0; }
+.search-in {
+  flex: 1;
+  min-width: 190px;
+  background: var(--surface-2);
+  color: var(--fg-1);
+  border: 0;
+  padding: 9px 12px;
+  clip-path: var(--cut-s);
+  box-shadow: inset 0 0 0 1px var(--border-1);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  outline: none;
+}
+.search-in:focus { box-shadow: inset 0 0 0 1px var(--border-2); }
+
+.rows { display: grid; gap: 8px; max-height: 440px; overflow-y: auto; padding-right: 4px; }
+.row-item {
+  contain: content;
+  display: grid;
+  grid-template-columns: 92px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--surface-2);
+  clip-path: var(--cut-s);
+  box-shadow: inset 0 0 0 1px var(--border-1);
+}
+.row-cat {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 4px 7px;
+  text-align: center;
+  background: rgba(var(--acc-rgb), .14);
+  color: var(--accent-ink);
+  clip-path: var(--cut-s);
+}
+.row-desc { font-size: 12px; color: var(--fg-2); margin-top: 2px; }
+.row-val { font-size: 11px; color: var(--ok); text-align: right; white-space: nowrap; }
+
+/* Settings List & Nano Install */
+.kv-list { display: grid; gap: 8px; margin-top: 12px; }
+.kv {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 12px;
+  background: var(--surface-2);
+  clip-path: var(--cut-s);
+  box-shadow: inset 0 0 0 1px var(--border-1);
+  font-size: 12px;
+}
+.kv span:first-child { color: var(--fg-3); }
+.kv span:last-child { color: var(--fg-1); font-weight: 600; text-align: right; }
+
+.install-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+@media (max-width: 900px) { .install-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 540px) { .install-grid { grid-template-columns: 1fr; } }
+
+.code-cmd {
+  margin-top: 8px;
+  padding: 8px 10px;
+  background: var(--bg);
+  font-size: 11px;
+  color: var(--ok);
+  box-shadow: inset 0 0 0 1px var(--border-1);
+  word-break: break-all;
+}
+
+/* Ticker */
+.lt-ticker {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 30px;
+  padding: 0 14px;
+  background: var(--surface-1);
+  border-top: 1px solid var(--border-1);
+  font-size: 11px;
+}
+.lt-ticker .tag {
+  background: var(--accent);
+  color: #060608;
+  padding: 2px 7px;
+  font-weight: 800;
+  clip-path: var(--cut-s);
+}
+.lt-ticker .run { color: var(--fg-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Hamburger Drawer */
+.ham-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, .62);
+  backdrop-filter: blur(4px);
+  z-index: 70;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease;
+}
+.ham-backdrop.open { opacity: 1; pointer-events: auto; }
+.ham-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(360px, 92vw);
+  z-index: 75;
+  background: var(--surface-1);
+  box-shadow: inset 1px 0 0 var(--border-2), -12px 0 36px rgba(0, 0, 0, .65);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transform: translateX(104%);
+  transition: transform .22s cubic-bezier(.22, 1, .36, 1);
+  overflow-y: auto;
+}
+.ham-drawer.open { transform: translateX(0); }
+.ham-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid var(--border-1); }
+.ham-group { display: flex; flex-direction: column; gap: 7px; }
+.ham-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+  padding: 10px 12px;
+  background: var(--surface-2);
+  color: var(--fg-1);
+  text-decoration: none;
+  clip-path: var(--cut-s);
+  box-shadow: inset 0 0 0 1px var(--border-1);
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: box-shadow .15s ease, transform .12s ease;
+}
+.ham-item:hover { box-shadow: inset 0 0 0 1px var(--border-2); transform: translateX(-2px); }
+.ham-item small { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--accent-ink); }
+.ham-bottom { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border-1); }
+.site-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-top: 8px; }
+
+/* ESC Slide-Up Web Terminal */
+.term-drawer {
+  position: fixed;
+  left: 50%;
+  bottom: 30px;
+  width: min(1040px, 96vw);
+  z-index: 65;
+  background: color-mix(in srgb, var(--surface-1) 96%, #000);
+  clip-path: var(--cut);
+  box-shadow: inset 0 0 0 1px var(--border-2), 0 -10px 40px rgba(0, 0, 0, .75);
+  transform: translate(-50%, calc(100% + 44px));
+  transition: transform .24s cubic-bezier(.22, 1, .36, 1);
+  display: flex;
+  flex-direction: column;
+}
+.term-drawer.open { transform: translate(-50%, 0); }
+.term-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border-1);
+}
+.term-log {
+  height: 230px;
+  overflow-y: auto;
+  padding: 12px 14px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--fg-2);
+}
+.term-log .ok { color: var(--ok); }
+.term-log .acc { color: var(--accent-ink); }
+.term-form { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-top: 1px solid var(--border-1); background: var(--bg); }
+.term-form input {
+  flex: 1;
+  background: transparent;
+  border: 0;
+  outline: none;
+  color: var(--fg-1);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px;
+}
+
+/* Bottom-Edge Hover DuckDB Search Bar (auto-hide 2000ms on mouse leave) */
+.duck-hover-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 36px;
+  width: min(720px, 94vw);
+  z-index: 68;
+  background: color-mix(in srgb, var(--surface-1) 96%, #000);
+  clip-path: var(--cut);
+  box-shadow: inset 0 0 0 1px var(--border-2), var(--glow);
+  padding: 10px 12px;
+  transform: translate(-50%, calc(100% + 48px));
+  opacity: 0;
+  pointer-events: none;
+  transition: transform .22s ease, opacity .22s ease;
+}
+.duck-hover-bar.visible {
+  transform: translate(-50%, 0);
+  opacity: 1;
+  pointer-events: auto;
+}
+.duck-results {
+  max-height: 210px;
+  overflow-y: auto;
+  display: grid;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.duck-results:empty { display: none; }
+.duck-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 9px;
+  background: var(--surface-2);
+  font-size: 11px;
+  box-shadow: inset 0 0 0 1px var(--border-1);
+}
+.duck-input-row { display: flex; align-items: center; gap: 8px; }
+.duck-input-row input {
+  flex: 1;
+  background: var(--surface-2);
+  color: var(--fg-1);
+  border: 0;
+  padding: 8px 11px;
+  clip-path: var(--cut-s);
+  box-shadow: inset 0 0 0 1px var(--border-1);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  outline: none;
+}
+
+.toast-box { position: fixed; top: 72px; right: 20px; z-index: 90; display: grid; gap: 8px; }
+.lt-toast {
+  background: var(--surface-1);
+  clip-path: var(--cut-s);
+  box-shadow: inset 0 0 0 1px var(--border-2), var(--glow);
+  padding: 10px 14px;
+  font-size: 12px;
+  max-width: 340px;
+}
+</style>
+</head>
+<body>
+<div class="toast-box" id="toastBox"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+        <polygon points="3,3 21,3 21,21 3,21" stroke="currentColor" stroke-width="1.6" opacity=".35"/>
+        <path d="M6 6h4v8h8v4H6z" fill="var(--accent)"/>
+      </svg>
+    </div>
+    <div>
+      <div class="brand-title lt-disp">LEETERM[WEB]<sup>tm*</sup></div>
+      <div class="brand-sub mono" id="brandSub">1.33.007.77*_testphase-001[ALPHA] · Jan 2027 → 1.33.007.77*</div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <div class="led-pill mono">
+      <span class="lt-led" id="apiLed"></span>
+      <span id="apiStatusTxt">PORT 1337 · CONNECTING</span>
+    </div>
+
+    <div class="lt-seg" role="group" aria-label="Theme">
+      <button type="button" class="on" data-theme-btn="dark">Dunkel</button>
+      <button type="button" data-theme-btn="light">Hell</button>
+      <button type="button" data-theme-btn="matrix">Matrix</button>
+    </div>
+
+    <div class="lt-seg" role="group" aria-label="Language">
+      <button type="button" class="on" data-lang-btn="de">DE</button>
+      <button type="button" data-lang-btn="en">EN</button>
+    </div>
+
+    <button type="button" class="lt-btn" id="btnToggleTerm">ESC · Terminal</button>
+    <a class="lt-btn ok" href="./taktik.html" id="topTaktikLink">Taktik-Board</a>
+    <button type="button" class="lt-btn pri" id="btnHamOpen" aria-label="Menu">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><rect y="2" width="16" height="2"/><rect y="7" width="16" height="2"/><rect y="12" width="16" height="2"/></svg>
+      <span>Menue</span>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="card card-accent">
+      <div class="ver-banner mono">
+        <span>◆ ALPHA TESTPHASE</span>
+        <span>·</span>
+        <span>1.33.007.77*_testphase-001[ALPHA]</span>
+        <span>→</span>
+        <span>JAN 2027 PUBLIC: 1.33.007.77*</span>
+      </div>
+      <h1 class="lt-disp" id="heroTitle">PRO-GAMING KERNEL · CONFIG · DUCKDB TERMINAL</h1>
+      <p id="heroDesc">
+        Echtzeit-Telemetrie fuer Partner, Investoren und Pro-Teams: Source 2 R14 PRO Sub-Tick Config-Matrix (0.00ms SDL), kalibrierte Netzwerk-Pipeline (MTU 1460 / VPN 1420 · Live-TTL), Reflex/Kontrast-Profile und interaktive DuckDB-Analyse ueber Tablet, Smartphone oder Desktop.
+      </p>
+      <div class="kpi-grid">
+        <div class="lt-tile">
+          <span class="mono">SUB-TICK SDL</span>
+          <b class="mono">0.00 ms</b>
+          <span id="kpiCfg">22 R14 Core Files</span>
+        </div>
+        <div class="lt-tile">
+          <span class="mono">NETZWERK / MTU</span>
+          <b class="mono" id="kpiNet">1460 / 1420</b>
+          <span id="kpiTtl">TTL Auto · Rate 98304</span>
+        </div>
+        <div class="lt-tile">
+          <span class="mono">VIDEO / LATENZ</span>
+          <b class="mono" id="kpiVideo">999 Hz · Reflex 1</b>
+          <span id="kpiContrast">Kontrast 0 · LEETED</span>
+        </div>
+        <div class="lt-tile">
+          <span class="mono">GAME MODE</span>
+          <b class="mono" id="kpiGm">STANDBY</b>
+          <span>Whitelist-Schutz</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="lt-eyebrow">TABLET &amp; SMARTPHONE ACCESS</div>
+      <h2 class="lt-disp" style="font-size:18px;margin-top:6px;">LINK SENDEN · QR-CODE</h2>
+      <p style="font-size:12px;color:var(--fg-2);margin-top:4px;">
+        Waehle zwischen direktem Kopier-Link oder sofortigem QR-Scan fuer Tablet/Mobile (oeffnet LEETED NANO Landing &amp; Live-Systemstatus).
+      </p>
+      <div class="share-tabs lt-seg" style="width:100%;">
+        <button type="button" class="on" data-share="lan" style="flex:1;">LAN Tablet (:1337)</button>
+        <button type="button" data-share="local" style="flex:1;">Localhost</button>
+        <button type="button" data-share="web" style="flex:1;">GitHub Pages</button>
+      </div>
+      <div class="qr-box">
+        <div class="qr-svg-wrap" id="qrSvgWrap"></div>
+        <div class="qr-meta">
+          <span class="mono" style="font-size:10px;color:var(--fg-3);">AKTIVE ZIEL-URL</span>
+          <div class="url-chip mono" id="shareUrlText">http://192.168.2.69:1337</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="lt-btn pri" id="btnCopyShare">Link kopieren</button>
+            <button type="button" class="lt-btn" id="btnOpenShare">Oeffnen</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid-2">
+    <div class="card">
+      <div class="lt-eyebrow">R14 PRO &amp; DUCKDB CATALOG EXPLORER</div>
+      <h2 class="lt-disp" style="font-size:18px;margin-top:6px;">INGAME CONFIG · BINDS · SYSTEMWERTE</h2>
+      <div class="filter-bar">
+        <div class="lt-seg" id="catSeg">
+          <button type="button" class="on" data-cat="ALL">ALL</button>
+          <button type="button" data-cat="CFG">CFG</button>
+          <button type="button" data-cat="GPU">GPU</button>
+          <button type="button" data-cat="NET">NET</button>
+          <button type="button" data-cat="KERNEL">KERNEL</button>
+        </div>
+        <input type="text" class="search-in" id="mainSearchInput" placeholder="Filter (z.B. jump, reflex, mtu, faceit)...">
+      </div>
+      <div class="rows" id="catalogRows"></div>
+    </div>
+
+    <div class="card">
+      <div class="lt-eyebrow">LIVE SYSTEM &amp; CS2 ENGINE STATE</div>
+      <h2 class="lt-disp" style="font-size:18px;margin-top:6px;">AKTIVE PARAMETER &amp; PROFIL-VAULT</h2>
+      <div class="kv-list" id="liveKvList"></div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;">
+        <button type="button" class="lt-btn pri" data-action="cs2_clean">Clean &amp; CS2 Start (730)</button>
+        <button type="button" class="lt-btn" data-action="discord_pip">Discord PiP</button>
+        <button type="button" class="lt-btn" data-action="teamspeak">TeamSpeak 3</button>
+        <button type="button" class="lt-btn" data-action="server_picker">Server Picker</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="lt-eyebrow">DISTRIBUTION &amp; INSTALLATION</div>
+    <h2 class="lt-disp" style="font-size:18px;margin-top:6px;">LEETED NANO APP · APK · NPM · GIT · APP STORE FALLBACK</h2>
+    <div class="install-grid">
+      <div class="lt-tile">
+        <span class="mono">01 · ANDROID / TABLET APK-PWA</span>
+        <b class="lt-disp">LEETED NANO APP</b>
+        <div class="code-cmd mono">Chrome Menue → App installieren</div>
+      </div>
+      <div class="lt-tile">
+        <span class="mono">02 · NPM GLOBAL CLI</span>
+        <b class="lt-disp">NPM PACKAGE</b>
+        <div class="code-cmd mono">npm i -g git+https://github.com/7IKED/LEETERM-WEB-TM.git</div>
+      </div>
+      <div class="lt-tile">
+        <span class="mono">03 · GIT / DMC CLONE</span>
+        <b class="lt-disp">SOURCE REPOSITORY</b>
+        <div class="code-cmd mono">git clone https://github.com/7IKED/LEETERM-WEB-TM.git</div>
+      </div>
+      <div class="lt-tile">
+        <span class="mono">04 · FALLBACK / RELEASES</span>
+        <b class="lt-disp">GITHUB APP STORE</b>
+        <div class="code-cmd mono">github.com/7IKED/LEETERM-WEB-TM</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Bottom-Edge Hover DuckDB Search Bar -->
+<div class="duck-hover-bar" id="duckHoverBar" aria-label="DuckDB Hover Suche">
+  <div class="duck-results" id="duckResults"></div>
+  <div class="duck-input-row">
+    <span class="lt-eyebrow" style="white-space:nowrap;">DUCKDB</span>
+    <input type="text" id="duckHoverInput" placeholder="Suche in DuckDB (z.B. reflex, WHERE cat='CFG', mtu, faceit)...">
+    <span class="mono" style="font-size:10px;color:var(--fg-3);" id="duckStatTxt">BEREIT</span>
+  </div>
+</div>
+
+<!-- ESC Slide-Up Web-Terminal -->
+<section class="term-drawer" id="leetermDrawer" aria-label="LEETERM Web Terminal">
+  <div class="term-bar">
+    <span class="mono" style="font-size:11px;color:var(--accent-ink);">LEETERM[WEB]™* CONSOLE · DRUECKE [ESC] ZUM SCHLIESSEN · 'help' FUER BEFEHLE</span>
+    <button type="button" class="lt-btn" id="btnCloseTerm" style="padding:4px 10px;">× Close</button>
+  </div>
+  <div class="term-log" id="termLog"></div>
+  <form class="term-form" id="termForm">
+    <span class="mono" style="color:var(--accent-ink);">root@leeterm:~$</span>
+    <input type="text" id="termInput" autocomplete="off" spellcheck="false" placeholder="help | status | binds | duck reflex | taktik | gamemode on">
+    <button type="submit" class="lt-btn pri" style="padding:5px 12px;">RUN</button>
+  </form>
+</section>
+
+<!-- Hamburger Menu Drawer -->
+<div class="ham-backdrop" id="hamBackdrop"></div>
+<aside class="ham-drawer" id="hamDrawer" aria-label="Hamburger Menue">
+  <div class="ham-head">
+    <div>
+      <div class="lt-disp" style="font-size:16px;">LEETERM[WEB]<sup>tm*</sup></div>
+      <div class="mono" style="font-size:10px;color:var(--fg-3);">NAVIGATION &amp; PRO TOOLS</div>
+    </div>
+    <button type="button" class="lt-btn" id="btnHamClose">×</button>
+  </div>
+
+  <div class="ham-group">
+    <div class="lt-eyebrow">PRO TOOLS &amp; STEUERUNG</div>
+    <a class="ham-item" href="./taktik.html">
+      <span>Taktik-Board (7 Maps · Canvas · setpos)</span>
+      <small>→ OPEN</small>
+    </a>
+    <button type="button" class="ham-item" data-action="discord_pip">
+      <span>Discord PiP WebApp</span>
+      <small>→ PIP</small>
+    </button>
+    <button type="button" class="ham-item" data-action="teamspeak">
+      <span>TeamSpeak 3 Client</span>
+      <small>→ START/INST</small>
+    </button>
+    <button type="button" class="ham-item" data-action="server_picker">
+      <span>CS2 Server Picker</span>
+      <small>→ LAUNCH</small>
+    </button>
+    <button type="button" class="ham-item" id="hamGameModeBtn">
+      <span>GAME MODE Aktivieren (Explorer Kill)</span>
+      <small>→ BOOST</small>
+    </button>
+    <button type="button" class="ham-item" data-action="cs2_clean">
+      <span>Clean &amp; CS2 Start (App 730)</span>
+      <small>→ PLAY</small>
+    </button>
+  </div>
+
+  <div class="ham-bottom">
+    <div class="lt-eyebrow">PRO WEBSITES · DIRECT LINKS</div>
+    <div class="site-links">
+      <a class="ham-item" href="https://leetify.com" target="_blank" rel="noopener"><span>Leetify</span><small>↗</small></a>
+      <a class="ham-item" href="https://scope.gg" target="_blank" rel="noopener"><span>Scope.gg</span><small>↗</small></a>
+      <a class="ham-item" href="https://stratbook.pro" target="_blank" rel="noopener"><span>Stratbook</span><small>↗</small></a>
+      <a class="ham-item" href="https://www.hltv.org" target="_blank" rel="noopener"><span>HLTV.org</span><small>↗</small></a>
+      <a class="ham-item" href="https://www.faceit.com" target="_blank" rel="noopener"><span>FACEIT</span><small>↗</small></a>
+      <a class="ham-item" href="https://csstats.gg" target="_blank" rel="noopener"><span>CSStats.gg</span><small>↗</small></a>
+      <a class="ham-item" href="https://allstar.gg" target="_blank" rel="noopener" style="grid-column:span 2;"><span>Allstar.gg · CS2 Clips &amp; Highlights</span><small>↗</small></a>
+    </div>
+  </div>
+</aside>
+
+<footer class="lt-ticker mono">
+  <span class="tag">LEETED LIVE</span>
+  <span class="run" id="tickerTxt">◆ LEETERM[WEB]™* 1.33.007.77*_testphase-001[ALPHA] · DRUECKE [ESC] FUER WEB-TERMINAL · MAUS AN UNTEREN RAND FUER DUCKDB-SUCHE · [MENU] FUER TAKTIK-BOARD &amp; PRO-LINKS</span>
+</footer>
+
+<script>
+(() => {
+  'use strict';
+
+  const FALLBACK_CATALOG = [
+    { id: 'CFG-00', cat: 'CFG', key: 'fps_max', val: '999', unit: 'Hz/FPS', tier: 'PRO', desc: 'Unbegrenzter Frame-Limiter 999 als LEETED Standard (+fps_max 999 & -freq 999).' },
+    { id: 'CFG-01', cat: 'CFG', key: 'sensitivity / y_scale', val: '0.33 / 1.5', unit: 'Ratio', tier: 'R14', desc: 'R14 Linear-Skala: X=0.33 (ATTAX 1:1), Y-Scale permanent auf 1.5 gelockt.' },
+    { id: 'CFG-02', cat: 'CFG', key: 'EINFG (INS)', val: '+r14_ins_refresh', unit: 'Bind', tier: 'R14', desc: 'Laedt exec valve.rc neu und haelt die ASCII-Tastenbelegung offen bis Loslassen.' },
+    { id: 'CFG-03', cat: 'CFG', key: 'POS1 (HOME)', val: '+r14_pos1_faceit', unit: 'Bind', tier: 'R14', desc: '-faceit Darstellung (echte Namen, Spielerfotos, Farbenrand) + Scoreboard + callvote.' },
+    { id: 'CFG-04', cat: 'CFG', key: 'Taste H / ALT+H', val: 'Viewmodel / HUD-Farbe', unit: 'Bind', tier: 'R14', desc: 'H wechselt Viewmodel (User -> Proview -> Trillview); ALT+H schaltet HUD-Farbe.' },
+    { id: 'CFG-05', cat: 'CFG', key: 'Taste 3 / 4 + Wheel', val: '+r14_nade3 / +r14_nade4', unit: 'Bind', tier: 'R14', desc: '3 = Non-Damage (Flash/Smoke/Decoy); 4 = Damage (HE/Molo Fix); Halten + Scroll = Cycle.' },
+    { id: 'CFG-06', cat: 'CFG', key: 'Taste R / MWheelUp', val: '+r14_reload_radar / +mwup_reload', unit: 'Bind', tier: 'R14', desc: 'R halten = lautloses Reload + +radarzoom; MWheelUp = Reload mit Waffe in der Hand.' },
+    { id: 'CFG-07', cat: 'CFG', key: 'CAPSLOCK + Wheel / G', val: '+dropbomb / +r14_g', unit: 'Bind', tier: 'R14', desc: 'CAPS halten + Wheel wirft einzelne Granaten; CAPS+G/ALT+CAPS = Waffe droppen; G/SPACE+G = Graffiti.' },
+    { id: 'CFG-08', cat: 'CFG', key: 'ALT+B / B+SPACE', val: 'Jump-Mode / Swap', unit: 'Bind', tier: 'R14', desc: 'ALT+B: Silent Stand-Jump / Duck-Jump / Wheel-Only; B+SPACE tauscht SPACE & B live mit Popup.' },
+    { id: 'CFG-09', cat: 'CFG', key: 'SPACE+SHIFT+CTRL', val: 'Sneak Toggle Lock', unit: 'Bind', tier: 'R14', desc: 'Schleichen einrasten im Lauf; automatischer Reset bei Schuss, SPACE-Release oder SHIFT.' },
+    { id: 'CFG-10', cat: 'CFG', key: 'Taste T / Q+E / ALT+Q/E', val: 'r14_hand_toggle / Pistol', unit: 'Bind', tier: 'R14', desc: 'T tauscht Waffenhand + Wechselseite dauerhaft; ALT+Q/E Anti-Interrupt; Q+E sofort Pistole.' },
+    { id: 'CFG-11', cat: 'CFG', key: 'ALT+V', val: 'clutch_mode_toggle', unit: 'Bind', tier: 'R14', desc: 'Nativer CS2 Voice-Clutch Fix ohne legacy -voice_key Reset.' },
+    { id: 'CFG-12', cat: 'PRIVACY', key: 'cl_crosshair_friendly_warning', val: '0', unit: 'Convar', tier: 'LOCK', desc: 'Deaktiviert Fadenkreuz-Warnung auf Mitspielern/Freunden; cl_show_observer_crosshair 0.' },
+    { id: 'CFG-13', cat: 'AUDIO', key: 'snd_mute_losefocus', val: 'false', unit: 'Convar', tier: 'LOCK', desc: 'Ton bleibt aktiv wenn CS2 minimiert oder fokusslos ist.' },
+    { id: 'GPU-01', cat: 'GPU', key: 'NVIDIA Reflex (r_low_latency)', val: '0 / 1 / 2', unit: 'Dropdown', tier: 'SYS', desc: '0=AUS (CPU-Limit), 1=EIN (Standard niedrigste Latenz), 2=EIN+BOOST.' },
+    { id: 'GPU-02', cat: 'GPU', key: 'Spielerkontrast (r_player_visibility_mode)', val: '0 / 1', unit: 'Dropdown', tier: 'SYS', desc: '0=AUS (klare Kanten auf Distanz), 1=EIN (Kontrast-Halo in dunklen Ecken).' },
+    { id: 'NET-01', cat: 'NET', key: 'TCP-Optimizer 1:1 & MTU', val: 'Eth=1460 · VPN=1420', unit: 'Bytes', tier: 'SYS', desc: 'CTCP CongestionProvider=5, AutoTuning=3, ECN=1, TcpAckFrequency=1, TCPNoDelay=1.' },
+    { id: 'KRN-01', cat: 'KERNEL', key: 'NtSetTimerResolution + Standby Purge', val: '0.50 ms', unit: 'NT-Syscall', tier: 'PRO', desc: 'NT-Kernel Timer Lock + NtSetSystemInformation Standby-List Purge.' }
+  ];
+
+  const state = {
+    theme: localStorage.getItem('leeterm_theme') || 'dark',
+    lang: localStorage.getItem('leeterm_lang') || 'de',
+    cat: 'ALL',
+    search: '',
+    shareMode: 'lan',
+    urls: {
+      lan: 'http://192.168.2.69:1337',
+      local: 'http://127.0.0.1:1337',
+      web: 'https://7iked.github.io/LEETERM-WEB-TM/'
+    },
+    status: null,
+    catalog: FALLBACK_CATALOG,
+    online: false
+  };
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function toast(msg) {
+    const box = document.getElementById('toastBox');
+    const el = document.createElement('div');
+    el.className = 'lt-toast mono';
+    el.textContent = msg;
+    box.appendChild(el);
+    setTimeout(() => { el.remove(); }, 2800);
+  }
+
+  // Minimal deterministic ISO 18004 QR Code SVG Generator (supports byte-mode up to v4-L ~78 bytes cleanly)
+  const QR = (() => {
+    const EXP = new Uint8Array(512);
+    const LOG = new Uint8Array(256);
+    let x = 1;
+    for (let i = 0; i < 255; i++) {
+      EXP[i] = x;
+      LOG[x] = i;
+      x <<= 1;
+      if (x & 0x100) x ^= 0x11d;
+    }
+    for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+
+    function gfMul(a, b) { return a && b ? EXP[LOG[a] + LOG[b]] : 0; }
+    function rsGenPoly(deg) {
+      let poly = [1];
+      for (let i = 0; i < deg; i++) {
+        const next = new Array(poly.length + 1).fill(0);
+        for (let j = 0; j < poly.length; j++) {
+          next[j] ^= poly[j];
+          next[j + 1] ^= gfMul(poly[j], EXP[i]);
+        }
+        poly = next;
+      }
+      return poly;
+    }
+    function rsRemainder(data, ecLen) {
+      const gen = rsGenPoly(ecLen);
+      const res = data.slice().concat(new Array(ecLen).fill(0));
+      for (let i = 0; i < data.length; i++) {
+        const factor = res[i];
+        if (factor) {
+          for (let j = 0; j < gen.length; j++) {
+            res[i + j] ^= gfMul(gen[j], factor);
+          }
+        }
+      }
+      return res.slice(data.length);
+    }
+
+    const VERSIONS = [
+      null,
+      { size: 21, total: 26, data: 19, ec: 7, align: [] },
+      { size: 25, total: 44, data: 34, ec: 10, align: [6, 18] },
+      { size: 29, total: 70, data: 55, ec: 15, align: [6, 22] },
+      { size: 33, total: 100, data: 80, ec: 20, align: [6, 26] },
+      { size: 37, total: 134, data: 108, ec: 26, align: [6, 30] }
+    ];
+
+    function encode(text) {
+      const bytes = Array.from(new TextEncoder().encode(text));
+      let ver = 2;
+      while (ver <= 5 && bytes.length + 2 > VERSIONS[ver].data) ver++;
+      if (ver > 5) ver = 5;
+      const spec = VERSIONS[ver];
+      const bits = [];
+      const pushBits = (val, len) => {
+        for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
+      };
+      pushBits(0b0100, 4);
+      pushBits(Math.min(bytes.length, spec.data - 2), 8);
+      for (let i = 0; i < Math.min(bytes.length, spec.data - 2); i++) pushBits(bytes[i], 8);
+      for (let i = 0; i < 4 && bits.length < spec.data * 8; i++) bits.push(0);
+      while (bits.length % 8 !== 0) bits.push(0);
+      const cw = [];
+      for (let i = 0; i < bits.length; i += 8) {
+        let b = 0;
+        for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
+        cw.push(b);
+      }
+      const pads = [0xec, 0x11];
+      let pi = 0;
+      while (cw.length < spec.data) { cw.push(pads[pi & 1]); pi++; }
+      const full = cw.concat(rsRemainder(cw, spec.ec));
+
+      const N = spec.size;
+      const m = Array.from({ length: N }, () => new Int8Array(N).fill(-1));
+      const func = Array.from({ length: N }, () => new Uint8Array(N));
+
+      function drawFinder(r0, c0) {
+        for (let dr = -1; dr <= 7; dr++) {
+          for (let dc = -1; dc <= 7; dc++) {
+            const r = r0 + dr, c = c0 + dc;
+            if (r < 0 || r >= N || c < 0 || c >= N) continue;
+            const on = (dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6) &&
+              (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4));
+            m[r][c] = on ? 1 : 0;
+            func[r][c] = 1;
+          }
+        }
+      }
+      drawFinder(0, 0);
+      drawFinder(0, N - 7);
+      drawFinder(N - 7, 0);
+
+      for (let i = 8; i < N - 8; i++) {
+        m[6][i] = (i % 2 === 0) ? 1 : 0; func[6][i] = 1;
+        m[i][6] = (i % 2 === 0) ? 1 : 0; func[i][6] = 1;
+      }
+      m[N - 8][8] = 1; func[N - 8][8] = 1;
+
+      if (spec.align.length >= 2) {
+        const ar = spec.align[1], ac = spec.align[1];
+        for (let dr = -2; dr <= 2; dr++) {
+          for (let dc = -2; dc <= 2; dc++) {
+            const on = Math.abs(dr) === 2 || Math.abs(dc) === 2 || (dr === 0 && dc === 0);
+            m[ar + dr][ac + dc] = on ? 1 : 0;
+            func[ar + dr][ac + dc] = 1;
+          }
+        }
+      }
+
+      for (let i = 0; i <= 8; i++) {
+        if (i !== 6) {
+          if (!func[8][i]) { m[8][i] = 0; func[8][i] = 1; }
+          if (!func[i][8]) { m[i][8] = 0; func[i][8] = 1; }
+        }
+        if (i < 8) {
+          if (!func[8][N - 1 - i]) { m[8][N - 1 - i] = 0; func[8][N - 1 - i] = 1; }
+          if (!func[N - 1 - i][8]) { m[N - 1 - i][8] = 0; func[N - 1 - i][8] = 1; }
+        }
+      }
+
+      const bitStream = [];
+      for (const b of full) for (let i = 7; i >= 0; i--) bitStream.push((b >> i) & 1);
+      let bi = 0;
+      let up = true;
+      for (let col = N - 1; col >= 1; col -= 2) {
+        if (col === 6) col--;
+        for (let step = 0; step < N; step++) {
+          const r = up ? (N - 1 - step) : step;
+          for (let dx = 0; dx < 2; dx++) {
+            const c = col - dx;
+            if (!func[r][c]) {
+              const bit = bi < bitStream.length ? bitStream[bi++] : 0;
+              const mask = ((r + c) % 2 === 0) ? 1 : 0;
+              m[r][c] = bit ^ mask;
+            }
+          }
+        }
+        up = !up;
+      }
+
+      // Format info for EC level L (01) + Mask 0 (000) -> 01000 with BCH = 0x77C4 -> XOR 0x5412? Standard L-Mask0 = 111011111000100
+      const fmtBits = [1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0];
+      for (let i = 0; i <= 5; i++) { m[8][i] = fmtBits[i]; m[N - 1 - i][8] = fmtBits[i]; }
+      m[8][7] = fmtBits[6]; m[8][8] = fmtBits[7]; m[7][8] = fmtBits[8];
+      m[N - 7][8] = fmtBits[6];
+      for (let i = 9; i < 15; i++) {
+        m[14 - i][8] = fmtBits[i];
+        m[8][N - 15 + i] = fmtBits[i];
+      }
+      m[N - 8][8] = 1;
+      return { size: N, grid: m };
+    }
+
+    function toSvg(url) {
+      const qr = encode(url);
+      const q = 2;
+      const tot = qr.size + q * 2;
+      let d = '';
+      for (let r = 0; r < qr.size; r++) {
+        for (let c = 0; c < qr.size; c++) {
+          if (qr.grid[r][c] === 1) d += `M${c + q},${r + q}h1v1h-1z`;
+        }
+      }
+      return `<svg viewBox="0 0 ${tot} ${tot}" width="100%" height="100%" shape-rendering="crispEdges"><rect width="${tot}" height="${tot}" fill="#ffffff"/><path d="${d}" fill="#060608"/></svg>`;
+    }
+
+    return { toSvg };
+  })();
+
+  function setTheme(theme) {
+    state.theme = theme;
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('leeterm_theme', theme);
+    document.querySelectorAll('[data-theme-btn]').forEach((b) => {
+      b.classList.toggle('on', b.getAttribute('data-theme-btn') === theme);
+    });
+  }
+
+  function setLang(lang) {
+    state.lang = lang;
+    localStorage.setItem('leeterm_lang', lang);
+    document.querySelectorAll('[data-lang-btn]').forEach((b) => {
+      b.classList.toggle('on', b.getAttribute('data-lang-btn') === lang);
+    });
+    const heroTitle = document.getElementById('heroTitle');
+    const heroDesc = document.getElementById('heroDesc');
+    if (lang === 'en') {
+      heroTitle.textContent = 'PRO-GAMING KERNEL · CONFIG · DUCKDB TERMINAL';
+      heroDesc.textContent = 'Real-time telemetry for partners, investors, and pro teams: Source 2 R14 PRO sub-tick matrix (0.00ms SDL), calibrated network pipeline (MTU 1460 / VPN 1420), NVIDIA Reflex/Contrast profiles, and instant DuckDB analytics on tablet, mobile, or desktop.';
+    } else {
+      heroTitle.textContent = 'PRO-GAMING KERNEL · CONFIG · DUCKDB TERMINAL';
+      heroDesc.textContent = 'Echtzeit-Telemetrie fuer Partner, Investoren und Pro-Teams: Source 2 R14 PRO Sub-Tick Config-Matrix (0.00ms SDL), kalibrierte Netzwerk-Pipeline (MTU 1460 / VPN 1420 · Live-TTL), Reflex/Kontrast-Profile und interaktive DuckDB-Analyse ueber Tablet, Smartphone oder Desktop.';
+    }
+  }
+
+  function renderShareQr() {
+    const url = state.urls[state.shareMode] || state.urls.lan;
+    document.getElementById('shareUrlText').textContent = url;
+    document.getElementById('qrSvgWrap').innerHTML = QR.toSvg(url);
+  }
+
+  function renderCatalog() {
+    const host = document.getElementById('catalogRows');
+    const q = state.search.toLowerCase().trim();
+    const list = state.catalog.filter((item) => {
+      if (state.cat !== 'ALL' && item.cat !== state.cat) return false;
+      if (!q) return true;
+      return `${item.id} ${item.cat} ${item.key} ${item.val} ${item.desc}`.toLowerCase().includes(q);
+    });
+    if (!list.length) {
+      host.innerHTML = `<div class="row-item"><span class="row-cat mono">0 HITS</span><div class="row-desc">Keine Eintraege fuer "${esc(q)}" gefunden.</div><span></span></div>`;
+      return;
+    }
+    host.innerHTML = list.map((r) => (
+      `<div class="row-item">
+        <span class="row-cat mono">${esc(r.cat)} · ${esc(r.tier)}</span>
+        <div>
+          <div class="mono" style="font-size:12px;font-weight:700;">${esc(r.key)}</div>
+          <div class="row-desc">${esc(r.desc)}</div>
+        </div>
+        <div class="row-val mono">${esc(r.val)}</div>
+      </div>`
+    )).join('');
+  }
+
+  function renderLiveState() {
+    const s = (state.status && state.status.settings) || {
+      ratePreset: 'LOW',
+      rateValue: 98304,
+      targetMtu: 1460,
+      vpnMtu: 1420,
+      customTtl: 58,
+      launchThreads: 12,
+      launchOptions: '-high -threads 12 -novid -freq 999 +fps_max 999 +exec valve.rc',
+      resolution: '1280x960',
+      displayMode: 'FULL',
+      videoPreset: 'LEETED',
+      playerContrast: 0,
+      reflexMode: 1,
+      calibAdapter: 'AUTO',
+      gameModeActive: false
+    };
+    const kv = [
+      ['CS2 Version / Branch', '1.33.007.77*_testphase-001[ALPHA]'],
+      ['Netzwerk Rate / Threads', `${s.ratePreset} (${s.rateValue}) · -threads ${s.launchThreads}`],
+      ['MTU / TTL Pipeline', `Eth=${s.targetMtu} · VPN=${s.vpnMtu} · TTL=${s.customTtl} (${s.calibAdapter})`],
+      ['Video Preset / Aufloesung', `${s.videoPreset} · ${s.resolution} (${s.displayMode})`],
+      ['NVIDIA Reflex (r_low_latency)', s.reflexMode === 2 ? '2 (EIN + BOOST)' : s.reflexMode === 1 ? '1 (EIN)' : '0 (AUS)'],
+      ['Spielerkontrast', s.playerContrast === 1 ? '1 (EIN)' : '0 (AUS)'],
+      ['Startparameter', s.launchOptions],
+      ['GAME MODE Status', s.gameModeActive ? 'AKTIV (Explorer beendet)' : 'STANDBY']
+    ];
+    document.getElementById('liveKvList').innerHTML = kv.map(([k, v]) => (
+      `<div class="kv mono"><span>${esc(k)}</span><span>${esc(v)}</span></div>`
+    )).join('');
+    document.getElementById('kpiNet').textContent = `${s.targetMtu} / ${s.vpnMtu}`;
+    document.getElementById('kpiTtl').textContent = `TTL ${s.customTtl} · Rate ${s.rateValue}`;
+    document.getElementById('kpiVideo').textContent = `999 Hz · Reflex ${s.reflexMode}`;
+    document.getElementById('kpiContrast').textContent = `Kontrast ${s.playerContrast} · ${s.videoPreset}`;
+    document.getElementById('kpiGm').textContent = s.gameModeActive ? 'ACTIVE' : 'STANDBY';
+  }
+
+  async function refreshStatus() {
+    try {
+      const [stRes, dbRes] = await Promise.all([
+        fetch('/api/status', { cache: 'no-store' }),
+        fetch('/api/duckdb?q=*', { cache: 'no-store' })
+      ]);
+      if (stRes.ok) {
+        const st = await stRes.json();
+        state.status = st;
+        state.online = true;
+        if (st.urls) {
+          state.urls.lan = st.urls.lan || state.urls.lan;
+          state.urls.local = st.urls.local || state.urls.local;
+        }
+        document.getElementById('apiLed').className = 'lt-led';
+        document.getElementById('apiStatusTxt').textContent = `PORT ${st.port || 1337} · LIVE`;
+        renderShareQr();
+        renderLiveState();
+      }
+      if (dbRes.ok) {
+        const db = await dbRes.json();
+        if (Array.isArray(db.rows) && db.rows.length) {
+          state.catalog = db.rows;
+          renderCatalog();
+        }
+      }
+    } catch (_) {
+      state.online = false;
+      document.getElementById('apiLed').className = 'lt-led warn';
+      document.getElementById('apiStatusTxt').textContent = 'STATIC MODE (NO :1337)';
+      renderLiveState();
+    }
+  }
+
+  async function triggerAction(target) {
+    try {
+      const res = await fetch('/api/launch', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ target })
+      });
+      const json = await res.json();
+      toast(json.msg || json.result || `Aktion ausgefuehrt: ${target}`);
+    } catch (_) {
+      toast('Lokaler Server :1337 nicht erreichbar (Desktop App starten).');
+    }
+  }
+
+  async function toggleGameMode(active) {
+    try {
+      const res = await fetch('/api/gamemode', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ active })
+      });
+      const json = await res.json();
+      toast(active ? 'GAME MODE angefordert' : 'GAME MODE beendet');
+      refreshStatus();
+      return json;
+    } catch (_) {
+      toast('GAME MODE benoetigt aktiven Server :1337.');
+      return null;
+    }
+  }
+
+  // Hamburger Drawer
+  const hamDrawer = document.getElementById('hamDrawer');
+  const hamBackdrop = document.getElementById('hamBackdrop');
+  function setHam(open) {
+    hamDrawer.classList.toggle('open', open);
+    hamBackdrop.classList.toggle('open', open);
+  }
+  document.getElementById('btnHamOpen').addEventListener('click', () => setHam(true));
+  document.getElementById('btnHamClose').addEventListener('click', () => setHam(false));
+  hamBackdrop.addEventListener('click', () => setHam(false));
+  document.getElementById('hamGameModeBtn').addEventListener('click', () => {
+    setHam(false);
+    toggleGameMode(true);
+  });
+
+  // ESC Slide-Up Web-Terminal
+  const termDrawer = document.getElementById('leetermDrawer');
+  const termLog = document.getElementById('termLog');
+  const termInput = document.getElementById('termInput');
+
+  function appendTerm(line, cls) {
+    const div = document.createElement('div');
+    if (cls) div.className = cls;
+    div.textContent = line;
+    termLog.appendChild(div);
+    termLog.scrollTop = termLog.scrollHeight;
+  }
+
+  function toggleTerminal(force) {
+    const next = typeof force === 'boolean' ? force : !termDrawer.classList.contains('open');
+    termDrawer.classList.toggle('open', next);
+    if (next) setTimeout(() => termInput.focus(), 60);
+  }
+
+  appendTerm('LEETERM[WEB]™* Terminal bereit · Tippe "help" oder druecke [ESC] zum Ein-/Ausblenden.', 'acc');
+  document.getElementById('btnToggleTerm').addEventListener('click', () => toggleTerminal());
+  document.getElementById('btnCloseTerm').addEventListener('click', () => toggleTerminal(false));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (hamDrawer.classList.contains('open')) {
+        setHam(false);
+        return;
+      }
+      e.preventDefault();
+      toggleTerminal();
+    }
+  });
+
+  document.getElementById('termForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const raw = termInput.value.trim();
+    if (!raw) return;
+    termInput.value = '';
+    appendTerm(`$ ${raw}`, 'acc');
+    const [cmd, ...rest] = raw.split(/\s+/);
+    const arg = rest.join(' ');
+    const lc = cmd.toLowerCase();
+    if (lc === 'help') {
+      appendTerm('Befehle: status | binds | reflex | contrast | duck <query> | taktik | gamemode on|off | theme dark|light|matrix | clear', 'ok');
+    } else if (lc === 'clear') {
+      termLog.innerHTML = '';
+    } else if (lc === 'status') {
+      const s = (state.status && state.status.settings) || {};
+      appendTerm(`Online=${state.online} · Rate=${s.ratePreset || 'LOW'} (${s.rateValue || 98304}) · MTU=${s.targetMtu || 1460} · Reflex=${s.reflexMode ?? 1} · Kontrast=${s.playerContrast ?? 0}`, 'ok');
+    } else if (lc === 'binds') {
+      state.catalog.filter((c) => c.tier === 'R14').forEach((c) => appendTerm(`  ${c.key.padEnd(26, ' ')} -> ${c.val} (${c.desc})`));
+    } else if (lc === 'reflex') {
+      appendTerm('0=AUS (Max FPS bei CPU-Limit) | 1=EIN (Standard Latenz-Optimum) | 2=EIN+BOOST (>95% GPU-Last)', 'ok');
+    } else if (lc === 'contrast') {
+      appendTerm('0=AUS (Klarere Kanten ohne Halo auf Distanz) | 1=EIN (Erkemnung in dunklen Ecken)', 'ok');
+    } else if (lc === 'theme' && ['dark', 'light', 'matrix'].includes(arg)) {
+      setTheme(arg);
+      appendTerm(`Theme gesetzt auf: ${arg}`, 'ok');
+    } else if (lc === 'taktik') {
+      window.location.href = './taktik.html';
+    } else if (lc === 'gamemode') {
+      await toggleGameMode(arg !== 'off');
+      appendTerm(`GAME MODE -> ${arg !== 'off' ? 'ON' : 'OFF'}`, 'ok');
+    } else if (lc === 'duck') {
+      const rows = await runDuckQuery(arg);
+      appendTerm(`DuckDB (${rows.length} Treffer):`, 'ok');
+      rows.slice(0, 8).forEach((r) => appendTerm(`  [${r.cat}] ${r.key} = ${r.val} · ${r.desc}`));
+    } else {
+      appendTerm(`Unbekannter Befehl "${raw}". Tippe "help".`);
+    }
+  });
+
+  // Bottom-Edge Hover DuckDB Search Bar (slides up at bottom edge, disappears 2s after mouse leaves)
+  const duckBar = document.getElementById('duckHoverBar');
+  const duckInput = document.getElementById('duckHoverInput');
+  const duckResults = document.getElementById('duckResults');
+  const duckStat = document.getElementById('duckStatTxt');
+  let duckHideTimer = null;
+  let duckInside = false;
+
+  function showDuckBar() {
+    if (duckHideTimer) { clearTimeout(duckHideTimer); duckHideTimer = null; }
+    duckBar.classList.add('visible');
+  }
+
+  function scheduleDuckHide() {
+    if (duckHideTimer) clearTimeout(duckHideTimer);
+    duckHideTimer = setTimeout(() => {
+      if (!duckInside) duckBar.classList.remove('visible');
+    }, 2000);
+  }
+
+  document.addEventListener('mousemove', (e) => {
+    const nearBottom = (window.innerHeight - e.clientY) <= 28;
+    if (nearBottom || duckInside) {
+      showDuckBar();
+    } else if (duckBar.classList.contains('visible') && !duckHideTimer) {
+      scheduleDuckHide();
+    }
+  });
+  duckBar.addEventListener('mouseenter', () => {
+    duckInside = true;
+    showDuckBar();
+  });
+  duckBar.addEventListener('mouseleave', () => {
+    duckInside = false;
+    scheduleDuckHide();
+  });
+
+  async function runDuckQuery(q) {
+    try {
+      const res = await fetch(`/api/duckdb?q=${encodeURIComponent(q || '')}`, { cache: 'no-store' });
+      if (res.ok) {
+        const json = await res.json();
+        duckStat.textContent = `${json.count} HITS · ${json.elapsedMs}ms`;
+        return json.rows || [];
+      }
+    } catch (_) {}
+    const terms = String(q || '').toLowerCase().split(/\s+/).filter(Boolean);
+    const localRows = !terms.length ? FALLBACK_CATALOG : FALLBACK_CATALOG.filter((r) => {
+      const hay = `${r.id} ${r.cat} ${r.key} ${r.val} ${r.desc}`.toLowerCase();
+      return terms.every((t) => hay.includes(t));
+    });
+    duckStat.textContent = `${localRows.length} LOCAL`;
+    return localRows;
+  }
+
+  let duckDebounce = null;
+  duckInput.addEventListener('input', () => {
+    showDuckBar();
+    if (duckDebounce) clearTimeout(duckDebounce);
+    duckDebounce = setTimeout(async () => {
+      const rows = await runDuckQuery(duckInput.value.trim());
+      duckResults.innerHTML = rows.slice(0, 6).map((r) => (
+        `<div class="duck-row mono"><span>[${esc(r.cat)}] ${esc(r.key)}</span><span style="color:var(--ok);">${esc(r.val)}</span></div>`
+      )).join('');
+    }, 80);
+  });
+
+  // Wire general controls
+  document.querySelectorAll('[data-theme-btn]').forEach((b) => {
+    b.addEventListener('click', () => setTheme(b.getAttribute('data-theme-btn')));
+  });
+  document.querySelectorAll('[data-lang-btn]').forEach((b) => {
+    b.addEventListener('click', () => setLang(b.getAttribute('data-lang-btn')));
+  });
+  document.querySelectorAll('[data-share]').forEach((b) => {
+    b.addEventListener('click', () => {
+      state.shareMode = b.getAttribute('data-share');
+      document.querySelectorAll('[data-share]').forEach((x) => x.classList.toggle('on', x === b));
+      renderShareQr();
+    });
+  });
+  document.getElementById('btnCopyShare').addEventListener('click', async () => {
+    const u = state.urls[state.shareMode] || state.urls.lan;
+    try { await navigator.clipboard.writeText(u); toast(`Kopiert: ${u}`); } catch (_) { toast(u); }
+  });
+  document.getElementById('btnOpenShare').addEventListener('click', () => {
+    const u = state.urls[state.shareMode] || state.urls.lan;
+    window.open(u, '_blank', 'noopener');
+  });
+  document.querySelectorAll('#catSeg button').forEach((b) => {
+    b.addEventListener('click', () => {
+      state.cat = b.getAttribute('data-cat');
+      document.querySelectorAll('#catSeg button').forEach((x) => x.classList.toggle('on', x === b));
+      renderCatalog();
+    });
+  });
+  document.getElementById('mainSearchInput').addEventListener('input', (e) => {
+    state.search = e.target.value;
+    renderCatalog();
+  });
+  document.querySelectorAll('[data-action]').forEach((el) => {
+    el.addEventListener('click', () => triggerAction(el.getAttribute('data-action')));
+  });
+
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    navigator.serviceWorker.register('./sw.js').catch(() => null);
+  }
+
+  setTheme(state.theme);
+  setLang(state.lang);
+  renderShareQr();
+  renderCatalog();
+  renderLiveState();
+  refreshStatus();
+})();
+</script>
+</body>
+</html>
