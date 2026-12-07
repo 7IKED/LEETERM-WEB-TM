@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>LΞΞ7ΞÐ™ GAME MODE — PRO-GAMING SHELL · ULTIMATE @ 999 Hz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112.5,700..900;125,700..900&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root,
+[data-theme="dark"] {
+  --bg: #060608;
+  --surface-1: #0e0e10;
+  --surface-2: #15151a;
+  --fg-1: #f6f6f7;
+  --fg-2: #c9c9d0;
+  --fg-3: #828290;
+  --accent: #fa1e4e;
+  --accent-ink: #fa1e4e;
+  --acc-rgb: 250, 30, 78;
+  --glow: 0 0 20px rgba(250, 30, 78, .52);
+  --ok: #00d084;
+  --warn: #ffb800;
+  --err: #ff3b5c;
+  --border-1: rgba(255, 255, 255, .10);
+  --border-2: rgba(250, 30, 78, .50);
+  --cut: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+  --cut-s: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+}
+[data-theme="light"] {
+  --bg: #f6f6f7;
+  --surface-1: #ffffff;
+  --surface-2: #ececf1;
+  --fg-1: #0e0e10;
+  --fg-2: #2c2c35;
+  --fg-3: #646472;
+  --accent: #fa1e4e;
+  --accent-ink: #c80a36;
+  --acc-rgb: 200, 10, 54;
+  --glow: 0 0 14px rgba(250, 30, 78, .28);
+  --border-1: rgba(14, 14, 16, .14);
+  --border-2: rgba(200, 10, 54, .45);
+}
+[data-theme="matrix"] {
+  --bg: #060608;
+  --surface-1: #0e0e10;
+  --surface-2: #121510;
+  --fg-1: #f6f6f7;
+  --fg-2: #c9c9d0;
+  --fg-3: #7f9468;
+  --accent: #b6ff00;
+  --accent-ink: #b6ff00;
+  --acc-rgb: 182, 255, 0;
+  --glow: 0 0 22px rgba(182, 255, 0, .72), 0 0 4px rgba(230, 255, 90, .85);
+  --border-1: rgba(182, 255, 0, .18);
+  --border-2: rgba(182, 255, 0, .55);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--fg-1);
+  font-family: 'Inter', system-ui, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 16px 46px;
+  overflow-x: hidden;
+  user-select: none;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(var(--acc-rgb), .15), transparent 45%),
+    radial-gradient(circle at 80% 80%, rgba(0, 208, 132, .08), transparent 45%);
+}
+.mono { font-family: 'JetBrains Mono', monospace; }
+.disp { font-family: 'Archivo', sans-serif; font-stretch: 125%; text-transform: uppercase; letter-spacing: .05em; }
+.shell {
+  position: relative;
+  width: min(980px, 95vw);
+  background: var(--surface-1);
+  clip-path: var(--cut);
+  box-shadow: inset 0 0 0 1px var(--border-2), var(--glow);
+  padding: 28px;
+  z-index: 1;
+}
+.top-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  background: rgba(var(--acc-rgb), .14);
+  box-shadow: inset 0 0 0 1px var(--border-2);
+  clip-path: var(--cut-s);
+  color: var(--accent-ink);
+  font-size: 11px;
+  font-weight: 700;
+}
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 10px var(--ok); }
+.lt-seg {
+  display: inline-flex;
+  background: var(--surface-2);
+  padding: 3px;
+  clip-path: var(--cut-s);
+  box-shadow: inset 0 0 0 1px var(--border-1);
+}
+.lt-seg button {
+  border: 0;
+  background: transparent;
+  color: var(--fg-2);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 9px;
+  cursor: pointer;
+  clip-path: var(--cut-s);
+}
+.lt-seg button.on { background: var(--accent); color: #060608; }
+h1 { font-size: clamp(24px, 3.2vw, 36px); margin-bottom: 8px; }
+p.lead { color: var(--fg-2); font-size: 13px; line-height: 1.55; margin-bottom: 18px; }
+.status-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+@media (max-width: 780px) { .status-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.tile {
+  background: var(--surface-2);
+  clip-path: var(--cut-s);
+  box-shadow: inset 0 0 0 1px var(--border-1);
+  padding: 12px;
+}
+.tile span { font-size: 10px; color: var(--fg-3); display: block; }
+.tile b { font-size: 13px; color: var(--ok); display: block; margin-top: 4px; }
+.tune-bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+  padding: 12px;
+  background: var(--surface-2);
+  clip-path: var(--cut-s);
+  box-shadow: inset 0 0 0 1px var(--border-1);
+}
+@media (max-width: 780px) { .tune-bar { grid-template-columns: 1fr; } }
+.tune-col label { display: block; font-size: 10px; color: var(--fg-3); margin-bottom: 5px; }
+.tools-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.btn {
+  border: 0;
+  cursor: pointer;
+  padding: 10px 15px;
+  font-family: 'Archivo', sans-serif;
+  font-stretch: 112%;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  background: var(--surface-2);
+  color: var(--fg-1);
+  clip-path: var(--cut-s);
+  box-shadow: inset 0 0 0 1px var(--border-1);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: transform .12s ease, box-shadow .16s ease;
+}
+.btn:hover { box-shadow: inset 0 0 0 1px var(--border-2); transform: translateY(-1px); }
+.btn.ok { color: var(--ok); box-shadow: inset 0 0 0 1px rgba(0, 208, 132, .45); }
+.action-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+@media (max-width: 680px) { .action-split { grid-template-columns: 1fr; } }
+.btn.start-gm {
+  justify-content: center;
+  padding: 15px 18px;
+  font-size: 14px;
+  background: var(--ok);
+  color: #060608;
+}
+.btn.exit {
+  justify-content: center;
+  padding: 15px 18px;
+  font-size: 14px;
+  background: var(--accent);
+  color: #060608;
+  box-shadow: var(--glow);
+}
+.log-strip {
+  margin-top: 14px;
+  padding: 10px 12px;
+  background: var(--bg);
+  box-shadow: inset 0 0 0 1px var(--border-1);
+  font-size: 11px;
+  color: var(--fg-2);
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+</style>
+</head>
+<body>
+<main class="shell">
+  <div class="top-row">
+    <div class="badge mono"><span class="dot"></span> LΞΞ7ΞÐ™ GAME MODE · 1.33.007.77*_testphase-001[ALPHA]</div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+      <div class="lt-seg" id="gmThemeSeg">
+        <button type="button" class="on" data-th="dark">Dunkel</button>
+        <button type="button" data-th="light">Hell</button>
+        <button type="button" data-th="matrix">Matrix</button>
+      </div>
+      <button type="button" class="btn" id="btnOpenDevEsc" style="padding:6px 11px;font-size:11px;">[ESC] · CMD Konsole</button>
+    </div>
+  </div>
+
+  <h1 class="disp">LΞΞ7ΞÐ™ ISOLATED PRO-GAMING SHELL</h1>
+  <p class="lead">
+    Kontrollierte Match-Umgebung fuer CS2 R14 PRO: Windows Explorer (`explorer.exe`) &amp; Hintergrund-Bloat werden auf Wunsch isoliert, waehrend Steam, CS2, Discord, TeamSpeak, VPN und deine Autostart-Whitelist geschuetzt bleiben. Druecke <b>[ESC]</b> fuer die unten aufziehbare <b>LEETERM[DEV-CMD]</b> Entwicklerkonsole (direkt mit deiner lokalen `cmd.exe` verbunden).
+  </p>
+
+  <section class="status-grid mono">
+    <div class="tile"><span>DESKTOP SHELL</span><b id="gmShellState">WHITELIST BEREIT</b></div>
+    <div class="tile"><span>VIDEO &amp; NVIDIA</span><b id="gmPresetState">ULTIMATE · REFLEX 2</b></div>
+    <div class="tile"><span>FREQUENZ / FPS</span><b id="gmFreqState">999 Hz · FPS_MAX 999</b></div>
+    <div class="tile"><span>NT KERNEL / INPUT</span><b>0.5ms · 0.00ms SDL</b></div>
+  </section>
+
+  <section class="tune-bar mono">
+    <div class="tune-col">
+      <label>// FREQUENZ-MODUS (999 HZ STANDARD)</label>
+      <div class="lt-seg" id="gmFreqSeg" style="width:100%;">
+        <button type="button" class="on" data-fq="999" style="flex:1;">999 Hz [STD]</button>
+        <button type="button" data-fq="143" style="flex:1;">143 Hz [OPT]</button>
+      </div>
+    </div>
+    <div class="tune-col">
+      <label>// NVIDIA &amp; CS2 INGAME PRESET</label>
+      <div class="lt-seg" id="gmPresetSeg" style="width:100%;">
+        <button type="button" class="on" data-vp="ULTIMATE" style="flex:1;">ULTIMATE</button>
+        <button type="button" data-vp="LEETED" style="flex:1;">LΞΞ7ΞÐ™</button>
+        <button type="button" data-vp="BOOST" style="flex:1;">BOOST</button>
+      </div>
+    </div>
+    <div class="tune-col">
+      <label>// CS2 KONSOLE (USER / DEBUG)</label>
+      <div class="lt-seg" id="gmDebugSeg" style="width:100%;">
+        <button type="button" class="on" data-dbg="0" style="flex:1;">NORMAL</button>
+        <button type="button" data-dbg="1" style="flex:1;">DEBUG</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="tools-row">
+    <button type="button" class="btn ok" id="btnGmCleanCs2">Clean &amp; CS2 Start (730)</button>
+    <button type="button" class="btn" id="btnGmModeCs2" style="border-color:rgba(250,30,78,.55);color:var(--accent-ink);">GAME MODE + CS2 (730)</button>
+    <button type="button" class="btn" id="btnGmNpi">NVIDIA Inspector (BIG Clan)</button>
+    <button type="button" class="btn" id="btnGmDiscord">Discord PiP</button>
+    <button type="button" class="btn" id="btnGmTs3">TeamSpeak 3</button>
+    <button type="button" class="btn" id="btnGmPicker">CS2 Server Picker</button>
+    <button type="button" class="btn" id="btnGmTaktik">Taktik-Board</button>
+    <button type="button" class="btn" id="btnGmWeb">Landingpage (:1337)</button>
+    <button type="button" class="btn" id="btnGmMinimize">Minimieren</button>
+  </section>
+
+  <div class="action-split">
+    <button type="button" class="btn start-gm disp" id="btnStartGameMode">
+      GAME MODE ISOLATION AKTIVIEREN
+    </button>
+    <button type="button" class="btn exit disp" id="btnExitGameMode">
+      GAME MODE BEENDEN &amp; EXPLORER STARTEN
+    </button>
+  </div>
+
+  <div class="log-strip mono">
+    <span id="gmLog">Status: Bereit · [ESC] oeffnet unten den aufziehbaren LEETERM cmd.exe Spalt.</span>
+    <span>LΞΞ7ΞÐ™ R14 PRO · 999 Hz</span>
+  </div>
+</main>
+
+<script src="./dkz-leeterm-drawer.js"></script>
+<script>
+(() => {
+  'use strict';
+  const API_BASE = window.location.protocol === 'file:' ? 'http://127.0.0.1:1337' : '';
+  const isElectronOverlay = Boolean(window.leeted && window.leeted.gameMode);
+  let allowExit = !isElectronOverlay;
+
+  window.addEventListener('keydown', (e) => {
+    if (e.altKey && e.key === 'F4') {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  }, true);
+
+  window.addEventListener('beforeunload', (e) => {
+    if (!allowExit) {
+      e.preventDefault();
+      e.returnValue = '';
+    }
+  });
+
+  const logEl = document.getElementById('gmLog');
+
+  function setTheme(th) {
+    document.documentElement.setAttribute('data-theme', th);
+    localStorage.setItem('leeterm_theme', th);
+    document.querySelectorAll('#gmThemeSeg button').forEach((b) => {
+      b.classList.toggle('on', b.getAttribute('data-th') === th);
+    });
+  }
+  setTheme(localStorage.getItem('leeterm_theme') || 'dark');
+  document.querySelectorAll('#gmThemeSeg button').forEach((b) => {
+    b.addEventListener('click', () => setTheme(b.getAttribute('data-th')));
+  });
+
+  document.getElementById('btnOpenDevEsc').addEventListener('click', () => {
+    if (window.DkZLeetermDrawer) window.DkZLeetermDrawer.toggle();
+  });
+
+  function syncSettingsUI(s) {
+    if (!s) return;
+    const fq = Number(s.targetFreq) === 143 ? 143 : 999;
+    const vp = s.videoPreset || 'ULTIMATE';
+    const dbg = Number(s.debugMode) === 1 ? 1 : 0;
+    document.getElementById('gmFreqState').textContent = `${fq} Hz · FPS_MAX 999`;
+    document.getElementById('gmPresetState').textContent = `${vp} · REFLEX ${s.reflexMode ?? 2}`;
+    if (typeof s.gameModeActive === 'boolean') {
+      document.getElementById('gmShellState').textContent = s.gameModeActive ? 'EXPLORER BEENDET' : 'WHITELIST BEREIT';
+    }
+    document.querySelectorAll('#gmFreqSeg button').forEach((b) => b.classList.toggle('on', Number(b.getAttribute('data-fq')) === fq));
+    document.querySelectorAll('#gmPresetSeg button').forEach((b) => b.classList.toggle('on', b.getAttribute('data-vp') === vp));
+    document.querySelectorAll('#gmDebugSeg button').forEach((b) => b.classList.toggle('on', Number(b.getAttribute('data-dbg')) === dbg));
+  }
+
+  async function loadStatus() {
+    try {
+      const r = await fetch(`${API_BASE}/api/status`, { cache: 'no-store' });
+      const j = await r.json();
+      if (j && j.settings) syncSettingsUI(j.settings);
+    } catch (_) {}
+  }
+
+  async function pushSetting(patch, label) {
+    try {
+      const r = await fetch(`${API_BASE}/api/settings`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(patch)
+      });
+      const j = await r.json();
+      if (j && j.ok) {
+        syncSettingsUI(j.settings);
+        logEl.textContent = `Aktiviert: ${label} (${j.settings.launchOptions})`;
+      }
+    } catch (_) {
+      logEl.textContent = 'Einstellung erfordert aktiven lokalen Server :1337.';
+    }
+  }
+
+  document.querySelectorAll('#gmFreqSeg button').forEach((b) => {
+    b.addEventListener('click', () => pushSetting({ targetFreq: Number(b.getAttribute('data-fq')) }, `${b.getAttribute('data-fq')} Hz Modus`));
+  });
+  document.querySelectorAll('#gmPresetSeg button').forEach((b) => {
+    b.addEventListener('click', () => pushSetting({ videoPreset: b.getAttribute('data-vp') }, `Video-Preset ${b.getAttribute('data-vp')}`));
+  });
+  document.querySelectorAll('#gmDebugSeg button').forEach((b) => {
+    b.addEventListener('click', () => pushSetting({ debugMode: Number(b.getAttribute('data-dbg')) }, `Konsole ${b.getAttribute('data-dbg') === '1' ? 'DEBUG' : 'NORMAL'}`));
+  });
+
+  window.addEventListener('leeted:settings-updated', (ev) => syncSettingsUI(ev.detail));
+
+  async function runAction(target, msg) {
+    logEl.textContent = msg;
+    if (window.leeted) {
+      if (target === 'discord_pip' && window.leeted.openDiscordPiP) return window.leeted.openDiscordPiP();
+      if (target === 'teamspeak' && window.leeted.teamSpeakAction) return window.leeted.teamSpeakAction();
+      if (target === 'server_picker' && window.leeted.openServerPicker) return window.leeted.openServerPicker();
+      if (target === 'cs2_clean' && window.leeted.openDirect) return window.leeted.openDirect('clean_start_cs2');
+    }
+    try {
+      await fetch(`${API_BASE}/api/launch`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ target })
+      });
+    } catch (_) {}
+  }
+
+  document.getElementById('btnGmCleanCs2').addEventListener('click', () => runAction('cs2_clean', 'Clean & CS2 Start (App 730) gestartet.'));
+  document.getElementById('btnGmModeCs2').addEventListener('click', async () => {
+    logEl.textContent = 'GAME MODE + CS2 (App 730) wird gestartet (Explorer folgt nach Launch-Handoff)...';
+    document.getElementById('gmShellState').textContent = 'EXPLORER BEENDET';
+    if (window.leeted && window.leeted.gameMode) {
+      window.leeted.gameMode(true, true);
+    } else {
+      try {
+        await fetch(`${API_BASE}/api/gamemode`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ active: true, withCs2: true })
+        });
+      } catch (_) {}
+    }
+  });
+  document.getElementById('btnGmNpi').addEventListener('click', () => {
+    if (window.leeted && window.leeted.run) {
+      window.leeted.run('npi_open');
+      logEl.textContent = 'NVIDIA Profile Inspector (BIG Clan / 999 FPS) geoeffnet.';
+    } else {
+      runAction('npi_open', 'NVIDIA Profile Inspector (BIG Clan / 999 FPS) gestartet.');
+    }
+  });
+  document.getElementById('btnGmMinimize').addEventListener('click', () => {
+    if (window.leeted && window.leeted.minimizeGameMode) {
+      window.leeted.minimizeGameMode();
+    } else {
+      logEl.textContent = 'Minimieren nur im Electron GameMode Overlay aktiv.';
+    }
+  });
+  if (!isElectronOverlay) {
+    document.getElementById('btnGmMinimize').style.display = 'none';
+  }
+  document.getElementById('btnGmDiscord').addEventListener('click', () => runAction('discord_pip', 'Discord PiP-Fenster aktiviert.'));
+  document.getElementById('btnGmTs3').addEventListener('click', () => runAction('teamspeak', 'TeamSpeak 3 Client wird geprueft/gestartet.'));
+  document.getElementById('btnGmPicker').addEventListener('click', () => runAction('server_picker', 'CS2 Server Picker wird gestartet.'));
+  document.getElementById('btnGmTaktik').addEventListener('click', () => {
+    if (window.leeted && window.leeted.openLeetermWeb) {
+      window.leeted.openLeetermWeb('/taktik.html');
+      logEl.textContent = 'Taktik-Board im internen Overlay geoeffnet.';
+    } else {
+      window.location.href = './taktik.html';
+    }
+  });
+  document.getElementById('btnGmWeb').addEventListener('click', () => {
+    if (window.leeted && window.leeted.openLeetermWeb) {
+      window.leeted.openLeetermWeb('/');
+      logEl.textContent = 'LEETERM[WEB]™* (:1337) geoeffnet.';
+    } else {
+      window.location.href = './index.html';
+    }
+  });
+
+  document.getElementById('btnStartGameMode').addEventListener('click', async () => {
+    logEl.textContent = 'GAME MODE Isolation wird aktiviert (Explorer & Browser werden kontrolliert beendet)...';
+    document.getElementById('gmShellState').textContent = 'EXPLORER BEENDET';
+    if (window.leeted && window.leeted.gameMode) {
+      window.leeted.gameMode(true, false);
+    } else {
+      try {
+        await fetch(`${API_BASE}/api/gamemode`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ active: true })
+        });
+      } catch (_) {}
+    }
+  });
+
+  document.getElementById('btnExitGameMode').addEventListener('click', async () => {
+    allowExit = true;
+    logEl.textContent = 'GAME MODE wird beendet · Windows Explorer wird neu gestartet...';
+    document.getElementById('gmShellState').textContent = 'WHITELIST BEREIT';
+    if (window.leeted && window.leeted.gameMode) {
+      window.leeted.gameMode(false, false);
+    } else {
+      try {
+        await fetch(`${API_BASE}/api/gamemode`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ active: false })
+        });
+      } catch (_) {}
+    }
+  });
+
+  loadStatus();
+})();
+</script>
+</body>
+</html>

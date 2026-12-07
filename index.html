@@ -592,7 +592,8 @@ body::before {
       <button type="button" data-lang-btn="en">EN</button>
     </div>
 
-    <button type="button" class="lt-btn" id="btnToggleTerm">ESC · Terminal</button>
+    <button type="button" class="lt-btn" id="btnToggleTerm">ESC · CMD Konsole</button>
+    <a class="lt-btn" href="./gamemode.html" id="topGameModeLink">GameMode</a>
     <a class="lt-btn ok" href="./taktik.html" id="topTaktikLink">Taktik-Board</a>
     <button type="button" class="lt-btn pri" id="btnHamOpen" aria-label="Menu">
       <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><rect y="2" width="16" height="2"/><rect y="7" width="16" height="2"/><rect y="12" width="16" height="2"/></svg>
@@ -619,7 +620,7 @@ body::before {
         <div class="lt-tile">
           <span class="mono">SUB-TICK SDL</span>
           <b class="mono">0.00 ms</b>
-          <span id="kpiCfg">22 R14 Core Files</span>
+          <span id="kpiCfg">86 R14 PRO Files (BOM-Free)</span>
         </div>
         <div class="lt-tile">
           <span class="mono">NETZWERK / MTU</span>
@@ -628,8 +629,8 @@ body::before {
         </div>
         <div class="lt-tile">
           <span class="mono">VIDEO / LATENZ</span>
-          <b class="mono" id="kpiVideo">999 Hz · Reflex 1</b>
-          <span id="kpiContrast">Kontrast 0 · LEETED</span>
+          <b class="mono" id="kpiVideo">999 Hz · Reflex 2</b>
+          <span id="kpiContrast">Kontrast 1 · ULTIMATE</span>
         </div>
         <div class="lt-tile">
           <span class="mono">GAME MODE</span>
@@ -684,9 +685,36 @@ body::before {
     <div class="card">
       <div class="lt-eyebrow">LIVE SYSTEM &amp; CS2 ENGINE STATE</div>
       <h2 class="lt-disp" style="font-size:18px;margin-top:6px;">AKTIVE PARAMETER &amp; PROFIL-VAULT</h2>
+      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px;">
+        <div>
+          <span class="mono" style="font-size:10px;color:var(--fg-3);display:block;margin-bottom:4px;">FREQUENZ (999 HZ STD)</span>
+          <div class="lt-seg" id="webFreqSeg" style="width:100%;">
+            <button type="button" class="on" data-wfq="999" style="flex:1;">999 Hz</button>
+            <button type="button" data-wfq="143" style="flex:1;">143 Hz</button>
+          </div>
+        </div>
+        <div>
+          <span class="mono" style="font-size:10px;color:var(--fg-3);display:block;margin-bottom:4px;">VIDEO / NVIDIA PRESET</span>
+          <div class="lt-seg" id="webPresetSeg" style="width:100%;">
+            <button type="button" class="on" data-wvp="ULTIMATE" style="flex:1;">ULT</button>
+            <button type="button" data-wvp="LEETED" style="flex:1;">LΞΞ7</button>
+            <button type="button" data-wvp="BOOST" style="flex:1;">BOOST</button>
+          </div>
+        </div>
+        <div>
+          <span class="mono" style="font-size:10px;color:var(--fg-3);display:block;margin-bottom:4px;">CS2 KONSOLE</span>
+          <div class="lt-seg" id="webDebugSeg" style="width:100%;">
+            <button type="button" class="on" data-wdbg="0" style="flex:1;">USER</button>
+            <button type="button" data-wdbg="1" style="flex:1;">DEBUG</button>
+          </div>
+        </div>
+      </div>
       <div class="kv-list" id="liveKvList"></div>
       <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;">
         <button type="button" class="lt-btn pri" data-action="cs2_clean">Clean &amp; CS2 Start (730)</button>
+        <button type="button" class="lt-btn" id="btnWebGameModeCs2" style="border-color:rgba(250,30,78,.55);color:var(--accent-ink);">GAME MODE + CS2 (730)</button>
+        <button type="button" class="lt-btn" data-action="npi_open">NVIDIA Inspector (BIG Clan)</button>
+        <a class="lt-btn ok" href="./gamemode.html">GameMode Shell</a>
         <button type="button" class="lt-btn" data-action="discord_pip">Discord PiP</button>
         <button type="button" class="lt-btn" data-action="teamspeak">TeamSpeak 3</button>
         <button type="button" class="lt-btn" data-action="server_picker">Server Picker</button>
@@ -732,20 +760,6 @@ body::before {
   </div>
 </div>
 
-<!-- ESC Slide-Up Web-Terminal -->
-<section class="term-drawer" id="leetermDrawer" aria-label="LEETERM Web Terminal">
-  <div class="term-bar">
-    <span class="mono" style="font-size:11px;color:var(--accent-ink);">LEETERM[WEB]™* CONSOLE · DRUECKE [ESC] ZUM SCHLIESSEN · 'help' FUER BEFEHLE</span>
-    <button type="button" class="lt-btn" id="btnCloseTerm" style="padding:4px 10px;">× Close</button>
-  </div>
-  <div class="term-log" id="termLog"></div>
-  <form class="term-form" id="termForm">
-    <span class="mono" style="color:var(--accent-ink);">root@leeterm:~$</span>
-    <input type="text" id="termInput" autocomplete="off" spellcheck="false" placeholder="help | status | binds | duck reflex | taktik | gamemode on">
-    <button type="submit" class="lt-btn pri" style="padding:5px 12px;">RUN</button>
-  </form>
-</section>
-
 <!-- Hamburger Menu Drawer -->
 <div class="ham-backdrop" id="hamBackdrop"></div>
 <aside class="ham-drawer" id="hamDrawer" aria-label="Hamburger Menue">
@@ -778,6 +792,14 @@ body::before {
     <button type="button" class="ham-item" id="hamGameModeBtn">
       <span>GAME MODE Aktivieren (Explorer Kill)</span>
       <small>→ BOOST</small>
+    </button>
+    <button type="button" class="ham-item" id="hamGameModeCs2Btn">
+      <span>GAME MODE + CS2 Start (App 730)</span>
+      <small>→ PRO</small>
+    </button>
+    <button type="button" class="ham-item" data-action="npi_open">
+      <span>NVIDIA Inspector (BIG Clan / 999 FPS)</span>
+      <small>→ GPU</small>
     </button>
     <button type="button" class="ham-item" data-action="cs2_clean">
       <span>Clean &amp; CS2 Start (App 730)</span>
@@ -1176,15 +1198,15 @@ body::before {
     }
   }
 
-  async function toggleGameMode(active) {
+  async function toggleGameMode(active, withCs2 = false) {
     try {
       const res = await fetch('/api/gamemode', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ active })
+        body: JSON.stringify({ active, withCs2 })
       });
       const json = await res.json();
-      toast(active ? 'GAME MODE angefordert' : 'GAME MODE beendet');
+      toast(active ? (withCs2 ? 'GAME MODE + CS2 angefordert' : 'GAME MODE angefordert') : 'GAME MODE beendet');
       refreshStatus();
       return json;
     } catch (_) {
@@ -1205,81 +1227,28 @@ body::before {
   hamBackdrop.addEventListener('click', () => setHam(false));
   document.getElementById('hamGameModeBtn').addEventListener('click', () => {
     setHam(false);
-    toggleGameMode(true);
+    toggleGameMode(true, false);
   });
+  document.getElementById('hamGameModeCs2Btn').addEventListener('click', () => {
+    setHam(false);
+    toggleGameMode(true, true);
+  });
+  const btnWebGmCs2 = document.getElementById('btnWebGameModeCs2');
+  if (btnWebGmCs2) btnWebGmCs2.addEventListener('click', () => toggleGameMode(true, true));
 
-  // ESC Slide-Up Web-Terminal
-  const termDrawer = document.getElementById('leetermDrawer');
-  const termLog = document.getElementById('termLog');
-  const termInput = document.getElementById('termInput');
-
-  function appendTerm(line, cls) {
-    const div = document.createElement('div');
-    if (cls) div.className = cls;
-    div.textContent = line;
-    termLog.appendChild(div);
-    termLog.scrollTop = termLog.scrollHeight;
+  const btnToggleTerm = document.getElementById('btnToggleTerm');
+  if (btnToggleTerm) {
+    btnToggleTerm.addEventListener('click', () => {
+      if (window.DkZLeetermDrawer && window.DkZLeetermDrawer.toggle) window.DkZLeetermDrawer.toggle();
+    });
   }
-
-  function toggleTerminal(force) {
-    const next = typeof force === 'boolean' ? force : !termDrawer.classList.contains('open');
-    termDrawer.classList.toggle('open', next);
-    if (next) setTimeout(() => termInput.focus(), 60);
-  }
-
-  appendTerm('LEETERM[WEB]™* Terminal bereit · Tippe "help" oder druecke [ESC] zum Ein-/Ausblenden.', 'acc');
-  document.getElementById('btnToggleTerm').addEventListener('click', () => toggleTerminal());
-  document.getElementById('btnCloseTerm').addEventListener('click', () => toggleTerminal(false));
-
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      if (hamDrawer.classList.contains('open')) {
-        setHam(false);
-        return;
-      }
+    if (e.key === 'Escape' && hamDrawer.classList.contains('open')) {
+      setHam(false);
       e.preventDefault();
-      toggleTerminal();
+      e.stopImmediatePropagation();
     }
-  });
-
-  document.getElementById('termForm').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const raw = termInput.value.trim();
-    if (!raw) return;
-    termInput.value = '';
-    appendTerm(`$ ${raw}`, 'acc');
-    const [cmd, ...rest] = raw.split(/\s+/);
-    const arg = rest.join(' ');
-    const lc = cmd.toLowerCase();
-    if (lc === 'help') {
-      appendTerm('Befehle: status | binds | reflex | contrast | duck <query> | taktik | gamemode on|off | theme dark|light|matrix | clear', 'ok');
-    } else if (lc === 'clear') {
-      termLog.innerHTML = '';
-    } else if (lc === 'status') {
-      const s = (state.status && state.status.settings) || {};
-      appendTerm(`Online=${state.online} · Rate=${s.ratePreset || 'LOW'} (${s.rateValue || 98304}) · MTU=${s.targetMtu || 1460} · Reflex=${s.reflexMode ?? 1} · Kontrast=${s.playerContrast ?? 0}`, 'ok');
-    } else if (lc === 'binds') {
-      state.catalog.filter((c) => c.tier === 'R14').forEach((c) => appendTerm(`  ${c.key.padEnd(26, ' ')} -> ${c.val} (${c.desc})`));
-    } else if (lc === 'reflex') {
-      appendTerm('0=AUS (Max FPS bei CPU-Limit) | 1=EIN (Standard Latenz-Optimum) | 2=EIN+BOOST (>95% GPU-Last)', 'ok');
-    } else if (lc === 'contrast') {
-      appendTerm('0=AUS (Klarere Kanten ohne Halo auf Distanz) | 1=EIN (Erkemnung in dunklen Ecken)', 'ok');
-    } else if (lc === 'theme' && ['dark', 'light', 'matrix'].includes(arg)) {
-      setTheme(arg);
-      appendTerm(`Theme gesetzt auf: ${arg}`, 'ok');
-    } else if (lc === 'taktik') {
-      window.location.href = './taktik.html';
-    } else if (lc === 'gamemode') {
-      await toggleGameMode(arg !== 'off');
-      appendTerm(`GAME MODE -> ${arg !== 'off' ? 'ON' : 'OFF'}`, 'ok');
-    } else if (lc === 'duck') {
-      const rows = await runDuckQuery(arg);
-      appendTerm(`DuckDB (${rows.length} Treffer):`, 'ok');
-      rows.slice(0, 8).forEach((r) => appendTerm(`  [${r.cat}] ${r.key} = ${r.val} · ${r.desc}`));
-    } else {
-      appendTerm(`Unbekannter Befehl "${raw}". Tippe "help".`);
-    }
-  });
+  }, true);
 
   // Bottom-Edge Hover DuckDB Search Bar (slides up at bottom edge, disappears 2s after mouse leaves)
   const duckBar = document.getElementById('duckHoverBar');
@@ -1397,5 +1366,6 @@ body::before {
   refreshStatus();
 })();
 </script>
+<script src="./dkz-leeterm-drawer.js"></script>
 </body>
 </html>

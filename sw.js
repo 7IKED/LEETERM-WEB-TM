@@ -1,7 +1,7 @@
 'use strict';
 
-const CACHE_NAME = 'leeterm-web-tm-v1337';
-const SHELL_URLS = ['./', './index.html', './manifest.json'];
+const CACHE_NAME = 'leeterm-web-tm-v1338';
+const SHELL_URLS = ['./', './index.html', './taktik.html', './gamemode.html', './dkz-leeterm-drawer.js', './manifest.json'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
