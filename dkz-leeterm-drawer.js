@@ -457,7 +457,8 @@
           '  npi | npi apply          -> NVIDIA Profile Inspector (BIG Clan / 999 FPS) oeffnen oder anwenden',
           '  gamemode on|off|cs2      -> Game Mode Isolation aktivieren/beenden oder mit CS2 (App 730) starten',
           '  test                     -> 86-Datei R14 PRO CFG Stress-Test (162 Keys + BOM + Cbuf) starten',
-          '  duck <suchbegriff>       -> DuckDB Katalog durchsuchen (z.B. duck defuse, duck ultimate)',
+          '  duck <suche|url|!bang>  -> DUCK SEARCH (DuckDuckGo Websuche / !bang / URL oeffnen)',
+          '  cat <suchbegriff>        -> R14 PRO Katalog durchsuchen (z.B. cat defuse, cat ultimate)',
           '  cmd                      -> Natives Windows cmd.exe Fenster oeffnen',
           '  landing | taktik | gamemode -> Direkt zwischen den 3 Seiten wechseln'
         ].join('\n'),
@@ -534,16 +535,26 @@
     }
 
     if (lc === 'duck') {
+      const q = parts.slice(1).join(' ').trim();
+      const targetUrl = !q
+        ? 'https://duckduckgo.com/'
+        : (/^https?:\/\//i.test(q) ? q : (/^[^\s]+\.[a-z]{2,}(\/.*)?$/i.test(q) ? `https://${q}` : `https://duckduckgo.com/?q=${encodeURIComponent(q)}`));
+      printLine(`DUCK SEARCH -> ${targetUrl}`, 'ltdev-ln-ok');
+      try { window.open(targetUrl, '_blank', 'noopener'); } catch (_) {}
+      return;
+    }
+
+    if (lc === 'cat' || lc === 'duckdb') {
       const q = parts.slice(1).join(' ');
       try {
         const res = await fetch(`${API_BASE}/api/duckdb?q=${encodeURIComponent(q)}`, { cache: 'no-store' });
         const db = await res.json();
-        printLine(`DuckDB (${db.count} Treffer · ${db.elapsedMs}ms):`, 'ltdev-ln-ok');
+        printLine(`R14 KATALOG (${db.count} Treffer · ${db.elapsedMs}ms):`, 'ltdev-ln-ok');
         (db.rows || []).slice(0, 10).forEach((row) => {
           printLine(`  [${row.cat}] ${row.key} = ${row.val} · ${row.desc}`);
         });
       } catch (_) {
-        printLine('× DuckDB Endpunkt nicht erreichbar.', 'ltdev-ln-err');
+        printLine('× Katalog-Endpunkt nicht erreichbar.', 'ltdev-ln-err');
       }
       return;
     }

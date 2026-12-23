@@ -4,811 +4,776 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#fa1e4e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23060608'/%3E%3Cpath d='M16 14h10v26h22v10H16z' fill='%23fa1e4e'/%3E%3C/svg%3E">
 <link rel="manifest" href="./manifest.json">
-<title>LEETERM[WEB]™* · 1.33.007.77*_testphase-001[ALPHA] | LΞΞ7ΞÐ™ R14 PRO</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112.5,600..800;125,700..900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>LEETERM[TUI]™ · v1.33.7.008[beta] | LΞΞ7ΞÐ™ R14 PRO</title>
+<link rel="stylesheet" href="./vendor/tuicss/tuicss-leeted.css">
 <style>
-:root,
-[data-theme="dark"] {
-  --bg: #060608;
-  --surface-1: #0e0e10;
-  --surface-2: #15151a;
-  --fg-1: #f6f6f7;
-  --fg-2: #c9c9d0;
-  --fg-3: #828290;
-  --accent: #fa1e4e;
-  --accent-ink: #fa1e4e;
-  --acc-rgb: 250, 30, 78;
-  --glow: 0 0 18px rgba(250, 30, 78, .5);
-  --ok: #00d084;
-  --warn: #ffb800;
-  --err: #ff3b5c;
-  --info: #55acee;
-  --pink: #ec4899;
-  --border-1: rgba(255, 255, 255, .10);
-  --border-2: rgba(250, 30, 78, .42);
-  --cut: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
-  --cut-s: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
-}
-[data-theme="light"] {
-  --bg: #f6f6f7;
-  --surface-1: #ffffff;
-  --surface-2: #ececf1;
-  --fg-1: #0e0e10;
-  --fg-2: #2c2c35;
-  --fg-3: #646472;
-  --accent: #fa1e4e;
-  --accent-ink: #c80a36;
-  --acc-rgb: 200, 10, 54;
-  --glow: 0 0 14px rgba(250, 30, 78, .25);
-  --border-1: rgba(14, 14, 16, .14);
-  --border-2: rgba(200, 10, 54, .45);
-}
-[data-theme="matrix"] {
-  --bg: #060608;
-  --surface-1: #0e0e10;
-  --surface-2: #121510;
-  --fg-1: #f6f6f7;
-  --fg-2: #c9c9d0;
-  --fg-3: #7f9468;
-  --accent: #b6ff00;
-  --accent-ink: #b6ff00;
-  --acc-rgb: 182, 255, 0;
-  --glow: 0 0 22px rgba(182, 255, 0, .72), 0 0 4px rgba(230, 255, 90, .85);
-  --border-1: rgba(182, 255, 0, .18);
-  --border-2: rgba(182, 255, 0, .55);
-}
+  .tui-top-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .tui-work-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  @media (max-width: 1080px) {
+    .tui-top-grid,
+    .tui-work-grid {
+      grid-template-columns: 1fr;
+    }
+  }
 
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html, body {
-  background: var(--bg);
-  color: var(--fg-1);
-  font-family: 'Inter', system-ui, sans-serif;
-  min-height: 100vh;
-  overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
-}
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(circle at 12% 10%, rgba(var(--acc-rgb), .12), transparent 38%),
-    radial-gradient(circle at 88% 85%, rgba(var(--acc-rgb), .08), transparent 40%),
-    linear-gradient(rgba(255, 255, 255, .02) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, .02) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
-  z-index: 0;
-}
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 10px;
+  }
+  @media (max-width: 780px) {
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .tui-tile {
+    border: 1px solid var(--tui-border);
+    background: var(--tui-panel-bg);
+    padding: 8px 9px;
+    min-width: 0;
+  }
+  .tui-tile span {
+    display: block;
+    font-size: 10px;
+    color: var(--fg-3);
+    text-transform: uppercase;
+  }
+  .tui-tile b {
+    display: block;
+    margin-top: 3px;
+    font-size: 13px;
+    color: var(--fg-1);
+    word-break: break-word;
+  }
 
-.mono { font-family: 'JetBrains Mono', monospace; }
-.lt-disp {
-  font-family: 'Archivo', sans-serif;
-  font-stretch: 125%;
-  text-transform: uppercase;
-  letter-spacing: .04em;
-}
-.lt-eyebrow {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: var(--accent-ink);
-}
-.lt-eyebrow::before { content: "// "; opacity: .8; }
+  .qr-box {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    padding: 10px;
+    border: 1px solid var(--tui-border);
+    background: var(--tui-panel-bg);
+    margin-top: 8px;
+  }
+  .qr-svg-wrap {
+    width: 112px;
+    height: 112px;
+    flex-shrink: 0;
+    background: #ffffff;
+    padding: 5px;
+    border: 2px solid var(--tui-border);
+  }
+  .qr-meta {
+    flex: 1;
+    min-width: 180px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .url-chip {
+    font-size: 11px;
+    color: var(--fg-1);
+    background: var(--tui-bg);
+    border: 1px solid var(--tui-border);
+    padding: 5px 7px;
+    word-break: break-all;
+  }
 
-.wrap { position: relative; z-index: 1; max-width: 1360px; margin: 0 auto; padding: 18px 20px 110px; }
+  /* Telemetry 44-Row Fieldsets */
+  .tele-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  @media (max-width: 780px) {
+    .tele-grid { grid-template-columns: 1fr; }
+  }
+  .tele-list {
+    display: grid;
+    gap: 3px;
+  }
+  .tele-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 11px;
+    padding: 2px 4px;
+    border-bottom: 1px dotted var(--border-1);
+  }
+  .tele-row:last-child { border-bottom: 0; }
+  .tele-k { color: var(--fg-3); white-space: nowrap; }
+  .tele-v { color: var(--fg-1); font-weight: 700; text-align: right; word-break: break-word; }
+  .tele-v.ok { color: var(--ok); }
+  .tele-v.pri { color: var(--accent-ink); }
 
-/* Header */
-.topbar {
-  position: sticky;
-  top: 0;
-  z-index: 40;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  padding: 12px 18px;
-  background: color-mix(in srgb, var(--surface-1) 92%, transparent);
-  backdrop-filter: blur(12px);
-  clip-path: var(--cut);
-  box-shadow: inset 0 0 0 1px var(--border-1);
-  margin-bottom: 18px;
-}
-.brand { display: flex; align-items: center; gap: 12px; }
-.brand-mark {
-  width: 38px;
-  height: 38px;
-  display: grid;
-  place-items: center;
-  background: var(--surface-2);
-  clip-path: var(--cut-s);
-  box-shadow: inset 0 0 0 1px var(--border-2), var(--glow);
-}
-.brand-title { font-size: 20px; font-weight: 800; line-height: 1.05; }
-.brand-title sup {
-  font-size: 10px;
-  color: var(--accent-ink);
-  vertical-align: super;
-  margin-left: 2px;
-  letter-spacing: .08em;
-}
-.brand-sub { font-size: 11px; color: var(--fg-3); margin-top: 2px; }
+  /* Catalog Filter & Table */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .rows {
+    max-height: 410px;
+    overflow-y: auto;
+    border: 1px solid var(--tui-border);
+    background: var(--tui-bg);
+  }
 
-.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.lt-seg {
-  display: inline-flex;
-  background: var(--surface-2);
-  padding: 3px;
-  clip-path: var(--cut-s);
-  box-shadow: inset 0 0 0 1px var(--border-1);
-}
-.lt-seg button {
-  border: 0;
-  background: transparent;
-  color: var(--fg-2);
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  font-weight: 600;
-  padding: 6px 10px;
-  cursor: pointer;
-  clip-path: var(--cut-s);
-  transition: background .16s ease, color .16s ease;
-}
-.lt-seg button.on {
-  background: var(--accent);
-  color: #060608;
-  box-shadow: var(--glow);
-}
+  /* Control Deck Sub-Grids */
+  .ctrl-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .ctrl-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  @media (max-width: 760px) {
+    .ctrl-3, .ctrl-2 { grid-template-columns: 1fr; }
+  }
+  .lbl-tui {
+    display: block;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--fg-3);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .prof-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  @media (max-width: 620px) {
+    .prof-bar { grid-template-columns: 1fr; }
+  }
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
 
-.lt-btn {
-  position: relative;
-  overflow: hidden;
-  border: 0;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 8px 14px;
-  font-family: 'Archivo', sans-serif;
-  font-stretch: 112%;
-  font-size: 12px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: .05em;
-  background: var(--surface-2);
-  color: var(--fg-1);
-  clip-path: var(--cut-s);
-  box-shadow: inset 0 0 0 1px var(--border-1);
-  transition: transform .12s ease, box-shadow .16s ease, background .16s ease;
-  text-decoration: none;
-}
-.lt-btn:hover { box-shadow: inset 0 0 0 1px var(--border-2); transform: translateY(-1px); }
-.lt-btn:active { transform: translateY(1px); }
-.lt-btn.pri { background: var(--accent); color: #060608; box-shadow: var(--glow); }
-.lt-btn.ok { background: color-mix(in srgb, var(--ok) 18%, var(--surface-2)); color: var(--ok); box-shadow: inset 0 0 0 1px rgba(0, 208, 132, .45); }
+  /* Distribution Bar */
+  .install-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+  @media (max-width: 960px) {
+    .install-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 540px) {
+    .install-grid { grid-template-columns: 1fr; }
+  }
+  .code-cmd {
+    margin-top: 5px;
+    padding: 5px 7px;
+    background: var(--tui-bg);
+    border: 1px solid var(--tui-border);
+    color: var(--ok);
+    font-size: 10.5px;
+    word-break: break-all;
+  }
 
-/* Led status pill */
-.led-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 11px;
-  background: var(--surface-2);
-  clip-path: var(--cut-s);
-  box-shadow: inset 0 0 0 1px var(--border-1);
-  font-size: 11px;
-}
-.lt-led {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--ok);
-  box-shadow: 0 0 10px var(--ok);
-}
-.lt-led.warn { background: var(--warn); box-shadow: 0 0 10px var(--warn); }
+  /* Hamburger Drawer (TUI Style) */
+  .ham-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 70;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.16s ease;
+  }
+  .ham-backdrop.open { opacity: 1; pointer-events: auto; }
+  .ham-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(370px, 94vw);
+    z-index: 75;
+    background: var(--tui-win-bg);
+    border-left: 2px solid var(--tui-border-hi);
+    box-shadow: -8px 0 0 var(--tui-shadow);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transform: translateX(104%);
+    transition: transform 0.18s ease;
+    overflow-y: auto;
+  }
+  .ham-drawer.open { transform: translateX(0); }
+  .ham-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    padding: 7px 9px;
+    border: 1px solid var(--tui-border);
+    background: var(--tui-panel-bg);
+    color: var(--fg-1);
+    text-decoration: none;
+    font-family: var(--tui-font);
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: left;
+  }
+  .ham-item:hover {
+    border-color: var(--tui-border-hi);
+    background: rgba(var(--acc-rgb), 0.12);
+  }
+  .ham-item small { color: var(--accent-ink); font-size: 10.5px; }
+  .site-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    margin-top: 6px;
+  }
 
-/* Hero & Grid */
-.hero {
-  display: grid;
-  grid-template-columns: 1.55fr 1fr;
-  gap: 16px;
-  margin-bottom: 18px;
-}
-@media (max-width: 980px) { .hero { grid-template-columns: 1fr; } }
+  /* Bottom-Edge Hover DUCK SEARCH Omnibox */
+  .duck-hover-bar {
+    position: fixed;
+    left: 50%;
+    bottom: 52px;
+    width: min(760px, 94vw);
+    z-index: 68;
+    background: var(--tui-win-bg);
+    border: 2px solid var(--tui-border-hi);
+    box-shadow: 6px 6px 0 var(--tui-shadow);
+    padding: 8px 10px;
+    transform: translate(-50%, calc(100% + 48px));
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.18s ease, opacity 0.18s ease;
+  }
+  .duck-hover-bar.visible {
+    transform: translate(-50%, 0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .duck-results {
+    max-height: 200px;
+    overflow-y: auto;
+    display: grid;
+    gap: 4px;
+    margin-bottom: 6px;
+  }
+  .duck-results:empty { display: none; }
+  .duck-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 5px 8px;
+    background: var(--tui-panel-bg);
+    border: 1px solid var(--tui-border);
+    font-size: 11px;
+  }
+  .duck-input-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
 
-.card {
-  contain: content;
-  background: var(--surface-1);
-  clip-path: var(--cut);
-  box-shadow: inset 0 0 0 1px var(--border-1);
-  padding: 20px;
-}
-.card-accent { box-shadow: inset 0 0 0 1px var(--border-2); }
+  /* Toasts */
+  .toast-box {
+    position: fixed;
+    top: 54px;
+    right: 16px;
+    z-index: 90;
+    display: grid;
+    gap: 6px;
+  }
+  .lt-toast {
+    background: var(--tui-win-bg);
+    border: 2px solid var(--tui-border-hi);
+    box-shadow: 4px 4px 0 var(--tui-shadow);
+    padding: 8px 12px;
+    font-size: 11.5px;
+    max-width: 360px;
+    color: var(--fg-1);
+  }
 
-.ver-banner {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 5px 10px;
-  margin-bottom: 12px;
-  background: rgba(var(--acc-rgb), .12);
-  box-shadow: inset 0 0 0 1px var(--border-2);
-  clip-path: var(--cut-s);
-  font-size: 11px;
-  color: var(--accent-ink);
-}
-.hero h1 { font-size: clamp(24px, 3vw, 36px); line-height: 1.08; margin-bottom: 10px; }
-.hero p { color: var(--fg-2); font-size: 13.5px; line-height: 1.55; margin-bottom: 16px; }
-
-.kpi-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
-}
-@media (max-width: 720px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.lt-tile {
-  background: var(--surface-2);
-  clip-path: var(--cut-s);
-  box-shadow: inset 0 0 0 1px var(--border-1);
-  padding: 12px;
-  transition: transform .18s ease, box-shadow .18s ease;
-}
-.lt-tile:hover {
-  transform: perspective(600px) rotateX(3deg) translateY(-2px);
-  box-shadow: inset 0 0 0 1px var(--border-2);
-}
-.lt-tile b { display: block; font-size: 16px; color: var(--fg-1); margin-top: 4px; }
-.lt-tile span { font-size: 11px; color: var(--fg-3); }
-
-/* QR & Share */
-.share-tabs { display: flex; gap: 8px; margin: 12px 0; }
-.qr-box {
-  display: flex;
-  gap: 14px;
-  align-items: center;
-  padding: 12px;
-  background: var(--surface-2);
-  clip-path: var(--cut-s);
-  box-shadow: inset 0 0 0 1px var(--border-1);
-}
-.qr-svg-wrap {
-  width: 128px;
-  height: 128px;
-  flex-shrink: 0;
-  background: #ffffff;
-  padding: 6px;
-  clip-path: var(--cut-s);
-}
-.qr-meta { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
-.url-chip {
-  font-size: 11px;
-  color: var(--fg-1);
-  background: var(--bg);
-  padding: 6px 8px;
-  box-shadow: inset 0 0 0 1px var(--border-1);
-  word-break: break-all;
-}
-
-/* Main Workspace Tabs & Explorer */
-.grid-2 { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; margin-bottom: 18px; }
-@media (max-width: 980px) { .grid-2 { grid-template-columns: 1fr; } }
-
-.filter-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 12px 0; }
-.search-in {
-  flex: 1;
-  min-width: 190px;
-  background: var(--surface-2);
-  color: var(--fg-1);
-  border: 0;
-  padding: 9px 12px;
-  clip-path: var(--cut-s);
-  box-shadow: inset 0 0 0 1px var(--border-1);
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 12px;
-  outline: none;
-}
-.search-in:focus { box-shadow: inset 0 0 0 1px var(--border-2); }
-
-.rows { display: grid; gap: 8px; max-height: 440px; overflow-y: auto; padding-right: 4px; }
-.row-item {
-  contain: content;
-  display: grid;
-  grid-template-columns: 92px 1fr auto;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 12px;
-  background: var(--surface-2);
-  clip-path: var(--cut-s);
-  box-shadow: inset 0 0 0 1px var(--border-1);
-}
-.row-cat {
-  font-size: 10px;
-  font-weight: 700;
-  padding: 4px 7px;
-  text-align: center;
-  background: rgba(var(--acc-rgb), .14);
-  color: var(--accent-ink);
-  clip-path: var(--cut-s);
-}
-.row-desc { font-size: 12px; color: var(--fg-2); margin-top: 2px; }
-.row-val { font-size: 11px; color: var(--ok); text-align: right; white-space: nowrap; }
-
-/* Settings List & Nano Install */
-.kv-list { display: grid; gap: 8px; margin-top: 12px; }
-.kv {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding: 9px 12px;
-  background: var(--surface-2);
-  clip-path: var(--cut-s);
-  box-shadow: inset 0 0 0 1px var(--border-1);
-  font-size: 12px;
-}
-.kv span:first-child { color: var(--fg-3); }
-.kv span:last-child { color: var(--fg-1); font-weight: 600; text-align: right; }
-
-.install-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
-@media (max-width: 900px) { .install-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 540px) { .install-grid { grid-template-columns: 1fr; } }
-
-.code-cmd {
-  margin-top: 8px;
-  padding: 8px 10px;
-  background: var(--bg);
-  font-size: 11px;
-  color: var(--ok);
-  box-shadow: inset 0 0 0 1px var(--border-1);
-  word-break: break-all;
-}
-
-/* Ticker */
-.lt-ticker {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 25;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  height: 30px;
-  padding: 0 14px;
-  background: var(--surface-1);
-  border-top: 1px solid var(--border-1);
-  font-size: 11px;
-}
-.lt-ticker .tag {
-  background: var(--accent);
-  color: #060608;
-  padding: 2px 7px;
-  font-weight: 800;
-  clip-path: var(--cut-s);
-}
-.lt-ticker .run { color: var(--fg-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-
-/* Hamburger Drawer */
-.ham-backdrop {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, .62);
-  backdrop-filter: blur(4px);
-  z-index: 70;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity .2s ease;
-}
-.ham-backdrop.open { opacity: 1; pointer-events: auto; }
-.ham-drawer {
-  position: fixed;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  width: min(360px, 92vw);
-  z-index: 75;
-  background: var(--surface-1);
-  box-shadow: inset 1px 0 0 var(--border-2), -12px 0 36px rgba(0, 0, 0, .65);
-  padding: 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  transform: translateX(104%);
-  transition: transform .22s cubic-bezier(.22, 1, .36, 1);
-  overflow-y: auto;
-}
-.ham-drawer.open { transform: translateX(0); }
-.ham-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid var(--border-1); }
-.ham-group { display: flex; flex-direction: column; gap: 7px; }
-.ham-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  width: 100%;
-  border: 0;
-  text-align: left;
-  cursor: pointer;
-  padding: 10px 12px;
-  background: var(--surface-2);
-  color: var(--fg-1);
-  text-decoration: none;
-  clip-path: var(--cut-s);
-  box-shadow: inset 0 0 0 1px var(--border-1);
-  font-size: 12.5px;
-  font-weight: 600;
-  transition: box-shadow .15s ease, transform .12s ease;
-}
-.ham-item:hover { box-shadow: inset 0 0 0 1px var(--border-2); transform: translateX(-2px); }
-.ham-item small { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--accent-ink); }
-.ham-bottom { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border-1); }
-.site-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-top: 8px; }
-
-/* ESC Slide-Up Web Terminal */
-.term-drawer {
-  position: fixed;
-  left: 50%;
-  bottom: 30px;
-  width: min(1040px, 96vw);
-  z-index: 65;
-  background: color-mix(in srgb, var(--surface-1) 96%, #000);
-  clip-path: var(--cut);
-  box-shadow: inset 0 0 0 1px var(--border-2), 0 -10px 40px rgba(0, 0, 0, .75);
-  transform: translate(-50%, calc(100% + 44px));
-  transition: transform .24s cubic-bezier(.22, 1, .36, 1);
-  display: flex;
-  flex-direction: column;
-}
-.term-drawer.open { transform: translate(-50%, 0); }
-.term-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 10px 14px;
-  background: var(--surface-2);
-  border-bottom: 1px solid var(--border-1);
-}
-.term-log {
-  height: 230px;
-  overflow-y: auto;
-  padding: 12px 14px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 12px;
-  line-height: 1.5;
-  color: var(--fg-2);
-}
-.term-log .ok { color: var(--ok); }
-.term-log .acc { color: var(--accent-ink); }
-.term-form { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-top: 1px solid var(--border-1); background: var(--bg); }
-.term-form input {
-  flex: 1;
-  background: transparent;
-  border: 0;
-  outline: none;
-  color: var(--fg-1);
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 12.5px;
-}
-
-/* Bottom-Edge Hover DuckDB Search Bar (auto-hide 2000ms on mouse leave) */
-.duck-hover-bar {
-  position: fixed;
-  left: 50%;
-  bottom: 36px;
-  width: min(720px, 94vw);
-  z-index: 68;
-  background: color-mix(in srgb, var(--surface-1) 96%, #000);
-  clip-path: var(--cut);
-  box-shadow: inset 0 0 0 1px var(--border-2), var(--glow);
-  padding: 10px 12px;
-  transform: translate(-50%, calc(100% + 48px));
-  opacity: 0;
-  pointer-events: none;
-  transition: transform .22s ease, opacity .22s ease;
-}
-.duck-hover-bar.visible {
-  transform: translate(-50%, 0);
-  opacity: 1;
-  pointer-events: auto;
-}
-.duck-results {
-  max-height: 210px;
-  overflow-y: auto;
-  display: grid;
-  gap: 6px;
-  margin-bottom: 8px;
-}
-.duck-results:empty { display: none; }
-.duck-row {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 6px 9px;
-  background: var(--surface-2);
-  font-size: 11px;
-  box-shadow: inset 0 0 0 1px var(--border-1);
-}
-.duck-input-row { display: flex; align-items: center; gap: 8px; }
-.duck-input-row input {
-  flex: 1;
-  background: var(--surface-2);
-  color: var(--fg-1);
-  border: 0;
-  padding: 8px 11px;
-  clip-path: var(--cut-s);
-  box-shadow: inset 0 0 0 1px var(--border-1);
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 12px;
-  outline: none;
-}
-
-.toast-box { position: fixed; top: 72px; right: 20px; z-index: 90; display: grid; gap: 8px; }
-.lt-toast {
-  background: var(--surface-1);
-  clip-path: var(--cut-s);
-  box-shadow: inset 0 0 0 1px var(--border-2), var(--glow);
-  padding: 10px 14px;
-  font-size: 12px;
-  max-width: 340px;
-}
+  /* Feature Modal Grid */
+  .feat-card {
+    border: 1px solid var(--tui-border);
+    background: var(--tui-panel-bg);
+    padding: 9px 10px;
+    margin-bottom: 8px;
+  }
+  .feat-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .feat-sub-list {
+    margin-top: 8px;
+    padding-top: 7px;
+    border-top: 1px dashed var(--tui-border);
+    display: grid;
+    gap: 6px;
+  }
+  .feat-sub-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 6px;
+    background: var(--tui-bg);
+    border: 1px solid var(--border-1);
+    font-size: 11px;
+  }
 </style>
 </head>
 <body>
 <div class="toast-box" id="toastBox"></div>
 
-<header class="topbar">
-  <div class="brand">
-    <div class="brand-mark" aria-hidden="true">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-        <polygon points="3,3 21,3 21,21 3,21" stroke="currentColor" stroke-width="1.6" opacity=".35"/>
-        <path d="M6 6h4v8h8v4H6z" fill="var(--accent)"/>
-      </svg>
+<div class="tui-screen">
+  <!-- TOP TUI MENUBAR -->
+  <header class="tui-menubar" role="navigation" aria-label="TUI Menubar">
+    <div class="tui-menubar-left">
+      <div class="tui-brand">■ LΞΞ7ΞÐ™ LEETERM[TUI] v1.33.7.008[beta]</div>
+      <a class="tui-menuitem active" href="#tuiWinTelemetry"><span class="tui-key">[F1]</span> Telemetrie</a>
+      <a class="tui-menuitem" href="./taktik.html" id="topTaktikLink"><span class="tui-key">[F2]</span> Taktik-Board</a>
+      <a class="tui-menuitem" href="./gamemode.html" id="topGameModeLink"><span class="tui-key">[F3]</span> GameMode TUI</a>
+      <button type="button" class="tui-menuitem" id="btnOpenCfgModal"><span class="tui-key">[F4]</span> CS2 Funktionen</button>
+      <a class="tui-menuitem" href="#secBackups" id="btnJumpBackups"><span class="tui-key">[F5]</span> Backups</a>
+      <a class="tui-menuitem" href="#secProfiles" id="btnJumpProfiles"><span class="tui-key">[F6]</span> Profiles</a>
+      <button type="button" class="tui-menuitem" id="btnToggleTerm"><span class="tui-key">[ESC]</span> CMD Konsole</button>
     </div>
-    <div>
-      <div class="brand-title lt-disp">LΞΞ7ΞÐ™ · LEETERM[WEB]<sup>tm*</sup></div>
-      <div class="brand-sub mono" id="brandSub">LΞΞ7ΞÐ™ R14 PRO · 1.33.007.77*_testphase-001[ALPHA] · Jan 2027 → 1.33.007.77*</div>
+
+    <div class="tui-menubar-right">
+      <div class="tui-badge">
+        <span class="tui-led" id="apiLed"></span>
+        <span id="apiStatusTxt">PORT 1337 · CONNECTING</span>
+      </div>
+      <div class="tui-seg" role="group" aria-label="Theme">
+        <button type="button" class="on" data-theme-btn="dark">Dunkel</button>
+        <button type="button" data-theme-btn="light">Hell</button>
+        <button type="button" data-theme-btn="matrix">Matrix</button>
+      </div>
+      <div class="tui-seg" role="group" aria-label="Language">
+        <button type="button" class="on" data-lang-btn="de">DE</button>
+        <button type="button" data-lang-btn="en">EN</button>
+      </div>
+      <button type="button" class="tui-button pri sm" id="btnHamOpen">[F10] Menue</button>
+    </div>
+  </header>
+
+  <main class="tui-container">
+    <!-- TOP ROW: WORKSTATION OVERVIEW + QR ACCESS -->
+    <section class="tui-top-grid">
+      <article class="tui-window tui-window-accent">
+        <div class="tui-titlebar">
+          <div class="tui-titlebar-left"><span>[■]</span> <span id="heroTitle">LEETERM[TUI]™ · R14 PRO WORKSTATION</span></div>
+          <div class="tui-titlebar-controls"><span class="tui-badge">BASELINE: R14-GOLD-2026-12-12</span> <span>[─][□]</span></div>
+        </div>
+        <div class="tui-window-inner">
+          <div class="tui-badge pri" id="brandSub">◆ LΞΞ7ΞÐ™ R14 PRO · v1.33.7.008[beta] · 100% OFFLINE TUICSS</div>
+          <p id="heroDesc" style="margin:8px 0 0;font-size:12px;color:var(--fg-2);">
+            Echtzeit-Telemetrie fuer Partner, Investoren und Pro-Teams: Source 2 R14 PRO Sub-Tick Config-Matrix (0.00ms SDL), kalibrierte Netzwerk-Pipeline (MTU 1460 / VPN 1420 · Live-TTL), Reflex/Kontrast-Profile, Backup-Vault und DUCK SEARCH Adressleiste.
+          </p>
+          <div class="kpi-grid">
+            <div class="tui-tile">
+              <span>SUB-TICK SDL</span>
+              <b>0.00 ms</b>
+              <span id="kpiCfg">86 R14 PRO Files (BOM-Free)</span>
+            </div>
+            <div class="tui-tile">
+              <span>NETZWERK / MTU</span>
+              <b id="kpiNet">1460 / 1420</b>
+              <span id="kpiTtl">TTL Auto · Rate 98304</span>
+            </div>
+            <div class="tui-tile">
+              <span>VIDEO / LATENZ</span>
+              <b id="kpiVideo">999 Hz · Reflex 2</b>
+              <span id="kpiContrast">Kontrast 1 · ULTIMATE</span>
+            </div>
+            <div class="tui-tile">
+              <span>GAME MODE</span>
+              <b id="kpiGm">STANDBY</b>
+              <span>Whitelist-Schutz</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="tui-window">
+        <div class="tui-titlebar">
+          <div class="tui-titlebar-left"><span>[■]</span> <span>TABLET &amp; SMARTPHONE QR ACCESS</span></div>
+          <div class="tui-titlebar-controls"><span>[─][□]</span></div>
+        </div>
+        <div class="tui-window-inner">
+          <div class="tui-seg" style="width:100%;">
+            <button type="button" class="on" data-share="lan" style="flex:1;">LAN Tablet (:1337)</button>
+            <button type="button" data-share="local" style="flex:1;">Localhost</button>
+            <button type="button" data-share="web" style="flex:1;">GitHub Pages</button>
+          </div>
+          <div class="qr-box">
+            <div class="qr-svg-wrap" id="qrSvgWrap"></div>
+            <div class="qr-meta">
+              <span class="lbl-tui" style="margin:0;">AKTIVE ZIEL-URL</span>
+              <div class="url-chip" id="shareUrlText">http://192.168.2.69:1337</div>
+              <div class="btn-row">
+                <button type="button" class="tui-button pri sm" id="btnCopyShare">Link kopieren</button>
+                <button type="button" class="tui-button sm" id="btnOpenShare">Oeffnen</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- MAIN WORKSPACE: WINDOW 1 (44 LIVE TELEMETRY) + WINDOW 3 (LIVE CONTROL DECK) -->
+    <section class="tui-work-grid">
+      <!-- TUI WINDOW 1: 42+ LIVE TELEMETRY & HARDWARE STATUS -->
+      <article class="tui-window" id="tuiWinTelemetry">
+        <div class="tui-titlebar">
+          <div class="tui-titlebar-left"><span>[■]</span> <span>WIN-01 :: 44+ LIVE TELEMETRIE &amp; HARDWARE STATUS</span></div>
+          <div class="tui-titlebar-controls">
+            <span class="tui-badge ok" id="teleCountBadge">44 ROWS</span>
+            <button type="button" class="tui-button sm" id="btnRefreshTele">Refresh</button>
+          </div>
+        </div>
+        <div class="tui-window-inner">
+          <div class="tele-grid" id="telemetryFieldsets"></div>
+          <hr class="tui-divider">
+          <fieldset class="tui-fieldset">
+            <legend>┌─ AKTIVE ENGINE PARAMETER (LIVE KV) ─┐</legend>
+            <div class="tele-list" id="liveKvList"></div>
+          </fieldset>
+        </div>
+      </article>
+
+      <!-- TUI WINDOW 3: LIVE CONTROL DECK (RATE, TICK, RAGDOLLS, PROFILES, BACKUPS) -->
+      <article class="tui-window tui-window-accent" id="tuiWinControl">
+        <div class="tui-titlebar">
+          <div class="tui-titlebar-left"><span>[■]</span> <span>WIN-03 :: LIVE CONTROL DECK · PROFILES · BACKUPS</span></div>
+          <div class="tui-titlebar-controls"><span>REBOOT-PERSISTENT</span></div>
+        </div>
+        <div class="tui-window-inner" style="display:flex;flex-direction:column;gap:10px;">
+          <!-- NETCODE & RATE -->
+          <fieldset class="tui-fieldset tui-fieldset-hi">
+            <legend>┌─ RATE &amp; PARALLELES WINDOWS AFD WINDOW ─┐</legend>
+            <div class="tui-seg" id="webRateSeg" style="width:100%;">
+              <button type="button" class="on" data-rate="LOW" style="flex:1;">LOW · 98k</button>
+              <button type="button" data-rate="MID" style="flex:1;">MID · 393k</button>
+              <button type="button" data-rate="HIGH" style="flex:1;">HIGH · 524k</button>
+              <button type="button" data-rate="LAN" style="flex:1;">ULTRA · 786k</button>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;margin-top:6px;font-size:11px;">
+              <span class="tui-badge ok" id="webAfdReadout">WIN-AFD PARALLEL: 64 KB (65536 B) · TcpWindowSize=65536</span>
+              <span class="tui-badge pri" id="webRateValBadge">rate 98304</span>
+            </div>
+          </fieldset>
+
+          <!-- CS2 EXTRA TICK & KILL-RAGDOLLS + PARALLEL WINDOWS NETSETTINGS -->
+          <fieldset class="tui-fieldset">
+            <legend>┌─ CS2 EXTRA TICK (0/1/2) &amp; KILL-RAGDOLLS (1/0) ─┐</legend>
+            <div class="ctrl-2">
+              <div>
+                <span class="lbl-tui">cl_net_buffer_ticks (STD = 1)</span>
+                <div class="tui-seg" id="webTickSeg" style="width:100%;">
+                  <button type="button" data-tick="0" style="flex:1;">0 DIREKT</button>
+                  <button type="button" class="on" data-tick="1" style="flex:1;">1 NEU-STD</button>
+                  <button type="button" data-tick="2" style="flex:1;">2 LOSS</button>
+                </div>
+              </div>
+              <div>
+                <span class="lbl-tui">cl_predict_kill_ragdolls (STD = 1)</span>
+                <div class="tui-seg" id="webRagdollSeg" style="width:100%;">
+                  <button type="button" class="on" data-rag="1" style="flex:1;">1 EIN (STD)</button>
+                  <button type="button" data-rag="0" style="flex:1;">0 AUS</button>
+                </div>
+              </div>
+            </div>
+            <div style="margin-top:6px;">
+              <span class="tui-badge" id="webWinNetReadout" style="width:100%;justify-content:space-between;">
+                <span>WIN-NET PARALLEL (TICK 1): AckFreq=1 · TcpNoDelay=1 · DelAck=0 · ThrottlingIdx=10</span>
+              </span>
+            </div>
+          </fieldset>
+
+          <!-- FREQ / VIDEO / CONSOLE -->
+          <fieldset class="tui-fieldset">
+            <legend>┌─ FREQUENZ · VIDEO PRESET · CS2 KONSOLE ─┐</legend>
+            <div class="ctrl-3">
+              <div>
+                <span class="lbl-tui">FREQUENZ (999 HZ STD)</span>
+                <div class="tui-seg" id="webFreqSeg" style="width:100%;">
+                  <button type="button" class="on" data-wfq="999" style="flex:1;">999 Hz</button>
+                  <button type="button" data-wfq="143" style="flex:1;">143 Hz</button>
+                </div>
+              </div>
+              <div>
+                <span class="lbl-tui">VIDEO / NVIDIA PRESET</span>
+                <div class="tui-seg" id="webPresetSeg" style="width:100%;">
+                  <button type="button" class="on" data-wvp="ULTIMATE" style="flex:1;">ULT</button>
+                  <button type="button" data-wvp="LEETED" style="flex:1;">LΞΞ7</button>
+                  <button type="button" data-wvp="BOOST" style="flex:1;">BOOST</button>
+                </div>
+              </div>
+              <div>
+                <span class="lbl-tui">CS2 KONSOLE</span>
+                <div class="tui-seg" id="webDebugSeg" style="width:100%;">
+                  <button type="button" class="on" data-wdbg="0" style="flex:1;">USER</button>
+                  <button type="button" data-wdbg="1" style="flex:1;">DEBUG</button>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- SETUP PROFIL MANAGER + DIFF-GUARD -->
+          <fieldset class="tui-fieldset" id="secProfiles">
+            <legend>┌─ SETUP-PROFIL-MANAGER &amp; DIFF-GUARD ─┐</legend>
+            <div class="prof-bar">
+              <select class="tui-select" id="webProfileSelect" aria-label="Setup-Profil waehlen"></select>
+              <input class="tui-input" id="webProfileNameInput" type="text" maxlength="40" placeholder="Neuer Profil-Name (z.B. Faceit Match)">
+            </div>
+            <div class="btn-row">
+              <button type="button" class="tui-button pri sm" id="btnWebCreateProfile">+ PROFIL ANLEGEN</button>
+              <button type="button" class="tui-button ok sm" id="btnWebApplyProfile">PROFIL NUTZEN</button>
+              <button type="button" class="tui-button sm" id="btnWebDeleteProfile">LOESCHEN</button>
+              <button type="button" class="tui-button warn sm" id="btnWebResetDefaults">WERKSEINSTELLUNG</button>
+              <button type="button" class="tui-button sm" id="btnWebTierGuard">PRESET-WECHSEL (GUARD)</button>
+            </div>
+            <div id="webDirtyBanner" style="margin-top:6px;font-size:10.5px;color:var(--fg-3);">
+              Profil-Status: Synchron mit aktivem Profil (Diff-Guard scharf bei manueller Aenderung).
+            </div>
+          </fieldset>
+
+          <!-- GAME-FEELING BACKUP & RESTORE -->
+          <fieldset class="tui-fieldset" id="secBackups">
+            <legend>┌─ GAME-FEELING BACKUP &amp; RESTORE (DOKUMENTE\LEETED_BACKUPS) ─┐</legend>
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:11px;margin-bottom:6px;">
+              <span class="tui-badge" id="backupPathBadge">C:\Users\BAZE²\Documents\LEETED_BACKUPS</span>
+              <span class="tui-badge ok" id="backupStatsBadge">Snapshots: -- · Letztes: --</span>
+            </div>
+            <div class="btn-row" style="margin-bottom:6px;">
+              <button type="button" class="tui-button pri sm" data-bk-mode="backup_fast">[5] Schnell-Komplett</button>
+              <button type="button" class="tui-button sm" data-bk-area="Netcode">[2] Netcode</button>
+              <button type="button" class="tui-button sm" data-bk-area="Mouse">[3] Maus</button>
+              <button type="button" class="tui-button sm" data-bk-area="GameFeeling">[4] Game-Feeling</button>
+              <button type="button" class="tui-button sm" data-bk-area="Registry">[1] Voll-Registry</button>
+              <button type="button" class="tui-button ok sm" data-bk-mode="gen_restore">[7] RESTORE_ALL.bat</button>
+              <button type="button" class="tui-button sm" data-bk-mode="open_dir">Ordner</button>
+              <button type="button" class="tui-button sm" id="btnRefreshBackups">Sync</button>
+            </div>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <input class="tui-input" id="webFixNameInput" type="text" maxlength="32" value="LEETED_1to1" placeholder="MouseFix Name">
+              <button type="button" class="tui-button warn sm" id="btnCreateMouseFix">[6] MouseFix erstellen</button>
+            </div>
+            <div id="backupStatusLog" style="margin-top:6px;font-size:10.5px;color:var(--fg-2);">
+              Bereit · Kein automatischer reg import / reboot ohne explizite Bestaetigung.
+            </div>
+          </fieldset>
+
+          <!-- QUICK LAUNCH ACTIONS -->
+          <div class="btn-row">
+            <button type="button" class="tui-button pri sm" data-action="cs2_clean">Clean &amp; CS2 Start (730)</button>
+            <button type="button" class="tui-button warn sm" id="btnWebGameModeCs2">GAME MODE + CS2 (730)</button>
+            <button type="button" class="tui-button sm" data-action="npi_open">NVIDIA Inspector</button>
+            <button type="button" class="tui-button ok sm" id="btnOpenCfgDeck">[F4] CS2 Funktionen</button>
+            <a class="tui-button ok sm" href="./gamemode.html">GameMode TUI</a>
+            <button type="button" class="tui-button sm" data-action="discord_pip">Discord PiP</button>
+            <button type="button" class="tui-button sm" data-action="teamspeak">TeamSpeak 3</button>
+            <button type="button" class="tui-button sm" data-action="server_picker">Server Picker</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- TUI WINDOW 2: PARAMETER-KATALOG & /CFG FILTER -->
+    <section class="tui-window" id="tuiWinCatalog" style="margin-bottom:12px;">
+      <div class="tui-titlebar">
+        <div class="tui-titlebar-left"><span>[■]</span> <span>WIN-02 :: PARAMETER-KATALOG &amp; /CFG FILTER</span></div>
+        <div class="tui-titlebar-controls"><span class="tui-badge" id="catCountBadge">0 HITS</span> <span>[─][□]</span></div>
+      </div>
+      <div class="tui-window-inner">
+        <div class="filter-bar">
+          <div class="tui-seg" id="catSeg">
+            <button type="button" class="on" data-cat="ALL">ALL</button>
+            <button type="button" data-cat="CFG">CFG</button>
+            <button type="button" data-cat="NET">NET</button>
+            <button type="button" data-cat="SYS">SYS</button>
+            <button type="button" data-cat="GPU">GPU</button>
+            <button type="button" data-cat="MOUSE">MOUSE</button>
+            <button type="button" data-cat="AUDIO">AUDIO</button>
+          </div>
+          <input type="text" class="tui-input" id="mainSearchInput" style="flex:1;min-width:210px;" placeholder="Filter /cfg (z.B. attax, 0.405, tick, ragdolls, mtu, mousefix, faceit)...">
+        </div>
+        <div class="rows tui-scroll">
+          <table class="tui-table">
+            <thead>
+              <tr>
+                <th style="width:110px;">CAT · TIER</th>
+                <th style="width:240px;">PARAMETER / BIND</th>
+                <th style="width:180px;">WERT</th>
+                <th>BESCHREIBUNG</th>
+              </tr>
+            </thead>
+            <tbody id="catalogRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- DISTRIBUTION & CLI -->
+    <section class="tui-window">
+      <div class="tui-titlebar">
+        <div class="tui-titlebar-left"><span>[■]</span> <span>WIN-04 :: LΞΞ7ΞÐ™ NANO APP · NPM · GIT · OFFLINE DISTRIBUTION</span></div>
+        <div class="tui-titlebar-controls"><span>[─][□]</span></div>
+      </div>
+      <div class="tui-window-inner">
+        <div class="install-grid">
+          <div class="tui-tile">
+            <span>01 · ANDROID / TABLET APK-PWA</span>
+            <b>LΞΞ7ΞÐ™ NANO APP</b>
+            <div class="code-cmd">Chrome Menue ► App installieren</div>
+          </div>
+          <div class="tui-tile">
+            <span>02 · NPM GLOBAL CLI</span>
+            <b>NPM PACKAGE</b>
+            <div class="code-cmd">npm i -g git+https://github.com/7IKED/LEETERM-WEB-TM.git</div>
+          </div>
+          <div class="tui-tile">
+            <span>03 · GIT / DMC CLONE</span>
+            <b>SOURCE REPOSITORY</b>
+            <div class="code-cmd">git clone https://github.com/7IKED/LEETERM-WEB-TM.git</div>
+          </div>
+          <div class="tui-tile">
+            <span>04 · FALLBACK / RELEASES</span>
+            <b>GITHUB APP STORE</b>
+            <div class="code-cmd">github.com/7IKED/LEETERM-WEB-TM</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- CS2 FUNKTIONS- & SUBFUNKTIONS-UMSCHALTER MODAL -->
+<div class="modal-scrim" id="csFeatureModal" role="dialog" aria-modal="true" aria-label="CS2 Funktions-Umschalter">
+  <div class="tui-modal">
+    <div class="tui-titlebar">
+      <div class="tui-titlebar-left"><span>[■]</span> <span>CS2 R14 PRO :: FUNKTIONS- &amp; SUBFUNKTIONS-UMSCHALTER (ALT / NEU / AUS)</span></div>
+      <div class="tui-titlebar-controls">
+        <button type="button" class="tui-button sm" id="btnCloseCfgModal">ESC ×</button>
+      </div>
+    </div>
+    <div class="tui-modal-body tui-scroll">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+        <div class="btn-row">
+          <button type="button" class="tui-button pri sm" id="btnCfgAllNew">ALLE NEU (v1.33.7.008 STD)</button>
+          <button type="button" class="tui-button warn sm" id="btnCfgAllOld">ALLE ALT (v1.33.7.007 GOLD)</button>
+        </div>
+        <span class="tui-badge" id="cfgOptionsSource">SCHEMA: /api/cfg-options</span>
+      </div>
+      <div id="cfgFeatureList"></div>
+    </div>
+    <div class="tui-modal-foot">
+      <span id="cfgSaveNotice" style="font-size:11px;color:var(--fg-2);">Aenderungen werden in cfg/user/user_options.cfg verankert.</span>
+      <div class="btn-row">
+        <button type="button" class="tui-button sm" id="btnCancelCfgModal">Schliessen</button>
+        <button type="button" class="tui-button ok solid sm" id="btnSaveCfgOptions">SPEICHERN &amp; IN USER_OPTIONS.CFG SCHREIBEN</button>
+      </div>
     </div>
   </div>
+</div>
 
-  <div class="controls">
-    <div class="led-pill mono">
-      <span class="lt-led" id="apiLed"></span>
-      <span id="apiStatusTxt">PORT 1337 · CONNECTING</span>
+<!-- PROFILE DIFF-GUARD MODAL -->
+<div class="modal-scrim" id="profileGuardModal" role="dialog" aria-modal="true" aria-label="Profile Diff-Guard">
+  <div class="tui-modal" style="width:min(680px,95vw);">
+    <div class="tui-titlebar">
+      <div class="tui-titlebar-left"><span>[■]</span> <span>PROFILE DIFF-GUARD :: UNGESPEICHERTE AENDERUNGEN ERKANNT</span></div>
+      <div class="tui-titlebar-controls">
+        <button type="button" class="tui-button sm" id="btnGuardClose">ESC ×</button>
+      </div>
     </div>
-
-    <div class="lt-seg" role="group" aria-label="Theme">
-      <button type="button" class="on" data-theme-btn="dark">Dunkel</button>
-      <button type="button" data-theme-btn="light">Hell</button>
-      <button type="button" data-theme-btn="matrix">Matrix</button>
+    <div class="tui-modal-body">
+      <p style="margin:0 0 8px;font-size:12px;color:var(--fg-2);">
+        Deine aktuellen Einstellungen weichen vom aktiven Profil ab. Bevor <b id="guardTargetName">Preset</b> alles ueberschreibt:
+      </p>
+      <div id="guardDiffBox" style="border:1px solid var(--tui-border);background:var(--tui-bg);padding:8px;font-size:11px;margin-bottom:10px;"></div>
+      <div style="display:grid;gap:8px;">
+        <div style="display:flex;gap:6px;align-items:center;">
+          <input class="tui-input" id="guardNewProfName" type="text" maxlength="40" placeholder="Name fuer neues Profil (z.B. Custom Match)">
+          <button type="button" class="tui-button pri sm" id="btnGuardSaveNew">NEUES PROFIL ANLEGEN &amp; SPEICHERN</button>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <select class="tui-select" id="guardExistingSelect"></select>
+          <button type="button" class="tui-button ok sm" id="btnGuardApplyExisting">VORHANDENES PROFIL AKTIVIEREN</button>
+        </div>
+      </div>
     </div>
-
-    <div class="lt-seg" role="group" aria-label="Language">
-      <button type="button" class="on" data-lang-btn="de">DE</button>
-      <button type="button" data-lang-btn="en">EN</button>
+    <div class="tui-modal-foot">
+      <button type="button" class="tui-button sm" id="btnGuardCancel">ABBRECHEN</button>
+      <button type="button" class="tui-button warn sm" id="btnGuardOverwrite">DIREKT ANWENDEN (UEBERSCHREIBEN)</button>
     </div>
-
-    <button type="button" class="lt-btn" id="btnToggleTerm">ESC · CMD Konsole</button>
-    <a class="lt-btn" href="./gamemode.html" id="topGameModeLink">GameMode</a>
-    <a class="lt-btn ok" href="./taktik.html" id="topTaktikLink">Taktik-Board</a>
-    <button type="button" class="lt-btn pri" id="btnHamOpen" aria-label="Menu">
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><rect y="2" width="16" height="2"/><rect y="7" width="16" height="2"/><rect y="12" width="16" height="2"/></svg>
-      <span>Menue</span>
-    </button>
   </div>
-</header>
+</div>
 
-<main class="wrap">
-  <section class="hero">
-    <div class="card card-accent">
-      <div class="ver-banner mono">
-        <span>◆ ALPHA TESTPHASE</span>
-        <span>·</span>
-        <span>1.33.007.77*_testphase-001[ALPHA]</span>
-        <span>→</span>
-        <span>JAN 2027 PUBLIC: 1.33.007.77*</span>
-      </div>
-      <h1 class="lt-disp" id="heroTitle">PRO-GAMING KERNEL · CONFIG · DUCKDB TERMINAL</h1>
-      <p id="heroDesc">
-        Echtzeit-Telemetrie fuer Partner, Investoren und Pro-Teams: Source 2 R14 PRO Sub-Tick Config-Matrix (0.00ms SDL), kalibrierte Netzwerk-Pipeline (MTU 1460 / VPN 1420 · Live-TTL), Reflex/Kontrast-Profile und interaktive DuckDB-Analyse ueber Tablet, Smartphone oder Desktop.
-      </p>
-      <div class="kpi-grid">
-        <div class="lt-tile">
-          <span class="mono">SUB-TICK SDL</span>
-          <b class="mono">0.00 ms</b>
-          <span id="kpiCfg">86 R14 PRO Files (BOM-Free)</span>
-        </div>
-        <div class="lt-tile">
-          <span class="mono">NETZWERK / MTU</span>
-          <b class="mono" id="kpiNet">1460 / 1420</b>
-          <span id="kpiTtl">TTL Auto · Rate 98304</span>
-        </div>
-        <div class="lt-tile">
-          <span class="mono">VIDEO / LATENZ</span>
-          <b class="mono" id="kpiVideo">999 Hz · Reflex 2</b>
-          <span id="kpiContrast">Kontrast 1 · ULTIMATE</span>
-        </div>
-        <div class="lt-tile">
-          <span class="mono">GAME MODE</span>
-          <b class="mono" id="kpiGm">STANDBY</b>
-          <span>Whitelist-Schutz</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="lt-eyebrow">TABLET &amp; SMARTPHONE ACCESS</div>
-      <h2 class="lt-disp" style="font-size:18px;margin-top:6px;">LINK SENDEN · QR-CODE</h2>
-      <p style="font-size:12px;color:var(--fg-2);margin-top:4px;">
-        Waehle zwischen direktem Kopier-Link oder sofortigem QR-Scan fuer Tablet/Mobile (oeffnet LEETED NANO Landing &amp; Live-Systemstatus).
-      </p>
-      <div class="share-tabs lt-seg" style="width:100%;">
-        <button type="button" class="on" data-share="lan" style="flex:1;">LAN Tablet (:1337)</button>
-        <button type="button" data-share="local" style="flex:1;">Localhost</button>
-        <button type="button" data-share="web" style="flex:1;">GitHub Pages</button>
-      </div>
-      <div class="qr-box">
-        <div class="qr-svg-wrap" id="qrSvgWrap"></div>
-        <div class="qr-meta">
-          <span class="mono" style="font-size:10px;color:var(--fg-3);">AKTIVE ZIEL-URL</span>
-          <div class="url-chip mono" id="shareUrlText">http://192.168.2.69:1337</div>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <button type="button" class="lt-btn pri" id="btnCopyShare">Link kopieren</button>
-            <button type="button" class="lt-btn" id="btnOpenShare">Oeffnen</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="grid-2">
-    <div class="card">
-      <div class="lt-eyebrow">R14 PRO &amp; DUCKDB CATALOG EXPLORER</div>
-      <h2 class="lt-disp" style="font-size:18px;margin-top:6px;">INGAME CONFIG · BINDS · SYSTEMWERTE</h2>
-      <div class="filter-bar">
-        <div class="lt-seg" id="catSeg">
-          <button type="button" class="on" data-cat="ALL">ALL</button>
-          <button type="button" data-cat="CFG">CFG</button>
-          <button type="button" data-cat="GPU">GPU</button>
-          <button type="button" data-cat="NET">NET</button>
-          <button type="button" data-cat="KERNEL">KERNEL</button>
-        </div>
-        <input type="text" class="search-in" id="mainSearchInput" placeholder="Filter (z.B. jump, reflex, mtu, faceit)...">
-      </div>
-      <div class="rows" id="catalogRows"></div>
-    </div>
-
-    <div class="card">
-      <div class="lt-eyebrow">LIVE SYSTEM &amp; CS2 ENGINE STATE</div>
-      <h2 class="lt-disp" style="font-size:18px;margin-top:6px;">AKTIVE PARAMETER &amp; PROFIL-VAULT</h2>
-      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px;">
-        <div>
-          <span class="mono" style="font-size:10px;color:var(--fg-3);display:block;margin-bottom:4px;">FREQUENZ (999 HZ STD)</span>
-          <div class="lt-seg" id="webFreqSeg" style="width:100%;">
-            <button type="button" class="on" data-wfq="999" style="flex:1;">999 Hz</button>
-            <button type="button" data-wfq="143" style="flex:1;">143 Hz</button>
-          </div>
-        </div>
-        <div>
-          <span class="mono" style="font-size:10px;color:var(--fg-3);display:block;margin-bottom:4px;">VIDEO / NVIDIA PRESET</span>
-          <div class="lt-seg" id="webPresetSeg" style="width:100%;">
-            <button type="button" class="on" data-wvp="ULTIMATE" style="flex:1;">ULT</button>
-            <button type="button" data-wvp="LEETED" style="flex:1;">LΞΞ7</button>
-            <button type="button" data-wvp="BOOST" style="flex:1;">BOOST</button>
-          </div>
-        </div>
-        <div>
-          <span class="mono" style="font-size:10px;color:var(--fg-3);display:block;margin-bottom:4px;">CS2 KONSOLE</span>
-          <div class="lt-seg" id="webDebugSeg" style="width:100%;">
-            <button type="button" class="on" data-wdbg="0" style="flex:1;">USER</button>
-            <button type="button" data-wdbg="1" style="flex:1;">DEBUG</button>
-          </div>
-        </div>
-      </div>
-      <div class="kv-list" id="liveKvList"></div>
-      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;">
-        <button type="button" class="lt-btn pri" data-action="cs2_clean">Clean &amp; CS2 Start (730)</button>
-        <button type="button" class="lt-btn" id="btnWebGameModeCs2" style="border-color:rgba(250,30,78,.55);color:var(--accent-ink);">GAME MODE + CS2 (730)</button>
-        <button type="button" class="lt-btn" data-action="npi_open">NVIDIA Inspector (BIG Clan)</button>
-        <a class="lt-btn ok" href="./gamemode.html">GameMode Shell</a>
-        <button type="button" class="lt-btn" data-action="discord_pip">Discord PiP</button>
-        <button type="button" class="lt-btn" data-action="teamspeak">TeamSpeak 3</button>
-        <button type="button" class="lt-btn" data-action="server_picker">Server Picker</button>
-      </div>
-    </div>
-  </section>
-
-  <section class="card">
-    <div class="lt-eyebrow">DISTRIBUTION &amp; INSTALLATION</div>
-    <h2 class="lt-disp" style="font-size:18px;margin-top:6px;">LΞΞ7ΞÐ™ NANO APP · APK · NPM · GIT · APP STORE FALLBACK</h2>
-    <div class="install-grid">
-      <div class="lt-tile">
-        <span class="mono">01 · ANDROID / TABLET APK-PWA</span>
-        <b class="lt-disp">LΞΞ7ΞÐ™ NANO APP</b>
-        <div class="code-cmd mono">Chrome Menue → App installieren</div>
-      </div>
-      <div class="lt-tile">
-        <span class="mono">02 · NPM GLOBAL CLI</span>
-        <b class="lt-disp">NPM PACKAGE</b>
-        <div class="code-cmd mono">npm i -g git+https://github.com/7IKED/LEETERM-WEB-TM.git</div>
-      </div>
-      <div class="lt-tile">
-        <span class="mono">03 · GIT / DMC CLONE</span>
-        <b class="lt-disp">SOURCE REPOSITORY</b>
-        <div class="code-cmd mono">git clone https://github.com/7IKED/LEETERM-WEB-TM.git</div>
-      </div>
-      <div class="lt-tile">
-        <span class="mono">04 · FALLBACK / RELEASES</span>
-        <b class="lt-disp">GITHUB APP STORE</b>
-        <div class="code-cmd mono">github.com/7IKED/LEETERM-WEB-TM</div>
-      </div>
-    </div>
-  </section>
-</main>
-
-<!-- Bottom-Edge Hover DuckDB Search Bar -->
-<div class="duck-hover-bar" id="duckHoverBar" aria-label="DuckDB Hover Suche">
-  <div class="duck-results" id="duckResults"></div>
+<!-- Bottom-Edge Hover DUCK SEARCH Omnibox -->
+<div class="duck-hover-bar" id="duckHoverBar" aria-label="Duck Search Adressleiste">
+  <div class="duck-results tui-scroll" id="duckResults"></div>
   <div class="duck-input-row">
-    <span class="lt-eyebrow" style="white-space:nowrap;">DUCKDB</span>
-    <input type="text" id="duckHoverInput" placeholder="Suche in DuckDB (z.B. reflex, WHERE cat='CFG', mtu, faceit)...">
-    <span class="mono" style="font-size:10px;color:var(--fg-3);" id="duckStatTxt">BEREIT</span>
+    <span class="tui-badge pri">DUCK SEARCH</span>
+    <input type="text" class="tui-input" id="duckHoverInput" placeholder="Duck Search: Websuche, !bang, URL oder /cfg <begriff>...">
+    <span class="tui-badge" id="duckStatTxt">DUCK SEARCH</span>
   </div>
 </div>
 
 <!-- Hamburger Menu Drawer -->
 <div class="ham-backdrop" id="hamBackdrop"></div>
 <aside class="ham-drawer" id="hamDrawer" aria-label="Hamburger Menue">
-  <div class="ham-head">
+  <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:8px;border-bottom:2px solid var(--tui-border-hi);">
     <div>
-      <div class="lt-disp" style="font-size:16px;">LΞΞ7ΞÐ™ · LEETERM[WEB]<sup>tm*</sup></div>
-      <div class="mono" style="font-size:10px;color:var(--fg-3);">NAVIGATION &amp; PRO TOOLS</div>
+      <div style="font-size:14px;font-weight:800;">LΞΞ7ΞÐ™ · LEETERM[TUI]</div>
+      <div style="font-size:10px;color:var(--fg-3);">NAVIGATION &amp; PRO TOOLS · v1.33.7.008</div>
     </div>
-    <button type="button" class="lt-btn" id="btnHamClose">×</button>
+    <button type="button" class="tui-button sm" id="btnHamClose">×</button>
   </div>
 
-  <div class="ham-group">
-    <div class="lt-eyebrow">PRO TOOLS &amp; STEUERUNG</div>
-    <a class="ham-item" href="./taktik.html">
-      <span>Taktik-Board (7 Maps · Canvas · setpos)</span>
-      <small>→ OPEN</small>
-    </a>
-    <button type="button" class="ham-item" data-action="discord_pip">
-      <span>Discord PiP WebApp</span>
-      <small>→ PIP</small>
-    </button>
-    <button type="button" class="ham-item" data-action="teamspeak">
-      <span>TeamSpeak 3 Client</span>
-      <small>→ START/INST</small>
-    </button>
-    <button type="button" class="ham-item" data-action="server_picker">
-      <span>CS2 Server Picker</span>
-      <small>→ LAUNCH</small>
-    </button>
-    <button type="button" class="ham-item" id="hamGameModeBtn">
-      <span>GAME MODE Aktivieren (Explorer Kill)</span>
-      <small>→ BOOST</small>
-    </button>
-    <button type="button" class="ham-item" id="hamGameModeCs2Btn">
-      <span>GAME MODE + CS2 Start (App 730)</span>
-      <small>→ PRO</small>
-    </button>
-    <button type="button" class="ham-item" data-action="npi_open">
-      <span>NVIDIA Inspector (BIG Clan / 999 FPS)</span>
-      <small>→ GPU</small>
-    </button>
-    <button type="button" class="ham-item" data-action="cs2_clean">
-      <span>Clean &amp; CS2 Start (App 730)</span>
-      <small>→ PLAY</small>
-    </button>
+  <div style="display:grid;gap:6px;">
+    <span class="lbl-tui">// PRO TOOLS &amp; STEUERUNG</span>
+    <a class="ham-item" href="./taktik.html"><span>Taktik-Board (7 Maps · Canvas · setpos)</span><small>► OPEN</small></a>
+    <a class="ham-item" href="./gamemode.html"><span>GameMode TUI Overlay</span><small>► HUD</small></a>
+    <button type="button" class="ham-item" id="hamCfgModalBtn"><span>CS2 Funktionen &amp; Subfunktionen</span><small>► F4</small></button>
+    <button type="button" class="ham-item" data-action="discord_pip"><span>Discord PiP WebApp</span><small>► PIP</small></button>
+    <button type="button" class="ham-item" data-action="teamspeak"><span>TeamSpeak 3 Client</span><small>► START</small></button>
+    <button type="button" class="ham-item" data-action="server_picker"><span>CS2 Server Picker</span><small>► LAUNCH</small></button>
+    <button type="button" class="ham-item" id="hamGameModeBtn"><span>GAME MODE Aktivieren (Explorer Kill)</span><small>► BOOST</small></button>
+    <button type="button" class="ham-item" id="hamGameModeCs2Btn"><span>GAME MODE + CS2 Start (App 730)</span><small>► PRO</small></button>
+    <button type="button" class="ham-item" data-action="npi_open"><span>NVIDIA Inspector (BIG Clan / 999 FPS)</span><small>► GPU</small></button>
+    <button type="button" class="ham-item" data-action="cs2_clean"><span>Clean &amp; CS2 Start (App 730)</span><small>► PLAY</small></button>
   </div>
 
-  <div class="ham-bottom">
-    <div class="lt-eyebrow">PRO WEBSITES · DIRECT LINKS</div>
+  <div style="margin-top:auto;padding-top:10px;border-top:1px dashed var(--tui-border);">
+    <span class="lbl-tui">// PRO WEBSITES · DIRECT LINKS</span>
     <div class="site-links">
       <a class="ham-item" href="https://leetify.com" target="_blank" rel="noopener"><span>Leetify</span><small>↗</small></a>
       <a class="ham-item" href="https://scope.gg" target="_blank" rel="noopener"><span>Scope.gg</span><small>↗</small></a>
@@ -821,34 +786,148 @@ body::before {
   </div>
 </aside>
 
-<footer class="lt-ticker mono">
+<!-- BOTTOM TUI STATUSBAR -->
+<footer class="tui-statusbar">
   <span class="tag">LΞΞ7ΞÐ™ LIVE</span>
-  <span class="run" id="tickerTxt">◆ LΞΞ7ΞÐ™ · LEETERM[WEB]™* 1.33.007.77*_testphase-001[ALPHA] · DRUECKE [ESC] FUER WEB-TERMINAL · MAUS AN UNTEREN RAND FUER DUCKDB-SUCHE · [MENU] FUER TAKTIK-BOARD &amp; PRO-LINKS</span>
+  <span class="run" id="tickerTxt">◆ LΞΞ7ΞÐ™ · LEETERM[TUI]™ v1.33.7.008[beta] · [ESC] CMD KONSOLE · [F4] CS2 FUNKTIONEN · MAUS AN UNTEREN RAND FUER DUCK SEARCH · [F10] PRO-LINKS</span>
+  <button type="button" class="tui-button sm" id="btnToggleDuckBar">DUCK SEARCH</button>
 </footer>
 
 <script>
 (() => {
   'use strict';
 
+  const API_BASE = window.location.protocol === 'file:' ? 'http://127.0.0.1:1337' : '';
+  const PROFILES_LS_KEY = 'leeted_setup_profiles_v1';
+  const CFG_OPTS_LS_KEY = 'leeted_cfg_options_v008';
+  const AFD_MAP = { LOW: 65536, MID: 131072, HIGH: 262144, LAN: 524288 };
+  const RATE_VAL_MAP = { LOW: 98304, MID: 393216, HIGH: 524288, LAN: 786432 };
+
+  const DEFAULT_PROFILES = [
+    { id: 'PRO_STD', name: 'PRO STANDARD (MID · Tick 1 · 999 Hz)', builtin: true, settings: { ratePreset: 'MID', gameModeRatePreset: 'LOW', gameModeAutoThrottle: true, targetFreq: 999, videoPreset: 'ULTIMATE', debugMode: 0, cs2ExtraTick: 1, cs2KillRagdolls: 1 } },
+    { id: 'GAMEMODE_LOW_RATE', name: 'GAMEMODE LOW THROTTLE (98304)', builtin: true, settings: { ratePreset: 'LOW', gameModeRatePreset: 'LOW', gameModeAutoThrottle: true, targetFreq: 999, videoPreset: 'LEETED', debugMode: 0, cs2ExtraTick: 1, cs2KillRagdolls: 1 } },
+    { id: 'LTE_PRO', name: 'LTE / HOTSPOT PRO (LOW 98304)', builtin: true, settings: { ratePreset: 'LOW', gameModeRatePreset: 'LOW', gameModeAutoThrottle: true, targetFreq: 999, videoPreset: 'LEETED', debugMode: 0, cs2ExtraTick: 1, cs2KillRagdolls: 1 } },
+    { id: 'FPS_BOOST', name: 'MAX FPS BOOST (HIGH 524k)', builtin: true, settings: { ratePreset: 'HIGH', gameModeRatePreset: 'LOW', gameModeAutoThrottle: true, targetFreq: 999, videoPreset: 'BOOST', debugMode: 0, cs2ExtraTick: 0, cs2KillRagdolls: 1 } },
+    { id: 'SAFE_FACEIT', name: 'SAFE FACEIT / ULTRA (786k)', builtin: true, settings: { ratePreset: 'LAN', gameModeRatePreset: 'MID', gameModeAutoThrottle: false, targetFreq: 999, videoPreset: 'ULTIMATE', debugMode: 0, cs2ExtraTick: 1, cs2KillRagdolls: 1 } }
+  ];
+
+  const DEFAULT_CFG_SCHEMA = [
+    {
+      id: 'attax_chain',
+      titleDe: '+attax Schuss-Kettenbind (Sub-Tick #1)',
+      titleEn: '+attax Fire Chain Bind (Sub-Tick #1)',
+      optKey: 'opt_attax_chain',
+      values: ['1', '0'],
+      labels: { '1': 'NEU (Kette)', '0': 'ALT (Direkt)' },
+      val: '1',
+      descDe: '+attack Token #1 -> crosshair 0 -> Hooks/ATTAX Prep -> crosshair 1 als letzter Befehl.',
+      subs: [
+        { optKey: 'opt_attax', label: 'ATTAX Schuss-Crosshair aktiv (opt_attax)', values: ['1', '0'], labels: { '1': 'AN', '0': 'AUS' }, val: '1' },
+        { optKey: 'opt_attax_recoil', label: 'Follow Recoil beim Schuss (opt_attax_recoil)', values: ['1', '0'], labels: { '1': 'AN', '0': 'AUS' }, val: '1' }
+      ]
+    },
+    {
+      id: 'postshot_cross',
+      titleDe: 'Post-Shot Crosshair (CSH8ze... bis SPACE/Q/W)',
+      titleEn: 'Post-Shot Crosshair (CSH8ze... until SPACE/Q/W)',
+      optKey: 'opt_postshot_cross',
+      values: ['1', '0'],
+      labels: { '1': 'NEU (CSH8)', '0': 'ALT (Sofort)' },
+      val: '1',
+      descDe: 'Nach Schuss-Release CSH8ze... anzeigen bis SPACE, Q oder W gedrueckt wird.',
+      subs: []
+    },
+    {
+      id: 'space_move',
+      titleDe: 'SPACE Movement Sens 0.405 + CSOBVA Crosshair',
+      titleEn: 'SPACE Movement Sens 0.405 + CSOBVA Crosshair',
+      optKey: 'opt_space_sens_0405',
+      values: ['1', '0'],
+      labels: { '1': 'NEU (0.405)', '0': 'ALT (0.41)' },
+      val: '1',
+      descDe: '0.405 strikt nur waehrend SPACE gedrueckt ist; Release -> 0.33.',
+      subs: [
+        { optKey: 'opt_sub_space_cross', label: 'SPACE Move-Crosshair CSOBVA... (opt_sub_space_cross)', values: ['1', '0'], labels: { '1': 'NEU', '0': 'AUS' }, val: '1' },
+        { optKey: 'opt_space_firstjump', label: 'SPACE Erst-Sprung + Wheel (opt_space_firstjump)', values: ['1', '0'], labels: { '1': 'AN', '0': 'WHEEL' }, val: '0' }
+      ]
+    },
+    {
+      id: 'knife_mode',
+      titleDe: 'Messer Kombi-Alias (r14_knife_attax_021)',
+      titleEn: 'Knife Combined Alias (r14_knife_attax_021)',
+      optKey: 'opt_knife_attax_021',
+      values: ['1', '0'],
+      labels: { '1': 'NEU (0.21+ATTAX)', '0': 'ALT (AUS)' },
+      val: '1',
+      descDe: 'Kombiniert ATTAX Crosshair + Messer-Sens 0.21 (SPACE hat Vorrang mit 0.405).',
+      subs: [
+        { optKey: 'opt_sub_knife_sens', label: 'Messer Sens 0.21 (opt_sub_knife_sens)', values: ['1', '0'], labels: { '1': 'AN', '0': 'AUS' }, val: '1' },
+        { optKey: 'opt_sub_knife_cross', label: 'Messer ATTAX Crosshair (opt_sub_knife_cross)', values: ['1', '0'], labels: { '1': 'AN', '0': 'AUS' }, val: '1' }
+      ]
+    },
+    {
+      id: 'e_utility',
+      titleDe: 'Taste E Utility-Kette (Flash>Smoke / Decoy>Waffe)',
+      titleEn: 'Key E Utility Chain (Flash>Smoke / Decoy>Weapon)',
+      optKey: 'opt_e_flash_decoy',
+      values: ['1', '0'],
+      labels: { '1': 'NEU (Flash/Decoy)', '0': 'ALT (C4/Smoke)' },
+      val: '1',
+      descDe: 'Hold: Flash (slot7) > Smoke (slot8); Release: Decoy (slot9) > Hauptwaffe (slot1) > Pistole (slot2).',
+      subs: [
+        { optKey: 'opt_sub_e_hold_flash', label: 'E Hold Flash>Smoke (opt_sub_e_hold_flash)', values: ['1', '0'], labels: { '1': 'NEU', '0': 'ALT' }, val: '1' },
+        { optKey: 'opt_sub_e_rel_decoy', label: 'E Release Decoy>Waffe (opt_sub_e_rel_decoy)', values: ['1', '0'], labels: { '1': 'NEU', '0': 'ALT' }, val: '1' }
+      ]
+    },
+    {
+      id: 'net_ragdolls',
+      titleDe: 'Start-Netcode Tick & Kill-Ragdolls',
+      titleEn: 'Startup Netcode Tick & Kill-Ragdolls',
+      optKey: 'opt_extra_tick',
+      values: ['0', '1', '2'],
+      labels: { '0': '0 DIREKT', '1': '1 NEU-STD', '2': '2 LOSS' },
+      val: '1',
+      descDe: 'cl_net_buffer_ticks (Standard 1) & cl_predict_kill_ragdolls (Standard 1) inkl. Windows-Net-Sync.',
+      subs: [
+        { optKey: 'opt_ragdolls_kills', label: 'Kill-Ragdolls Vorhersage (opt_ragdolls_kills)', values: ['1', '0'], labels: { '1': '1 EIN', '0': '0 AUS' }, val: '1' }
+      ]
+    },
+    {
+      id: 'dfa_comfort',
+      titleDe: 'Schleich-DFA, Taktik & Konsole',
+      titleEn: 'Sneak DFA, Tactics & Console',
+      optKey: 'opt_alt_sneak_hold',
+      values: ['1', '0'],
+      labels: { '1': 'NEU (Toggle)', '0': 'ALT (Hold)' },
+      val: '1',
+      descDe: 'Freihand-Schleichen (SPACE+2xSHIFT / ALT+SHIFT), Graffiti, Waffenhand & Konsole.',
+      subs: [
+        { optKey: 'opt_g_graffiti', label: 'G Graffiti-Menue + SPACE+G Fast (opt_g_graffiti)', values: ['1', '0'], labels: { '1': 'AN', '0': 'AUS' }, val: '1' },
+        { optKey: 'opt_alt_qe_hand', label: 'ALT+Q / ALT+E Waffenhand (opt_alt_qe_hand)', values: ['1', '0'], labels: { '1': 'AN', '0': 'AUS' }, val: '1' },
+        { optKey: 'opt_debug_mode', label: 'Konsole Debug-Logs (opt_debug_mode)', values: ['0', '1'], labels: { '0': 'USER', '1': 'DEBUG' }, val: '0' }
+      ]
+    }
+  ];
+
   const FALLBACK_CATALOG = [
-    { id: 'CFG-00', cat: 'CFG', key: 'fps_max', val: '999', unit: 'Hz/FPS', tier: 'PRO', desc: 'Unbegrenzter Frame-Limiter 999 als LEETED Standard (+fps_max 999 & -freq 999).' },
-    { id: 'CFG-01', cat: 'CFG', key: 'sensitivity / y_scale', val: '0.33 / 1.5', unit: 'Ratio', tier: 'R14', desc: 'R14 Linear-Skala: X=0.33 (ATTAX 1:1), Y-Scale permanent auf 1.5 gelockt.' },
-    { id: 'CFG-02', cat: 'CFG', key: 'EINFG (INS)', val: '+r14_ins_refresh', unit: 'Bind', tier: 'R14', desc: 'Halten = Konsole AUF mit ASCII-Keymap (kein Re-Bind); Loslassen = Konsole ZU + exec valve.rc Refresh.' },
-    { id: 'CFG-03', cat: 'CFG', key: 'POS1 (HOME)', val: '+r14_pos1_faceit', unit: 'Bind', tier: 'R14', desc: '-faceit Darstellung (echte Namen, Spielerfotos, Farbenrand) + Scoreboard + callvote.' },
-    { id: 'CFG-04', cat: 'CFG', key: 'Taste H / ALT+H', val: 'Viewmodel / HUD-Farbe', unit: 'Bind', tier: 'R14', desc: 'H wechselt Viewmodel (User -> Proview -> Trillview); ALT+H schaltet HUD-Farbe.' },
-    { id: 'CFG-05', cat: 'CFG', key: 'Taste 3 / 4 + Wheel', val: '+r14_nade3 / +r14_nade4', unit: 'Bind', tier: 'R14', desc: '3 = Non-Damage (Flash/Smoke/Decoy); 4 = Damage (HE/Molo Fix); Halten + Scroll = Cycle.' },
-    { id: 'CFG-06', cat: 'CFG', key: 'Taste R / MWheelUp', val: '+r14_reload_radar / +mwup_reload', unit: 'Bind', tier: 'R14', desc: 'R halten = lautloses Reload + +radarzoom; MWheelUp = Reload mit Waffe in der Hand.' },
-    { id: 'CFG-07', cat: 'CFG', key: 'CAPSLOCK + Wheel / G', val: '+dropbomb / +r14_g', unit: 'Bind', tier: 'R14', desc: 'CAPS halten + Wheel wirft einzelne Granaten; CAPS+G/ALT+CAPS = Waffe droppen; G/SPACE+G = Graffiti.' },
-    { id: 'CFG-08', cat: 'CFG', key: 'Taste N / ALT+B / B+SPACE', val: '+r14_n_jump_mode / Swap', unit: 'Bind', tier: 'R14', desc: 'N: Duckjump <-> Silent Jump + Konsole-Hold; ALT+B: Jump-Mode; B halten+SPACE tauscht B & SPACE live.' },
-    { id: 'CFG-09', cat: 'CFG', key: 'SPACE + 2x SHIFT', val: 'Sneak-Latch (historisch)', unit: 'Bind', tier: 'R14', desc: 'Historischer Doppelklick-Sneak-Latch in SPACE (dauerhaft Schleichen bis naechster SHIFT-Druck; 1x SHIFT resettet).' },
-    { id: 'CFG-10', cat: 'CFG', key: 'Q / SPACE+Q / E / ALT', val: '+qyq / +use_buy / +cmalt', unit: 'Bind', tier: 'R14', desc: 'Q=Pistole (+MWUp=Dauerhaft); SPACE+Q=Messer (+E=Pistole-Latch); SPACE+W+MWUp=Messer; E+W/SHIFT=Nur Tueren; ALT=Donate-Buymenu; T=Waffenhand.' },
-    { id: 'CFG-11', cat: 'CFG', key: 'ALT+V', val: 'clutch_mode_toggle', unit: 'Bind', tier: 'R14', desc: 'Nativer CS2 Voice-Clutch Fix ohne legacy -voice_key Reset.' },
-    { id: 'CFG-12', cat: 'PRIVACY', key: 'cl_crosshair_friendly_warning', val: '0', unit: 'Convar', tier: 'LOCK', desc: 'Deaktiviert Fadenkreuz-Warnung auf Mitspielern/Freunden; cl_show_observer_crosshair 0.' },
-    { id: 'CFG-13', cat: 'AUDIO', key: 'snd_mute_losefocus', val: 'false', unit: 'Convar', tier: 'LOCK', desc: 'Ton bleibt aktiv wenn CS2 minimiert oder fokusslos ist.' },
-    { id: 'GPU-01', cat: 'GPU', key: 'NVIDIA Reflex (r_low_latency)', val: '0 / 1 / 2', unit: 'Dropdown', tier: 'SYS', desc: '0=AUS (CPU-Limit), 1=EIN (Standard niedrigste Latenz), 2=EIN+BOOST.' },
-    { id: 'GPU-02', cat: 'GPU', key: 'Spielerkontrast (r_player_visibility_mode)', val: '0 / 1', unit: 'Dropdown', tier: 'SYS', desc: '0=AUS (klare Kanten auf Distanz), 1=EIN (Kontrast-Halo in dunklen Ecken).' },
-    { id: 'NET-01', cat: 'NET', key: 'TCP-Optimizer 1:1 & MTU', val: 'Eth=1460 · VPN=1420', unit: 'Bytes', tier: 'SYS', desc: 'CTCP CongestionProvider=5, AutoTuning=3, ECN=1, TcpAckFrequency=1, TCPNoDelay=1.' },
-    { id: 'KRN-01', cat: 'KERNEL', key: 'NtSetTimerResolution + Standby Purge', val: '0.50 ms', unit: 'NT-Syscall', tier: 'PRO', desc: 'NT-Kernel Timer Lock + NtSetSystemInformation Standby-List Purge.' }
+    { id: 'CFG-00', cat: 'CFG', key: '999 Hz / fps_max 999 (143 Hz Optional)', val: '-freq 999 +fps_max 999', tier: 'PRO', desc: '999 Hz & fps_max 999 Standard (opt_freq_mode_999); 143 Hz optional.' },
+    { id: 'CFG-01', cat: 'CFG', key: 'sensitivity / SPACE 0.405 / Knife 0.21', val: '0.33 / 0.405 / 0.205 / 0.21', tier: 'R14', desc: 'R14 v008 Sens-Matrix: Idle/W=0.33, SPACE=0.405 (CSOBVA), Fire=0.205, Knife=0.21+ATTAX, Y=1.5.' },
+    { id: 'CFG-02', cat: 'CFG', key: '+attax Schuss-Kettenbind (opt_attax_chain_1)', val: '+attack -> ch0 -> ... -> ch1', tier: 'R14', desc: '+attack als Token #1 fuer Sub-Tick Timestamp, crosshair 0, Hooks/Prep, crosshair 1 als letzter Befehl.' },
+    { id: 'CFG-03', cat: 'CFG', key: 'Post-Shot Crosshair (opt_postshot_cross_1)', val: 'CSH8ze... -> SPACE/Q/W', tier: 'R14', desc: 'Zeigt CSH8ze... nach Schuss-Release bis SPACE, Q oder W gedrueckt wird.' },
+    { id: 'CFG-04', cat: 'CFG', key: 'Taste E Utility-Kette (opt_e_flash_decoy_1)', val: 'Flash>Smoke / Decoy>Waffe', tier: 'R14', desc: 'Hold: slot8;slot7 (Flash>Smoke) · Release: slot2;slot1;slot9 (Decoy>Hauptwaffe>Pistole).' },
+    { id: 'CFG-05', cat: 'CFG', key: 'EINFG (INS) & F2 Notes-Mirror', val: '+r14_ins_refresh / r14_f2_cur', tier: 'R14', desc: 'EINFG Hold-Konsole + Live-Refresh (<8ms); F2 4-Ordner Notes-Mirror.' },
+    { id: 'CFG-06', cat: 'CFG', key: 'Q / Q+SPACE Messer->Pistole->Hauptwaffe', val: '+qyq / +qys / +use_buy', tier: 'R14', desc: 'Q=Pistole; Q+SPACE=Messer -> SPACE-Up=slot2 -> Q-Up=slot1.' },
+    { id: 'CFG-07', cat: 'CFG', key: 'SPACE + 2xSHIFT & ALT+SHIFT', val: 'Freihand Sneak-Toggle', tier: 'R14', desc: 'Dauer-Schleichen bleibt freihand AN; Schuss / next-SPACE / 3. SHIFT = AUS.' },
+    { id: 'CFG-08', cat: 'CFG', key: 'cl_net_buffer_ticks & cl_predict_kill_ragdolls', val: 'Tick=1 · Ragdolls=1', tier: 'R14', desc: 'Startup-Standard v1.33.7.008: 1 Extra-Tick Jitter-Schutz + Client Kill-Ragdolls EIN.' },
+    { id: 'NET-01', cat: 'NET', key: 'TCP-Optimizer 1:1 & MTU', val: 'Eth=1460 · VPN=1420', tier: 'SYS', desc: 'CTCP CongestionProvider=5, AutoTuning=3, ECN=1, TcpAckFrequency=1, TcpNoDelay=1.' },
+    { id: 'NET-02', cat: 'NET', key: 'Windows AFD / CS2 Rate & GameMode Throttle', val: 'LOW 98k (64KB)..ULTRA 786k (512KB)', tier: 'PRO', desc: 'Synchronisiert AFD DefaultReceive/SendWindow & TcpWindowSize parallel zur CS2 Rate.' },
+    { id: 'NET-03', cat: 'NET', key: 'Parallel Windows Tick Net-Sync', val: 'AckFreq=1 · ThrottlingIdx=10', tier: 'PRO', desc: 'Schaltet bei Tick 0/1/2 parallel TcpAckFrequency, TcpDelAckTicks & NetworkThrottlingIndex.' },
+    { id: 'SYS-01', cat: 'SYS', key: 'NtSetTimerResolution + Standby Purge', val: '0.50 ms', tier: 'PRO', desc: 'NT-Kernel Timer Lock + NtSetSystemInformation Standby-List Purge.' },
+    { id: 'SYS-02', cat: 'SYS', key: 'Game-Feeling Backup & Restore Vault', val: 'Dokumente\\LEETED_BACKUPS', tier: 'PRO', desc: 'Snapshots + LATEST + RESTORE_ALL.bat fuer Registry, Netcode, Maus, Game-Feeling & CS2 CFG.' },
+    { id: 'GPU-01', cat: 'GPU', key: 'NVIDIA Profile Inspector (BIG Clan / 999 FPS)', val: 'leeted-bigclan-cs2.nip', tier: 'PRO', desc: 'Uncapped 999 FPS, Low Latency On, EnableGR535=0, Power Max Perf.' },
+    { id: 'GPU-02', cat: 'GPU', key: 'NVIDIA Reflex & Spielerkontrast', val: 'Reflex 2 · Kontrast 1', tier: 'SYS', desc: 'r_low_latency=2 (EIN+BOOST, 0.00ms Sleep) & r_player_visibility_mode=1.' },
+    { id: 'MSE-01', cat: 'MOUSE', key: 'CPLMouseFix + Win32 SPI_SETMOUSE', val: '[0, 0, 0] 1:1 Linear', tier: 'PRO', desc: 'SmoothMouseX/Y Linear Hex-Kurven + MouseFix Generator in LEETED_BACKUPS.' },
+    { id: 'AUD-01', cat: 'AUDIO', key: 'snd_mute_losefocus & ALT+V Clutch', val: 'false / clutch_mode_toggle', tier: 'LOCK', desc: 'Audio bleibt bei Alt-Tab aktiv; ALT+V schaltet Voice-Clutch ohne Legacy-Reset.' }
   ];
 
   const state = {
@@ -863,8 +942,38 @@ body::before {
       web: 'https://7iked.github.io/LEETERM-WEB-TM/'
     },
     status: null,
-    catalog: FALLBACK_CATALOG,
-    online: false
+    sysinfo: null,
+    backups: null,
+    catalog: FALLBACK_CATALOG.slice(),
+    online: false,
+    settings: {
+      ratePreset: 'LOW',
+      rateValue: 98304,
+      afdWindowBytes: 65536,
+      gameModeRatePreset: 'LOW',
+      gameModeAutoThrottle: true,
+      targetMtu: 1460,
+      vpnMtu: 1420,
+      customTtl: 58,
+      launchThreads: 12,
+      targetFreq: 999,
+      launchOptions: '-high -threads 12 -novid -freq 999 +fps_max 999 +exec valve.rc',
+      resolution: '1280x960',
+      displayMode: 'FULL',
+      videoPreset: 'ULTIMATE',
+      playerContrast: 1,
+      reflexMode: 2,
+      debugMode: 0,
+      calibAdapter: 'AUTO',
+      activeProfile: 'PRO_STD',
+      gameModeActive: false,
+      cs2ExtraTick: 1,
+      cs2KillRagdolls: 1
+    },
+    profiles: [],
+    cfgSchema: JSON.parse(JSON.stringify(DEFAULT_CFG_SCHEMA)),
+    pendingGuardTarget: null,
+    resetArmedUntil: 0
   };
 
   function esc(s) {
@@ -879,25 +988,22 @@ body::before {
   function toast(msg) {
     const box = document.getElementById('toastBox');
     const el = document.createElement('div');
-    el.className = 'lt-toast mono';
+    el.className = 'lt-toast';
     el.textContent = msg;
     box.appendChild(el);
-    setTimeout(() => { el.remove(); }, 2800);
+    setTimeout(() => { el.remove(); }, 3000);
   }
 
-  // Minimal deterministic ISO 18004 QR Code SVG Generator (supports byte-mode up to v4-L ~78 bytes cleanly)
+  // Deterministic ISO 18004 QR SVG Generator
   const QR = (() => {
     const EXP = new Uint8Array(512);
     const LOG = new Uint8Array(256);
     let x = 1;
     for (let i = 0; i < 255; i++) {
-      EXP[i] = x;
-      LOG[x] = i;
-      x <<= 1;
+      EXP[i] = x; LOG[x] = i; x <<= 1;
       if (x & 0x100) x ^= 0x11d;
     }
     for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
-
     function gfMul(a, b) { return a && b ? EXP[LOG[a] + LOG[b]] : 0; }
     function rsGenPoly(deg) {
       let poly = [1];
@@ -916,24 +1022,18 @@ body::before {
       const res = data.slice().concat(new Array(ecLen).fill(0));
       for (let i = 0; i < data.length; i++) {
         const factor = res[i];
-        if (factor) {
-          for (let j = 0; j < gen.length; j++) {
-            res[i + j] ^= gfMul(gen[j], factor);
-          }
-        }
+        if (factor) for (let j = 0; j < gen.length; j++) res[i + j] ^= gfMul(gen[j], factor);
       }
       return res.slice(data.length);
     }
-
     const VERSIONS = [
       null,
-      { size: 21, total: 26, data: 19, ec: 7, align: [] },
-      { size: 25, total: 44, data: 34, ec: 10, align: [6, 18] },
-      { size: 29, total: 70, data: 55, ec: 15, align: [6, 22] },
-      { size: 33, total: 100, data: 80, ec: 20, align: [6, 26] },
-      { size: 37, total: 134, data: 108, ec: 26, align: [6, 30] }
+      { size: 21, data: 19, ec: 7, align: [] },
+      { size: 25, data: 34, ec: 10, align: [6, 18] },
+      { size: 29, data: 55, ec: 15, align: [6, 22] },
+      { size: 33, data: 80, ec: 20, align: [6, 26] },
+      { size: 37, data: 108, ec: 26, align: [6, 30] }
     ];
-
     function encode(text) {
       const bytes = Array.from(new TextEncoder().encode(text));
       let ver = 2;
@@ -941,9 +1041,7 @@ body::before {
       if (ver > 5) ver = 5;
       const spec = VERSIONS[ver];
       const bits = [];
-      const pushBits = (val, len) => {
-        for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
-      };
+      const pushBits = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); };
       pushBits(0b0100, 4);
       pushBits(Math.min(bytes.length, spec.data - 2), 8);
       for (let i = 0; i < Math.min(bytes.length, spec.data - 2); i++) pushBits(bytes[i], 8);
@@ -951,19 +1049,14 @@ body::before {
       while (bits.length % 8 !== 0) bits.push(0);
       const cw = [];
       for (let i = 0; i < bits.length; i += 8) {
-        let b = 0;
-        for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
-        cw.push(b);
+        let b = 0; for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j]; cw.push(b);
       }
-      const pads = [0xec, 0x11];
-      let pi = 0;
+      const pads = [0xec, 0x11]; let pi = 0;
       while (cw.length < spec.data) { cw.push(pads[pi & 1]); pi++; }
       const full = cw.concat(rsRemainder(cw, spec.ec));
-
       const N = spec.size;
       const m = Array.from({ length: N }, () => new Int8Array(N).fill(-1));
       const func = Array.from({ length: N }, () => new Uint8Array(N));
-
       function drawFinder(r0, c0) {
         for (let dr = -1; dr <= 7; dr++) {
           for (let dc = -1; dc <= 7; dc++) {
@@ -971,32 +1064,25 @@ body::before {
             if (r < 0 || r >= N || c < 0 || c >= N) continue;
             const on = (dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6) &&
               (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4));
-            m[r][c] = on ? 1 : 0;
-            func[r][c] = 1;
+            m[r][c] = on ? 1 : 0; func[r][c] = 1;
           }
         }
       }
-      drawFinder(0, 0);
-      drawFinder(0, N - 7);
-      drawFinder(N - 7, 0);
-
+      drawFinder(0, 0); drawFinder(0, N - 7); drawFinder(N - 7, 0);
       for (let i = 8; i < N - 8; i++) {
         m[6][i] = (i % 2 === 0) ? 1 : 0; func[6][i] = 1;
         m[i][6] = (i % 2 === 0) ? 1 : 0; func[i][6] = 1;
       }
       m[N - 8][8] = 1; func[N - 8][8] = 1;
-
       if (spec.align.length >= 2) {
         const ar = spec.align[1], ac = spec.align[1];
         for (let dr = -2; dr <= 2; dr++) {
           for (let dc = -2; dc <= 2; dc++) {
             const on = Math.abs(dr) === 2 || Math.abs(dc) === 2 || (dr === 0 && dc === 0);
-            m[ar + dr][ac + dc] = on ? 1 : 0;
-            func[ar + dr][ac + dc] = 1;
+            m[ar + dr][ac + dc] = on ? 1 : 0; func[ar + dr][ac + dc] = 1;
           }
         }
       }
-
       for (let i = 0; i <= 8; i++) {
         if (i !== 6) {
           if (!func[8][i]) { m[8][i] = 0; func[8][i] = 1; }
@@ -1007,11 +1093,9 @@ body::before {
           if (!func[N - 1 - i][8]) { m[N - 1 - i][8] = 0; func[N - 1 - i][8] = 1; }
         }
       }
-
       const bitStream = [];
       for (const b of full) for (let i = 7; i >= 0; i--) bitStream.push((b >> i) & 1);
-      let bi = 0;
-      let up = true;
+      let bi = 0; let up = true;
       for (let col = N - 1; col >= 1; col -= 2) {
         if (col === 6) col--;
         for (let step = 0; step < N; step++) {
@@ -1020,31 +1104,22 @@ body::before {
             const c = col - dx;
             if (!func[r][c]) {
               const bit = bi < bitStream.length ? bitStream[bi++] : 0;
-              const mask = ((r + c) % 2 === 0) ? 1 : 0;
-              m[r][c] = bit ^ mask;
+              m[r][c] = bit ^ (((r + c) % 2 === 0) ? 1 : 0);
             }
           }
         }
         up = !up;
       }
-
-      // Format info for EC level L (01) + Mask 0 (000) -> 01000 with BCH = 0x77C4 -> XOR 0x5412? Standard L-Mask0 = 111011111000100
       const fmtBits = [1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0];
       for (let i = 0; i <= 5; i++) { m[8][i] = fmtBits[i]; m[N - 1 - i][8] = fmtBits[i]; }
-      m[8][7] = fmtBits[6]; m[8][8] = fmtBits[7]; m[7][8] = fmtBits[8];
-      m[N - 7][8] = fmtBits[6];
-      for (let i = 9; i < 15; i++) {
-        m[14 - i][8] = fmtBits[i];
-        m[8][N - 15 + i] = fmtBits[i];
-      }
+      m[8][7] = fmtBits[6]; m[8][8] = fmtBits[7]; m[7][8] = fmtBits[8]; m[N - 7][8] = fmtBits[6];
+      for (let i = 9; i < 15; i++) { m[14 - i][8] = fmtBits[i]; m[8][N - 15 + i] = fmtBits[i]; }
       m[N - 8][8] = 1;
       return { size: N, grid: m };
     }
-
     function toSvg(url) {
       const qr = encode(url);
-      const q = 2;
-      const tot = qr.size + q * 2;
+      const q = 2; const tot = qr.size + q * 2;
       let d = '';
       for (let r = 0; r < qr.size; r++) {
         for (let c = 0; c < qr.size; c++) {
@@ -1053,34 +1128,35 @@ body::before {
       }
       return `<svg viewBox="0 0 ${tot} ${tot}" width="100%" height="100%" shape-rendering="crispEdges"><rect width="${tot}" height="${tot}" fill="#ffffff"/><path d="${d}" fill="#060608"/></svg>`;
     }
-
     return { toSvg };
   })();
 
   function setTheme(theme) {
-    state.theme = theme;
-    document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem('leeterm_theme', theme);
+    const valid = ['dark', 'light', 'matrix'].includes(theme) ? theme : 'dark';
+    state.theme = valid;
+    document.documentElement.setAttribute('data-theme', valid);
+    localStorage.setItem('leeterm_theme', valid);
     document.querySelectorAll('[data-theme-btn]').forEach((b) => {
-      b.classList.toggle('on', b.getAttribute('data-theme-btn') === theme);
+      b.classList.toggle('on', b.getAttribute('data-theme-btn') === valid);
     });
   }
 
   function setLang(lang) {
-    state.lang = lang;
-    localStorage.setItem('leeterm_lang', lang);
+    state.lang = lang === 'en' ? 'en' : 'de';
+    localStorage.setItem('leeterm_lang', state.lang);
     document.querySelectorAll('[data-lang-btn]').forEach((b) => {
-      b.classList.toggle('on', b.getAttribute('data-lang-btn') === lang);
+      b.classList.toggle('on', b.getAttribute('data-lang-btn') === state.lang);
     });
     const heroTitle = document.getElementById('heroTitle');
     const heroDesc = document.getElementById('heroDesc');
-    if (lang === 'en') {
-      heroTitle.textContent = 'PRO-GAMING KERNEL · CONFIG · DUCKDB TERMINAL';
-      heroDesc.textContent = 'Real-time telemetry for partners, investors, and pro teams: Source 2 R14 PRO sub-tick matrix (0.00ms SDL), calibrated network pipeline (MTU 1460 / VPN 1420), NVIDIA Reflex/Contrast profiles, and instant DuckDB analytics on tablet, mobile, or desktop.';
+    if (state.lang === 'en') {
+      heroTitle.textContent = 'LEETERM[TUI]™ · R14 PRO WORKSTATION';
+      heroDesc.textContent = 'Real-time TUI telemetry for partners and pro teams: Source 2 R14 PRO sub-tick matrix (0.00ms SDL), calibrated netcode pipeline (MTU 1460 / VPN 1420), Reflex/Contrast presets, backup vault, and DUCK SEARCH omnibox.';
     } else {
-      heroTitle.textContent = 'PRO-GAMING KERNEL · CONFIG · DUCKDB TERMINAL';
-      heroDesc.textContent = 'Echtzeit-Telemetrie fuer Partner, Investoren und Pro-Teams: Source 2 R14 PRO Sub-Tick Config-Matrix (0.00ms SDL), kalibrierte Netzwerk-Pipeline (MTU 1460 / VPN 1420 · Live-TTL), Reflex/Kontrast-Profile und interaktive DuckDB-Analyse ueber Tablet, Smartphone oder Desktop.';
+      heroTitle.textContent = 'LEETERM[TUI]™ · R14 PRO WORKSTATION';
+      heroDesc.textContent = 'Echtzeit-Telemetrie fuer Partner, Investoren und Pro-Teams: Source 2 R14 PRO Sub-Tick Config-Matrix (0.00ms SDL), kalibrierte Netzwerk-Pipeline (MTU 1460 / VPN 1420 · Live-TTL), Reflex/Kontrast-Profile, Backup-Vault und DUCK SEARCH Adressleiste.';
     }
+    renderCfgFeatureList();
   }
 
   function renderShareQr() {
@@ -1089,72 +1165,413 @@ body::before {
     document.getElementById('qrSvgWrap').innerHTML = QR.toSvg(url);
   }
 
-  function renderCatalog() {
-    const host = document.getElementById('catalogRows');
-    const q = state.search.toLowerCase().trim();
-    const list = state.catalog.filter((item) => {
-      if (state.cat !== 'ALL' && item.cat !== state.cat) return false;
-      if (!q) return true;
-      return `${item.id} ${item.cat} ${item.key} ${item.val} ${item.desc}`.toLowerCase().includes(q);
-    });
-    if (!list.length) {
-      host.innerHTML = `<div class="row-item"><span class="row-cat mono">0 HITS</span><div class="row-desc">Keine Eintraege fuer "${esc(q)}" gefunden.</div><span></span></div>`;
-      return;
-    }
-    host.innerHTML = list.map((r) => (
-      `<div class="row-item">
-        <span class="row-cat mono">${esc(r.cat)} · ${esc(r.tier)}</span>
-        <div>
-          <div class="mono" style="font-size:12px;font-weight:700;">${esc(r.key)}</div>
-          <div class="row-desc">${esc(r.desc)}</div>
-        </div>
-        <div class="row-val mono">${esc(r.val)}</div>
-      </div>`
-    )).join('');
+  function renderTelemetry() {
+    const s = state.settings || {};
+    const sys = state.sysinfo || {};
+    const bk = state.backups || {};
+    const tick = Number(s.cs2ExtraTick ?? sys.cs2ExtraTick ?? 1);
+    const rag = Number(s.cs2KillRagdolls ?? sys.cs2KillRagdolls ?? 1);
+    const rt = s.ratePreset || 'LOW';
+    const afdBytes = s.afdWindowBytes || AFD_MAP[rt] || 65536;
+    const afdKb = Math.round(afdBytes / 1024);
+    const tcpAck = tick === 2 ? 'AckFreq=2 / DelAck=1' : 'AckFreq=1 / NoDelay=1';
+    const thrIdx = tick === 0 ? '0xFFFFFFFF (OFF)' : '10 (JITTER-SHIELD)';
+
+    const groups = [
+      {
+        title: '┌─ 01 · HARDWARE (10) ─┐',
+        rows: [
+          ['CPU Modell', sys.cpuName || `${navigator.hardwareConcurrency || 12}-Thread x64`],
+          ['Kerne / Threads', `${sys.coresPhys || 6}C / -threads ${s.launchThreads || 12}`],
+          ['CPU Takt', sys.cpuClockMhz ? `${sys.cpuClockMhz} MHz` : 'Boost Lock'],
+          ['RAM Frei / Gesamt', sys.ramFreeGb ? `${sys.ramFreeGb} / ${sys.ramTotalGb || 32} GB` : `${navigator.deviceMemory || 16}+ GB`],
+          ['Standby-Liste', sys.standbyMb !== undefined ? `${sys.standbyMb} MB` : 'Purge-Ready'],
+          ['GPU Adapter', sys.gpuName || 'NVIDIA RTX / CUDA'],
+          ['GPU VRAM', sys.gpuVramGb ? `${sys.gpuVramGb} GB` : 'Dedicated VRAM'],
+          ['GPU Treiber', sys.gpuDriver || 'EnableGR535=0'],
+          ['Mainboard / BIOS', sys.biosVersion || 'UEFI Low-Latency'],
+          ['OS / Uptime', sys.uptimeHours !== undefined ? `Win11 · ${sys.uptimeHours}h` : 'Windows x64']
+        ]
+      },
+      {
+        title: '┌─ 02 · KERNEL & POWER (8) ─┐',
+        rows: [
+          ['Energieplan', sys.powerScheme || 'LEETED Ultimate Perf'],
+          ['NT Kernel Timer', `${sys.timerResMs || '0.50'} ms (Syscall)`],
+          ['Win32PrioSep', sys.win32PrioSep || '0x26 (Short/Fixed)'],
+          ['MMCSS Games Prio', sys.mmcssGamesPrio || '6 (High)'],
+          ['MMCSS GPU Prio', sys.mmcssGpuPrio || '8 (RealTime)'],
+          ['SystemResponsiveness', `${sys.sysResponsiveness ?? 0}%`],
+          ['DisablePagingExec', `${sys.disablePagingExec ?? 1} (Kernel RAM)`],
+          ['GameDVR / FSO', sys.gameDvrState || 'Disabled / Clean']
+        ]
+      },
+      {
+        title: '┌─ 03 · NETCODE / AFD / TCP (9) ─┐',
+        rows: [
+          ['Route / Adapter', `${s.calibAdapter || 'AUTO'}`],
+          ['Link / IPv4', `${sys.nicLinkSpeed || '1 Gbps'} · ${sys.localIpv4 || 'LAN'}`],
+          ['Ethernet / VPN MTU', `${s.targetMtu || 1460} / ${s.vpnMtu || 1420} B`],
+          ['Live-TTL', `TTL=${s.customTtl || 58} (64-Hops)`],
+          ['AFD Rcv/Snd Window', `${afdKb} KB (${afdBytes} B)`],
+          ['TcpNoDelay / AckFreq', tcpAck],
+          ['NetThrottlingIndex', thrIdx],
+          ['QoS Reservierung', `${sys.qosReservedPct ?? 0}%`],
+          ['DNS Stack', sys.dnsServers || '1.1.1.1 / 8.8.8.8']
+        ]
+      },
+      {
+        title: '┌─ 04 · MOUSE & GPU (6) ─┐',
+        rows: [
+          ['CPL 1:1 Mouse', sys.mouseTuple || '[0, 0, 0] Linear'],
+          ['SmoothMouseCurve', sys.mouseCurveLinear !== false ? '1:1 Linear Hex' : 'Custom'],
+          ['Mouclass / HID Queue', sys.mouhidQueue || 'Low-Queue 1:1'],
+          ['CS2 Aufloesung', `${s.resolution || '1280x960'} (${s.displayMode || 'FULL'})`],
+          ['NVIDIA GR535/LowLat', 'GR535=0 · LowLat=1'],
+          ['NVIDIA Reflex', s.reflexMode === 2 ? '2 (EIN+BOOST)' : s.reflexMode === 1 ? '1 (EIN)' : '0 (AUS)']
+        ]
+      },
+      {
+        title: '┌─ 05 · CS2 R14 ENGINE & BACKUP (11) ─┐',
+        rows: [
+          ['Aktives Profil', s.activeProfile || 'PRO_STD', 'pri'],
+          ['Boot-Persistenz', 'AKTIV (Reboot-Safe)', 'ok'],
+          ['CS2 Rate / Throttle', `${rt} (${s.rateValue || 98304}) · ${s.gameModeAutoThrottle !== false ? 'Auto' : 'Man'}`, 'ok'],
+          ['CS2 Extra Tick', `Tick=${tick} (cl_net_buffer_ticks)`, 'pri'],
+          ['Kill-Ragdolls', `Ragdolls=${rag} (cl_predict_kill_ragdolls)`, 'pri'],
+          ['Spielerkontrast', s.playerContrast === 1 ? '1 (EIN)' : '0 (AUS)'],
+          ['Sens-Matrix (R14)', 'SPACE=0.405 · Idle=0.33 · Fire=0.205', 'ok'],
+          ['Messer-Modus', '0.21 + ATTAX (r14_knife_attax_021)', 'ok'],
+          ['ATTAX-Chain / PostShot', '+attack..ch1 · Post-Shot CSH8...', 'ok'],
+          ['Taste E Utility', 'Flash>Smoke / Decoy>Waffe', 'ok'],
+          ['Letztes Backup', bk.lastBackupTime || 'Dokumente\\LEETED_BACKUPS']
+        ]
+      }
+    ];
+
+    let totalRows = 0;
+    const host = document.getElementById('telemetryFieldsets');
+    host.innerHTML = groups.map((g, idx) => {
+      totalRows += g.rows.length;
+      const span = idx === 4 ? 'style="grid-column:1 / -1;"' : '';
+      const items = g.rows.map(([k, v, cls]) => (
+        `<div class="tele-row"><span class="tele-k">${esc(k)}</span><span class="tele-v ${cls ? esc(cls) : ''}">${esc(v)}</span></div>`
+      )).join('');
+      return `<fieldset class="tui-fieldset" ${span}><legend>${esc(g.title)}</legend><div class="tele-list">${items}</div></fieldset>`;
+    }).join('');
+    document.getElementById('teleCountBadge').textContent = `${totalRows} ROWS`;
   }
 
   function renderLiveState() {
-    const s = (state.status && state.status.settings) || {
-      ratePreset: 'LOW',
-      rateValue: 98304,
-      targetMtu: 1460,
-      vpnMtu: 1420,
-      customTtl: 58,
-      launchThreads: 12,
-      launchOptions: '-high -threads 12 -novid -freq 999 +fps_max 999 +exec valve.rc',
-      resolution: '1280x960',
-      displayMode: 'FULL',
-      videoPreset: 'LEETED',
-      playerContrast: 0,
-      reflexMode: 1,
-      calibAdapter: 'AUTO',
-      gameModeActive: false
-    };
+    const s = state.settings;
+    const rt = s.ratePreset || 'LOW';
+    const afdBytes = s.afdWindowBytes || AFD_MAP[rt] || 65536;
+    const afdKb = Math.round(afdBytes / 1024);
+    const tick = Number(s.cs2ExtraTick ?? 1);
+    const rag = Number(s.cs2KillRagdolls ?? 1);
+
     const kv = [
-      ['CS2 Version / Branch', '1.33.007.77*_testphase-001[ALPHA]'],
-      ['Netzwerk Rate / Threads', `${s.ratePreset} (${s.rateValue}) · -threads ${s.launchThreads}`],
-      ['MTU / TTL Pipeline', `Eth=${s.targetMtu} · VPN=${s.vpnMtu} · TTL=${s.customTtl} (${s.calibAdapter})`],
-      ['Video Preset / Aufloesung', `${s.videoPreset} · ${s.resolution} (${s.displayMode})`],
-      ['NVIDIA Reflex (r_low_latency)', s.reflexMode === 2 ? '2 (EIN + BOOST)' : s.reflexMode === 1 ? '1 (EIN)' : '0 (AUS)'],
-      ['Spielerkontrast', s.playerContrast === 1 ? '1 (EIN)' : '0 (AUS)'],
+      ['CS2 Release / Branch', 'v1.33.7.008[beta] · R14-GOLD-2026-12-12'],
+      ['Netzwerk Rate / AFD', `${rt} (${s.rateValue}) · ${afdKb} KB AFD · -threads ${s.launchThreads}`],
+      ['CS2 Tick / Ragdolls', `Tick=${tick} · Ragdolls=${rag} · SPACE=0.405`],
       ['Startparameter', s.launchOptions],
       ['GAME MODE Status', s.gameModeActive ? 'AKTIV (Explorer beendet)' : 'STANDBY']
     ];
     document.getElementById('liveKvList').innerHTML = kv.map(([k, v]) => (
-      `<div class="kv mono"><span>${esc(k)}</span><span>${esc(v)}</span></div>`
+      `<div class="tele-row"><span class="tele-k">${esc(k)}</span><span class="tele-v">${esc(v)}</span></div>`
     )).join('');
+
     document.getElementById('kpiNet').textContent = `${s.targetMtu} / ${s.vpnMtu}`;
     document.getElementById('kpiTtl').textContent = `TTL ${s.customTtl} · Rate ${s.rateValue}`;
-    document.getElementById('kpiVideo').textContent = `999 Hz · Reflex ${s.reflexMode}`;
+    document.getElementById('kpiVideo').textContent = `${s.targetFreq} Hz · Reflex ${s.reflexMode}`;
     document.getElementById('kpiContrast').textContent = `Kontrast ${s.playerContrast} · ${s.videoPreset}`;
     document.getElementById('kpiGm').textContent = s.gameModeActive ? 'ACTIVE' : 'STANDBY';
+
+    document.getElementById('webAfdReadout').textContent = `WIN-AFD PARALLEL: ${afdKb} KB (${afdBytes} B) · TcpWindowSize=${afdBytes}`;
+    document.getElementById('webRateValBadge').textContent = `rate ${s.rateValue}`;
+    const tickMap = {
+      0: 'WIN-NET PARALLEL (TICK 0): AckFreq=1 · TcpNoDelay=1 · DelAck=0 · ThrottlingIdx=0xFFFFFFFF',
+      1: 'WIN-NET PARALLEL (TICK 1): AckFreq=1 · TcpNoDelay=1 · DelAck=0 · ThrottlingIdx=10',
+      2: 'WIN-NET PARALLEL (TICK 2): AckFreq=2 · TcpDelAckTicks=1 · ThrottlingIdx=10'
+    };
+    document.getElementById('webWinNetReadout').textContent = tickMap[tick] || tickMap[1];
+
+    document.querySelectorAll('#webRateSeg button').forEach((b) => b.classList.toggle('on', b.getAttribute('data-rate') === rt));
+    document.querySelectorAll('#webTickSeg button').forEach((b) => b.classList.toggle('on', Number(b.getAttribute('data-tick')) === tick));
+    document.querySelectorAll('#webRagdollSeg button').forEach((b) => b.classList.toggle('on', Number(b.getAttribute('data-rag')) === rag));
+    document.querySelectorAll('#webFreqSeg button').forEach((b) => b.classList.toggle('on', Number(b.getAttribute('data-wfq')) === Number(s.targetFreq)));
+    document.querySelectorAll('#webPresetSeg button').forEach((b) => b.classList.toggle('on', b.getAttribute('data-wvp') === s.videoPreset));
+    document.querySelectorAll('#webDebugSeg button').forEach((b) => b.classList.toggle('on', Number(b.getAttribute('data-wdbg')) === Number(s.debugMode)));
+
+    renderTelemetry();
+    updateDirtyBanner();
+  }
+
+  function renderCatalog() {
+    const host = document.getElementById('catalogRows');
+    const q = state.search.toLowerCase().trim();
+    const sysCats = ['SYS', 'KERNEL', 'GAMEMODE', 'COMMS', 'DEV', 'TAKTIK', 'PRIVACY'];
+    const list = state.catalog.filter((item) => {
+      const cat = String(item.cat || '').toUpperCase();
+      if (state.cat !== 'ALL') {
+        if (state.cat === 'SYS') {
+          if (!sysCats.includes(cat)) return false;
+        } else if (cat !== state.cat) {
+          return false;
+        }
+      }
+      if (!q) return true;
+      return `${item.id} ${cat} ${item.key} ${item.val} ${item.desc}`.toLowerCase().includes(q);
+    });
+    document.getElementById('catCountBadge').textContent = `${list.length} HITS`;
+    if (!list.length) {
+      host.innerHTML = `<tr><td colspan="4">0 Treffer fuer "${esc(q)}" in Kategorie ${esc(state.cat)}.</td></tr>`;
+      return;
+    }
+    host.innerHTML = list.map((r) => (
+      `<tr>
+        <td><span class="tui-badge pri">${esc(r.cat)} · ${esc(r.tier || 'R14')}</span></td>
+        <td style="font-weight:700;">${esc(r.key)}</td>
+        <td style="color:var(--ok);font-weight:700;">${esc(r.val)}</td>
+        <td style="color:var(--fg-2);">${esc(r.desc)}</td>
+      </tr>`
+    )).join('');
+  }
+
+  function loadLocalProfiles() {
+    try {
+      const p = JSON.parse(localStorage.getItem(PROFILES_LS_KEY) || 'null');
+      if (Array.isArray(p) && p.length) return p;
+    } catch (_) {}
+    return DEFAULT_PROFILES.map((x) => ({ ...x, settings: { ...x.settings } }));
+  }
+
+  function saveLocalProfiles(list) {
+    try { localStorage.setItem(PROFILES_LS_KEY, JSON.stringify(list)); } catch (_) {}
+  }
+
+  function renderProfiles(activeId) {
+    const sel = document.getElementById('webProfileSelect');
+    const guardSel = document.getElementById('guardExistingSelect');
+    const optsHtml = state.profiles.map((p) => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('');
+    sel.innerHTML = optsHtml;
+    if (guardSel) guardSel.innerHTML = optsHtml;
+    const target = activeId || state.settings.activeProfile;
+    if (target && [...sel.options].some((o) => o.value === target)) sel.value = target;
+    const cur = state.profiles.find((p) => p.id === sel.value);
+    document.getElementById('btnWebDeleteProfile').disabled = !cur || Boolean(cur.builtin);
+    updateDirtyBanner();
+  }
+
+  function computeProfileDiff() {
+    const prof = state.profiles.find((p) => p.id === state.settings.activeProfile) || state.profiles[0];
+    if (!prof || !prof.settings) return [];
+    const keys = [
+      ['ratePreset', 'Rate'],
+      ['targetFreq', 'Frequenz'],
+      ['videoPreset', 'Video'],
+      ['debugMode', 'Konsole'],
+      ['cs2ExtraTick', 'Extra Tick'],
+      ['cs2KillRagdolls', 'Ragdolls']
+    ];
+    const diffs = [];
+    for (const [k, label] of keys) {
+      const pv = prof.settings[k];
+      const cv = state.settings[k];
+      if (pv !== undefined && String(pv) !== String(cv)) {
+        diffs.push({ key: k, label, profileVal: pv, currentVal: cv });
+      }
+    }
+    return diffs;
+  }
+
+  function updateDirtyBanner() {
+    const el = document.getElementById('webDirtyBanner');
+    if (!el) return;
+    const diffs = computeProfileDiff();
+    if (!diffs.length) {
+      el.style.color = 'var(--ok)';
+      el.textContent = `Profil "${state.settings.activeProfile}" synchron · Diff-Guard aktiv.`;
+    } else {
+      el.style.color = 'var(--warn)';
+      el.textContent = `Modifiziert (${diffs.length} Abweichungen: ${diffs.map((d) => `${d.label}=${d.currentVal}`).join(', ')}) — Diff-Guard schuetzt vor Ueberschreiben.`;
+    }
+  }
+
+  function openProfileGuard(label, onOverwrite) {
+    const diffs = computeProfileDiff();
+    if (!diffs.length) {
+      onOverwrite();
+      return;
+    }
+    state.pendingGuardTarget = onOverwrite;
+    document.getElementById('guardTargetName').textContent = label;
+    document.getElementById('guardDiffBox').innerHTML = diffs.map((d) => (
+      `<div>▸ <b>${esc(d.label)}</b>: Profil=<code>${esc(d.profileVal)}</code> → Aktuell=<code>${esc(d.currentVal)}</code></div>`
+    )).join('');
+    document.getElementById('guardNewProfName').value = `Custom ${state.settings.ratePreset} T${state.settings.cs2ExtraTick ?? 1}`;
+    document.getElementById('profileGuardModal').classList.add('open');
+  }
+
+  async function pushSetting(patch, label) {
+    if (patch.ratePreset) {
+      patch.rateValue = RATE_VAL_MAP[patch.ratePreset] || 98304;
+      patch.afdWindowBytes = AFD_MAP[patch.ratePreset] || 65536;
+    }
+    state.settings = { ...state.settings, ...patch };
+    renderLiveState();
+    try { localStorage.setItem('leeted_gm_last_settings_v1', JSON.stringify(state.settings)); } catch (_) {}
+    try {
+      const r = await fetch(`${API_BASE}/api/settings`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(patch)
+      });
+      const j = await r.json();
+      if (j && j.ok && j.settings) {
+        state.settings = { ...state.settings, ...j.settings };
+        renderLiveState();
+        toast(`Gespeichert: ${label}`);
+        return;
+      }
+    } catch (_) {}
+    toast(`Lokal uebernommen: ${label}`);
+  }
+
+  function renderBackupsInfo(data) {
+    if (!data) return;
+    state.backups = data;
+    if (data.baseDir) document.getElementById('backupPathBadge').textContent = data.baseDir;
+    const cnt = data.snapshotCount ?? (Array.isArray(data.snapshots) ? data.snapshots.length : 0);
+    const ts = data.lastBackupTime || 'Noch kein Snapshot';
+    document.getElementById('backupStatsBadge').textContent = `Snapshots: ${cnt} · Letztes: ${ts}`;
+    if (data.msg) document.getElementById('backupStatusLog').textContent = data.msg;
+    renderTelemetry();
+  }
+
+  async function fetchBackups() {
+    try {
+      const r = await fetch(`${API_BASE}/api/backups`, { cache: 'no-store' });
+      if (r.ok) {
+        const j = await r.json();
+        renderBackupsInfo(j);
+      }
+    } catch (_) {}
+  }
+
+  async function triggerBackupAction(payload, label) {
+    document.getElementById('backupStatusLog').textContent = `Backup wird ausgefuehrt: ${label}...`;
+    try {
+      const r = await fetch(`${API_BASE}/api/backups`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const j = await r.json();
+      if (j && j.ok) {
+        renderBackupsInfo(j);
+        document.getElementById('backupStatusLog').textContent = `✓ ${label} abgeschlossen (${j.latestSnapshot || j.baseDir || 'OK'}).`;
+        toast(`Backup OK: ${label}`);
+        return;
+      }
+      document.getElementById('backupStatusLog').textContent = `× ${j.error || 'Backup-Endpunkt nicht verfuegbar'}`;
+    } catch (_) {
+      document.getElementById('backupStatusLog').textContent = '× Server :1337 offline — nutze GameFeeling_Backup_Restore.bat in Dokumente\\LEETED_BACKUPS.';
+    }
+  }
+
+  function renderCfgFeatureList() {
+    const host = document.getElementById('cfgFeatureList');
+    if (!host) return;
+    host.innerHTML = state.cfgSchema.map((grp) => {
+      const title = state.lang === 'en' ? (grp.titleEn || grp.titleDe) : grp.titleDe;
+      const btns = grp.values.map((v) => {
+        const lbl = (grp.labels && grp.labels[v]) || v;
+        return `<button type="button" class="${String(grp.val) === String(v) ? 'on' : ''}" data-cfg-opt="${esc(grp.optKey)}" data-cfg-val="${esc(v)}">${esc(lbl)}</button>`;
+      }).join('');
+      const subsHtml = (grp.subs || []).length
+        ? `<div class="feat-sub-list">${grp.subs.map((sub) => {
+            const sBtns = sub.values.map((v) => {
+              const lbl = (sub.labels && sub.labels[v]) || v;
+              return `<button type="button" class="${String(sub.val) === String(v) ? 'on' : ''}" data-cfg-opt="${esc(sub.optKey)}" data-cfg-val="${esc(v)}">${esc(lbl)}</button>`;
+            }).join('');
+            return `<div class="feat-sub-row"><span>▸ ${esc(sub.label)}</span><div class="tui-seg">${sBtns}</div></div>`;
+          }).join('')}</div>`
+        : '';
+      return `
+        <div class="feat-card">
+          <div class="feat-head">
+            <div>
+              <div style="font-weight:800;font-size:12px;">${esc(title)}</div>
+              <div style="font-size:10.5px;color:var(--fg-3);">${esc(grp.optKey)} · ${esc(grp.descDe || '')}</div>
+            </div>
+            <div class="tui-seg">${btns}</div>
+          </div>
+          ${subsHtml}
+        </div>
+      `;
+    }).join('');
+
+    host.querySelectorAll('[data-cfg-opt]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-cfg-opt');
+        const val = btn.getAttribute('data-cfg-val');
+        for (const grp of state.cfgSchema) {
+          if (grp.optKey === key) grp.val = val;
+          for (const sub of (grp.subs || [])) {
+            if (sub.optKey === key) sub.val = val;
+          }
+        }
+        renderCfgFeatureList();
+      });
+    });
+  }
+
+  function applyServerCfgOptions(optionsMap) {
+    if (!optionsMap || typeof optionsMap !== 'object') return;
+    for (const grp of state.cfgSchema) {
+      if (optionsMap[grp.optKey] !== undefined) grp.val = String(optionsMap[grp.optKey]);
+      for (const sub of (grp.subs || [])) {
+        if (optionsMap[sub.optKey] !== undefined) sub.val = String(optionsMap[sub.optKey]);
+      }
+    }
+    renderCfgFeatureList();
+  }
+
+  async function openCfgModal() {
+    document.getElementById('csFeatureModal').classList.add('open');
+    try {
+      const savedLocal = JSON.parse(localStorage.getItem(CFG_OPTS_LS_KEY) || 'null');
+      if (savedLocal) applyServerCfgOptions(savedLocal);
+    } catch (_) {}
+    try {
+      const r = await fetch(`${API_BASE}/api/cfg-options`, { cache: 'no-store' });
+      if (r.ok) {
+        const j = await r.json();
+        if (j && j.options) applyServerCfgOptions(j.options);
+        document.getElementById('cfgOptionsSource').textContent = 'LIVE: /api/cfg-options';
+      }
+    } catch (_) {
+      document.getElementById('cfgOptionsSource').textContent = 'OFFLINE SCHEMA (localStorage)';
+    }
+    renderCfgFeatureList();
+  }
+
+  function collectCfgOptionsMap() {
+    const out = {};
+    for (const grp of state.cfgSchema) {
+      out[grp.optKey] = String(grp.val);
+      for (const sub of (grp.subs || [])) out[sub.optKey] = String(sub.val);
+    }
+    return out;
   }
 
   async function refreshStatus() {
     try {
-      const [stRes, dbRes] = await Promise.all([
-        fetch('/api/status', { cache: 'no-store' }),
-        fetch('/api/duckdb?q=*', { cache: 'no-store' })
+      const [stRes, dbRes, prRes] = await Promise.all([
+        fetch(`${API_BASE}/api/status?fresh=1`, { cache: 'no-store' }),
+        fetch(`${API_BASE}/api/duckdb?q=*`, { cache: 'no-store' }),
+        fetch(`${API_BASE}/api/profiles`, { cache: 'no-store' })
       ]);
       if (stRes.ok) {
         const st = await stRes.json();
@@ -1164,7 +1581,8 @@ body::before {
           state.urls.lan = st.urls.lan || state.urls.lan;
           state.urls.local = st.urls.local || state.urls.local;
         }
-        document.getElementById('apiLed').className = 'lt-led';
+        if (st.settings) state.settings = { ...state.settings, ...st.settings };
+        document.getElementById('apiLed').className = 'tui-led';
         document.getElementById('apiStatusTxt').textContent = `PORT ${st.port || 1337} · LIVE`;
         renderShareQr();
         renderLiveState();
@@ -1172,13 +1590,29 @@ body::before {
       if (dbRes.ok) {
         const db = await dbRes.json();
         if (Array.isArray(db.rows) && db.rows.length) {
-          state.catalog = db.rows;
+          const seen = new Set(FALLBACK_CATALOG.map((x) => x.key));
+          const merged = FALLBACK_CATALOG.slice();
+          db.rows.forEach((r) => { if (!seen.has(r.key)) merged.push(r); });
+          state.catalog = merged;
           renderCatalog();
         }
       }
+      if (prRes.ok) {
+        const pr = await prRes.json();
+        if (pr && pr.ok && Array.isArray(pr.profiles)) {
+          state.profiles = pr.profiles;
+          saveLocalProfiles(state.profiles);
+          renderProfiles(pr.activeProfile);
+        }
+      }
+      fetch(`${API_BASE}/api/sysinfo`, { cache: 'no-store' })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((si) => { if (si && si.ok) { state.sysinfo = si; renderTelemetry(); } })
+        .catch(() => {});
+      fetchBackups();
     } catch (_) {
       state.online = false;
-      document.getElementById('apiLed').className = 'lt-led warn';
+      document.getElementById('apiLed').className = 'tui-led warn';
       document.getElementById('apiStatusTxt').textContent = 'STATIC MODE (NO :1337)';
       renderLiveState();
     }
@@ -1186,7 +1620,7 @@ body::before {
 
   async function triggerAction(target) {
     try {
-      const res = await fetch('/api/launch', {
+      const res = await fetch(`${API_BASE}/api/launch`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ target })
@@ -1200,7 +1634,7 @@ body::before {
 
   async function toggleGameMode(active, withCs2 = false) {
     try {
-      const res = await fetch('/api/gamemode', {
+      const res = await fetch(`${API_BASE}/api/gamemode`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ active, withCs2 })
@@ -1225,32 +1659,252 @@ body::before {
   document.getElementById('btnHamOpen').addEventListener('click', () => setHam(true));
   document.getElementById('btnHamClose').addEventListener('click', () => setHam(false));
   hamBackdrop.addEventListener('click', () => setHam(false));
-  document.getElementById('hamGameModeBtn').addEventListener('click', () => {
-    setHam(false);
-    toggleGameMode(true, false);
+  document.getElementById('hamGameModeBtn').addEventListener('click', () => { setHam(false); toggleGameMode(true, false); });
+  document.getElementById('hamGameModeCs2Btn').addEventListener('click', () => { setHam(false); toggleGameMode(true, true); });
+  document.getElementById('hamCfgModalBtn').addEventListener('click', () => { setHam(false); openCfgModal(); });
+  document.getElementById('btnWebGameModeCs2').addEventListener('click', () => toggleGameMode(true, true));
+  document.getElementById('btnToggleTerm').addEventListener('click', () => {
+    if (window.DkZLeetermDrawer && window.DkZLeetermDrawer.toggle) window.DkZLeetermDrawer.toggle();
   });
-  document.getElementById('hamGameModeCs2Btn').addEventListener('click', () => {
-    setHam(false);
-    toggleGameMode(true, true);
-  });
-  const btnWebGmCs2 = document.getElementById('btnWebGameModeCs2');
-  if (btnWebGmCs2) btnWebGmCs2.addEventListener('click', () => toggleGameMode(true, true));
 
-  const btnToggleTerm = document.getElementById('btnToggleTerm');
-  if (btnToggleTerm) {
-    btnToggleTerm.addEventListener('click', () => {
-      if (window.DkZLeetermDrawer && window.DkZLeetermDrawer.toggle) window.DkZLeetermDrawer.toggle();
-    });
-  }
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && hamDrawer.classList.contains('open')) {
+  // Keyboard shortcuts [F4] & [ESC]
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'F4') {
+      e.preventDefault();
+      openCfgModal();
+    } else if (e.key === 'Escape' && hamDrawer.classList.contains('open')) {
       setHam(false);
       e.preventDefault();
       e.stopImmediatePropagation();
     }
   }, true);
 
-  // Bottom-Edge Hover DuckDB Search Bar (slides up at bottom edge, disappears 2s after mouse leaves)
+  // Control Deck Bindings
+  document.querySelectorAll('#webRateSeg button').forEach((b) => {
+    b.addEventListener('click', () => {
+      const rt = b.getAttribute('data-rate');
+      pushSetting({ ratePreset: rt }, `Rate ${rt} (${RATE_VAL_MAP[rt]} / ${Math.round(AFD_MAP[rt] / 1024)} KB AFD)`);
+    });
+  });
+  document.querySelectorAll('#webTickSeg button').forEach((b) => {
+    b.addEventListener('click', () => {
+      const tick = Number(b.getAttribute('data-tick'));
+      pushSetting({ cs2ExtraTick: tick }, `CS2 Extra Tick ${tick} + Win-Net Sync`);
+    });
+  });
+  document.querySelectorAll('#webRagdollSeg button').forEach((b) => {
+    b.addEventListener('click', () => {
+      const rag = Number(b.getAttribute('data-rag'));
+      pushSetting({ cs2KillRagdolls: rag }, `Kill-Ragdolls ${rag === 1 ? 'EIN' : 'AUS'}`);
+    });
+  });
+  document.querySelectorAll('#webFreqSeg button').forEach((b) => {
+    b.addEventListener('click', () => {
+      const fq = Number(b.getAttribute('data-wfq'));
+      pushSetting({ targetFreq: fq }, `Frequenz ${fq} Hz`);
+    });
+  });
+  document.querySelectorAll('#webPresetSeg button').forEach((b) => {
+    b.addEventListener('click', () => {
+      const vp = b.getAttribute('data-wvp');
+      openProfileGuard(`Video Preset ${vp}`, () => pushSetting({ videoPreset: vp }, `Video Preset ${vp}`));
+    });
+  });
+  document.querySelectorAll('#webDebugSeg button').forEach((b) => {
+    b.addEventListener('click', () => {
+      const dbg = Number(b.getAttribute('data-wdbg'));
+      pushSetting({ debugMode: dbg }, `Konsole ${dbg === 1 ? 'DEBUG' : 'USER'}`);
+    });
+  });
+
+  // Profile Manager + Diff-Guard
+  document.getElementById('webProfileSelect').addEventListener('change', () => {
+    const sel = document.getElementById('webProfileSelect');
+    const cur = state.profiles.find((p) => p.id === sel.value);
+    document.getElementById('btnWebDeleteProfile').disabled = !cur || Boolean(cur.builtin);
+  });
+
+  async function saveNewProfileFromName(rawName) {
+    const name = String(rawName || '').trim() || `Setup ${state.settings.ratePreset} T${state.settings.cs2ExtraTick ?? 1}`;
+    const snap = { ...state.settings };
+    const id = `USR_${name.toUpperCase().replace(/[^A-Z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 22) || Date.now()}`;
+    const entry = { id, name, builtin: false, settings: snap };
+    const idx = state.profiles.findIndex((p) => p.id === id);
+    if (idx >= 0) state.profiles[idx] = entry; else state.profiles.push(entry);
+    saveLocalProfiles(state.profiles);
+    state.settings.activeProfile = id;
+    renderProfiles(id);
+    try {
+      const r = await fetch(`${API_BASE}/api/profiles`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'save', id, name, settings: snap })
+      });
+      const j = await r.json();
+      if (j && j.ok && Array.isArray(j.profiles)) {
+        state.profiles = j.profiles;
+        saveLocalProfiles(state.profiles);
+        state.settings.activeProfile = j.activeProfile;
+        renderProfiles(j.activeProfile);
+      }
+    } catch (_) {}
+    toast(`Profil gespeichert: ${name}`);
+  }
+
+  document.getElementById('btnWebCreateProfile').addEventListener('click', () => {
+    const inp = document.getElementById('webProfileNameInput');
+    saveNewProfileFromName(inp.value);
+    inp.value = '';
+  });
+
+  async function applyProfileById(id) {
+    const found = state.profiles.find((p) => p.id === id);
+    if (!found) return;
+    try {
+      const r = await fetch(`${API_BASE}/api/profiles`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'apply', id })
+      });
+      const j = await r.json();
+      if (j && j.ok && j.settings) {
+        state.settings = { ...state.settings, ...j.settings, activeProfile: id };
+        renderLiveState();
+        renderProfiles(id);
+        toast(`Profil aktiviert: ${found.name}`);
+        return;
+      }
+    } catch (_) {}
+    state.settings = { ...state.settings, ...(found.settings || {}), activeProfile: id };
+    renderLiveState();
+    renderProfiles(id);
+    toast(`Profil lokal aktiv: ${found.name}`);
+  }
+
+  document.getElementById('btnWebApplyProfile').addEventListener('click', () => {
+    const id = document.getElementById('webProfileSelect').value;
+    const found = state.profiles.find((p) => p.id === id);
+    if (!found) return;
+    openProfileGuard(`Profil "${found.name}"`, () => applyProfileById(id));
+  });
+
+  document.getElementById('btnWebTierGuard').addEventListener('click', () => {
+    openProfileGuard('PRO / ULTIMATE Preset', () => applyProfileById('PRO_STD'));
+  });
+
+  document.getElementById('btnWebDeleteProfile').addEventListener('click', async () => {
+    const id = document.getElementById('webProfileSelect').value;
+    const found = state.profiles.find((p) => p.id === id);
+    if (!found || found.builtin) return;
+    state.profiles = state.profiles.filter((p) => p.id !== id);
+    saveLocalProfiles(state.profiles);
+    renderProfiles('PRO_STD');
+    try {
+      await fetch(`${API_BASE}/api/profiles`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'delete', id })
+      });
+    } catch (_) {}
+    toast(`Profil geloescht: ${found.name}`);
+  });
+
+  document.getElementById('btnWebResetDefaults').addEventListener('click', async () => {
+    const now = Date.now();
+    const btn = document.getElementById('btnWebResetDefaults');
+    if (now > state.resetArmedUntil) {
+      state.resetArmedUntil = now + 4500;
+      btn.textContent = 'SICHER? NOCHMAL';
+      setTimeout(() => { if (Date.now() > state.resetArmedUntil) btn.textContent = 'WERKSEINSTELLUNG'; }, 4600);
+      return;
+    }
+    state.resetArmedUntil = 0;
+    btn.textContent = 'WERKSEINSTELLUNG';
+    await pushSetting({ resetDefaults: true, cs2ExtraTick: 1, cs2KillRagdolls: 1 }, 'Factory-Reset (Tick=1, Ragdolls=1)');
+  });
+
+  // Diff-Guard Modal Handlers
+  const closeGuard = () => document.getElementById('profileGuardModal').classList.remove('open');
+  document.getElementById('btnGuardClose').addEventListener('click', closeGuard);
+  document.getElementById('btnGuardCancel').addEventListener('click', closeGuard);
+  document.getElementById('btnGuardSaveNew').addEventListener('click', async () => {
+    await saveNewProfileFromName(document.getElementById('guardNewProfName').value);
+    closeGuard();
+  });
+  document.getElementById('btnGuardApplyExisting').addEventListener('click', async () => {
+    const id = document.getElementById('guardExistingSelect').value;
+    closeGuard();
+    await applyProfileById(id);
+  });
+  document.getElementById('btnGuardOverwrite').addEventListener('click', () => {
+    const fn = state.pendingGuardTarget;
+    closeGuard();
+    if (typeof fn === 'function') fn();
+  });
+
+  // Backup Handlers
+  document.querySelectorAll('[data-bk-mode]').forEach((b) => {
+    b.addEventListener('click', () => {
+      const mode = b.getAttribute('data-bk-mode');
+      triggerBackupAction({ mode }, b.textContent.trim());
+    });
+  });
+  document.querySelectorAll('[data-bk-area]').forEach((b) => {
+    b.addEventListener('click', () => {
+      const areas = b.getAttribute('data-bk-area');
+      triggerBackupAction({ mode: 'backup_area', areas }, `Area ${areas}`);
+    });
+  });
+  document.getElementById('btnCreateMouseFix').addEventListener('click', () => {
+    const fixName = (document.getElementById('webFixNameInput').value || 'LEETED_1to1').replace(/[^A-Za-z0-9_-]/g, '_');
+    triggerBackupAction({ mode: 'mousefix', fixName }, `MouseFix ${fixName}`);
+  });
+  document.getElementById('btnRefreshBackups').addEventListener('click', fetchBackups);
+
+  // CS2 Feature Modal Handlers
+  const closeCfgModal = () => document.getElementById('csFeatureModal').classList.remove('open');
+  document.getElementById('btnOpenCfgModal').addEventListener('click', openCfgModal);
+  document.getElementById('btnOpenCfgDeck').addEventListener('click', openCfgModal);
+  document.getElementById('btnCloseCfgModal').addEventListener('click', closeCfgModal);
+  document.getElementById('btnCancelCfgModal').addEventListener('click', closeCfgModal);
+
+  function setCfgPreset(mode) {
+    for (const grp of state.cfgSchema) {
+      if (grp.optKey === 'opt_extra_tick') grp.val = mode === 'new' ? '1' : '0';
+      else if (grp.optKey === 'opt_debug_mode') grp.val = '0';
+      else grp.val = mode === 'new' ? '1' : '0';
+      for (const sub of (grp.subs || [])) {
+        if (sub.optKey === 'opt_debug_mode') sub.val = '0';
+        else if (sub.optKey === 'opt_space_firstjump') sub.val = '0';
+        else sub.val = mode === 'new' ? '1' : '0';
+      }
+    }
+    renderCfgFeatureList();
+  }
+  document.getElementById('btnCfgAllNew').addEventListener('click', () => setCfgPreset('new'));
+  document.getElementById('btnCfgAllOld').addEventListener('click', () => setCfgPreset('old'));
+
+  document.getElementById('btnSaveCfgOptions').addEventListener('click', async () => {
+    const options = collectCfgOptionsMap();
+    try { localStorage.setItem(CFG_OPTS_LS_KEY, JSON.stringify(options)); } catch (_) {}
+    const notice = document.getElementById('cfgSaveNotice');
+    try {
+      const r = await fetch(`${API_BASE}/api/cfg-options`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ options })
+      });
+      if (r.ok) {
+        notice.textContent = 'Gespeichert — im Spiel [EINFG] fuer Live-Refresh druecken';
+        toast('Gespeichert — im Spiel [EINFG] fuer Live-Refresh druecken');
+        return;
+      }
+    } catch (_) {}
+    notice.textContent = 'Lokal gespeichert — im Spiel [EINFG] fuer Live-Refresh druecken';
+    toast('Lokal gespeichert — im Spiel [EINFG] fuer Live-Refresh druecken');
+  });
+
+  // Bottom-Edge Hover DUCK SEARCH Omnibox
   const duckBar = document.getElementById('duckHoverBar');
   const duckInput = document.getElementById('duckHoverInput');
   const duckResults = document.getElementById('duckResults');
@@ -1262,34 +1916,27 @@ body::before {
     if (duckHideTimer) { clearTimeout(duckHideTimer); duckHideTimer = null; }
     duckBar.classList.add('visible');
   }
-
   function scheduleDuckHide() {
     if (duckHideTimer) clearTimeout(duckHideTimer);
     duckHideTimer = setTimeout(() => {
       if (!duckInside) duckBar.classList.remove('visible');
     }, 2000);
   }
-
   document.addEventListener('mousemove', (e) => {
     const nearBottom = (window.innerHeight - e.clientY) <= 28;
-    if (nearBottom || duckInside) {
-      showDuckBar();
-    } else if (duckBar.classList.contains('visible') && !duckHideTimer) {
-      scheduleDuckHide();
-    }
+    if (nearBottom || duckInside) showDuckBar();
+    else if (duckBar.classList.contains('visible') && !duckHideTimer) scheduleDuckHide();
   });
-  duckBar.addEventListener('mouseenter', () => {
-    duckInside = true;
-    showDuckBar();
-  });
-  duckBar.addEventListener('mouseleave', () => {
-    duckInside = false;
-    scheduleDuckHide();
+  duckBar.addEventListener('mouseenter', () => { duckInside = true; showDuckBar(); });
+  duckBar.addEventListener('mouseleave', () => { duckInside = false; scheduleDuckHide(); });
+  document.getElementById('btnToggleDuckBar').addEventListener('click', () => {
+    if (duckBar.classList.contains('visible')) duckBar.classList.remove('visible');
+    else { showDuckBar(); duckInput.focus(); }
   });
 
   async function runDuckQuery(q) {
     try {
-      const res = await fetch(`/api/duckdb?q=${encodeURIComponent(q || '')}`, { cache: 'no-store' });
+      const res = await fetch(`${API_BASE}/api/duckdb?q=${encodeURIComponent(q || '')}`, { cache: 'no-store' });
       if (res.ok) {
         const json = await res.json();
         duckStat.textContent = `${json.count} HITS · ${json.elapsedMs}ms`;
@@ -1297,7 +1944,7 @@ body::before {
       }
     } catch (_) {}
     const terms = String(q || '').toLowerCase().split(/\s+/).filter(Boolean);
-    const localRows = !terms.length ? FALLBACK_CATALOG : FALLBACK_CATALOG.filter((r) => {
+    const localRows = !terms.length ? state.catalog : state.catalog.filter((r) => {
       const hay = `${r.id} ${r.cat} ${r.key} ${r.val} ${r.desc}`.toLowerCase();
       return terms.every((t) => hay.includes(t));
     });
@@ -1305,25 +1952,55 @@ body::before {
     return localRows;
   }
 
+  function resolveDuckTarget(raw) {
+    const q = String(raw || '').trim();
+    if (!q) return { mode: 'web', url: 'https://duckduckgo.com/', label: 'DuckDuckGo Startseite' };
+    if (/^https?:\/\//i.test(q)) return { mode: 'url', url: q, label: q };
+    if (/^[^\s]+\.[a-z]{2,}(\/.*)?$/i.test(q) && !q.includes(' ')) return { mode: 'url', url: `https://${q}`, label: `https://${q}` };
+    return { mode: 'web', url: `https://duckduckgo.com/?q=${encodeURIComponent(q)}`, label: `DuckDuckGo: ${q}` };
+  }
+
   let duckDebounce = null;
   duckInput.addEventListener('input', () => {
     showDuckBar();
     if (duckDebounce) clearTimeout(duckDebounce);
     duckDebounce = setTimeout(async () => {
-      const rows = await runDuckQuery(duckInput.value.trim());
+      const val = duckInput.value.trim();
+      if (val.toLowerCase().startsWith('/cfg')) {
+        const rows = await runDuckQuery(val.slice(4).trim());
+        duckResults.innerHTML = rows.slice(0, 6).map((r) => (
+          `<div class="duck-row"><span>[${esc(r.cat)}] ${esc(r.key)}</span><span style="color:var(--ok);">${esc(r.val)}</span></div>`
+        )).join('');
+        return;
+      }
+      const target = resolveDuckTarget(val);
+      duckStat.textContent = val ? (target.mode === 'url' ? 'DIRECT URL · ENTER' : 'WEB · ENTER') : 'DUCK SEARCH';
+      duckResults.innerHTML = val
+        ? `<div class="duck-row" data-duck-go="${esc(target.url)}" style="cursor:pointer;"><span>[DUCK SEARCH] ${esc(target.label)}</span><span style="color:var(--accent-ink);">ENTER ► Oeffnen</span></div>` +
+          `<div class="duck-row"><span>[TIPP] Praefix /cfg &lt;begriff&gt; fuer lokalen R14 Katalog</span><span style="color:var(--fg-3);">/cfg attax</span></div>`
+        : '';
+      const goRow = duckResults.querySelector('[data-duck-go]');
+      if (goRow) goRow.addEventListener('click', () => window.open(goRow.getAttribute('data-duck-go'), '_blank', 'noopener'));
+    }, 60);
+  });
+  duckInput.addEventListener('keydown', async (e) => {
+    if (e.key !== 'Enter') return;
+    const val = duckInput.value.trim();
+    if (val.toLowerCase().startsWith('/cfg')) {
+      const rows = await runDuckQuery(val.slice(4).trim());
       duckResults.innerHTML = rows.slice(0, 6).map((r) => (
-        `<div class="duck-row mono"><span>[${esc(r.cat)}] ${esc(r.key)}</span><span style="color:var(--ok);">${esc(r.val)}</span></div>`
+        `<div class="duck-row"><span>[${esc(r.cat)}] ${esc(r.key)}</span><span style="color:var(--ok);">${esc(r.val)}</span></div>`
       )).join('');
-    }, 80);
+      return;
+    }
+    const target = resolveDuckTarget(val);
+    duckStat.textContent = 'GEOEFFNET';
+    window.open(target.url, '_blank', 'noopener');
   });
 
-  // Wire general controls
-  document.querySelectorAll('[data-theme-btn]').forEach((b) => {
-    b.addEventListener('click', () => setTheme(b.getAttribute('data-theme-btn')));
-  });
-  document.querySelectorAll('[data-lang-btn]').forEach((b) => {
-    b.addEventListener('click', () => setLang(b.getAttribute('data-lang-btn')));
-  });
+  // General Wiring
+  document.querySelectorAll('[data-theme-btn]').forEach((b) => b.addEventListener('click', () => setTheme(b.getAttribute('data-theme-btn'))));
+  document.querySelectorAll('[data-lang-btn]').forEach((b) => b.addEventListener('click', () => setLang(b.getAttribute('data-lang-btn'))));
   document.querySelectorAll('[data-share]').forEach((b) => {
     b.addEventListener('click', () => {
       state.shareMode = b.getAttribute('data-share');
@@ -1336,8 +2013,7 @@ body::before {
     try { await navigator.clipboard.writeText(u); toast(`Kopiert: ${u}`); } catch (_) { toast(u); }
   });
   document.getElementById('btnOpenShare').addEventListener('click', () => {
-    const u = state.urls[state.shareMode] || state.urls.lan;
-    window.open(u, '_blank', 'noopener');
+    window.open(state.urls[state.shareMode] || state.urls.lan, '_blank', 'noopener');
   });
   document.querySelectorAll('#catSeg button').forEach((b) => {
     b.addEventListener('click', () => {
@@ -1350,14 +2026,18 @@ body::before {
     state.search = e.target.value;
     renderCatalog();
   });
-  document.querySelectorAll('[data-action]').forEach((el) => {
-    el.addEventListener('click', () => triggerAction(el.getAttribute('data-action')));
+  document.querySelectorAll('[data-action]').forEach((el) => el.addEventListener('click', () => triggerAction(el.getAttribute('data-action'))));
+  document.getElementById('btnRefreshTele').addEventListener('click', refreshStatus);
+  window.addEventListener('leeted:settings-updated', (ev) => {
+    if (ev && ev.detail) { state.settings = { ...state.settings, ...ev.detail }; renderLiveState(); }
   });
 
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     navigator.serviceWorker.register('./sw.js').catch(() => null);
   }
 
+  state.profiles = loadLocalProfiles();
+  renderProfiles(state.settings.activeProfile);
   setTheme(state.theme);
   setLang(state.lang);
   renderShareQr();
