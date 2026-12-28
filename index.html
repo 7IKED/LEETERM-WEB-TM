@@ -6,12 +6,22 @@
 <meta name="theme-color" content="#fa1e4e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23060608'/%3E%3Cpath d='M16 14h10v26h22v10H16z' fill='%23fa1e4e'/%3E%3C/svg%3E">
 <link rel="manifest" href="./manifest.json">
-<title>LEETERM[TUI]™ · v1.33.7.012[beta] | LΞΞ7ΞÐ™ R14 PRO TABLET COMPANION</title>
+<title>LEETERM[TUI]™ · v1.33.7.013[beta] | LΞΞ7ΞÐ™ R14 PRO TABLET COMPANION</title>
 <link rel="stylesheet" href="./vendor/tuicss/tuicss-leeted.css">
 <link rel="stylesheet" href="./vendor/gridstack/dkz-gridstack.css">
 <script src="./vendor/gridstack/dkz-gridstack.js"></script>
 <style>
-  /* v1.33.7.012 Tablet Live Companion Styles */
+  input, textarea, select { user-select: text !important; -webkit-user-select: text !important; }
+  /* v1.33.7.013 Tablet Live Companion Styles */
+  #tabHoverTip {
+    position: fixed; z-index: 12000; display: none; pointer-events: none; max-width: 300px;
+    padding: 7px 9px; background: var(--tui-win-bg); color: var(--fg-1);
+    border: 1px solid var(--accent); box-shadow: 0 10px 24px rgba(0,0,0,.65);
+    font: 10px/1.4 'JetBrains Mono', monospace;
+  }
+  #tabHoverTip b { display: block; color: var(--accent-ink); margin-bottom: 2px; }
+  .tab-alt7-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 6px; margin-top: 8px; }
+  .tab-ch-card.paused { opacity: .45; filter: grayscale(.6); }
   .comp-sync-banner {
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
     gap: 8px; padding: 8px 12px; margin-bottom: 10px;
@@ -434,7 +444,7 @@
   <!-- TOP TUI MENUBAR -->
   <header class="tui-menubar" role="navigation" aria-label="TUI Menubar">
     <div class="tui-menubar-left">
-      <div class="tui-brand">■ LΞΞ7ΞÐ™ LEETERM[TUI] v1.33.7.012[beta]</div>
+      <div class="tui-brand">■ LΞΞ7ΞÐ™ LEETERM[TUI] v1.33.7.013[beta]</div>
       <a class="tui-menuitem active" href="#tabletCompanionGrid"><span class="tui-key">[F1]</span> Tablet Hub</a>
       <a class="tui-menuitem" href="./taktik.html" id="topTaktikLink"><span class="tui-key">[F2]</span> Taktik-Board</a>
       <a class="tui-menuitem" href="./gamemode.html" id="topGameModeLink"><span class="tui-key">[F3]</span> GameMode TUI</a>
@@ -471,7 +481,7 @@
           <div class="tui-titlebar-controls"><span class="tui-badge">BASELINE: R14-GOLD-2026-12-12</span> <span>[─][□]</span></div>
         </div>
         <div class="tui-window-inner">
-          <div class="tui-badge pri" id="brandSub">◆ LΞΞ7ΞÐ™ R14 PRO · v1.33.7.012[beta] · TABLET LIVE COMPANION</div>
+          <div class="tui-badge pri" id="brandSub">◆ LΞΞ7ΞÐ™ R14 PRO · v1.33.7.013[beta] · TABLET LIVE COMPANION</div>
           <p id="heroDesc" style="margin:8px 0 0;font-size:12px;color:var(--fg-2);">
             Echtzeit-Telemetrie fuer Partner, Investoren und Pro-Teams: Source 2 R14 PRO Sub-Tick Config-Matrix (0.00ms SDL), kalibrierte Netzwerk-Pipeline (MTU 1460 / VPN 1420 · Live-TTL), Reflex/Kontrast-Profile, Backup-Vault und DUCK SEARCH Adressleiste.
           </p>
@@ -557,12 +567,20 @@
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;">
             <span style="font-size:11px;color:var(--fg-2);">1-Tap Schnellwechsel setzt <b>NORMAL</b> &amp; schreibt <code>user_tablet_live.cfg</code> sofort auf den Gaming-PC:</span>
             <div class="btn-row">
+              <label class="tab-flag-chk" style="border-color:var(--warn);">
+                <input type="checkbox" id="tabSpecialAttaxOffChk">
+                <b>SPEZIAL &amp; ATTAX AUS (ALT+↓/→ = 7 CH)</b>
+              </label>
               <button type="button" class="tui-button sm" id="btnTabChReload">↻ Laden</button>
-              <button type="button" class="tui-button ok solid sm" id="btnTabChSave">✓ Alle 5 Crosshairs an PC senden</button>
+              <button type="button" class="tui-button ok solid sm" id="btnTabChSave">✓ Alle 5+7 Crosshairs an PC senden</button>
             </div>
           </div>
           <div class="tab-quick-grid" id="tabChQuickBar"></div>
           <div class="tab-ch-grid" id="tabChGrid"></div>
+          <details open style="margin-top:8px;border:1px solid var(--tui-border);padding:6px 8px;background:var(--tui-panel-bg);" id="tabAlt7Fold">
+            <summary style="cursor:pointer;font-size:11px;font-weight:700;color:var(--accent-ink);">▸ 7 ALTERNATIVE USER-CROSSHAIRS (ALT+↓ / ALT+→ · CS... / CSGO-... / cl_crosshair*)</summary>
+            <div class="tab-alt7-grid" id="tabAlt7Grid"></div>
+          </details>
           <div class="comp-sync-toast" id="tabChToast"></div>
         </div>
       </article>
@@ -1080,7 +1098,7 @@
 <!-- BOTTOM TUI STATUSBAR -->
 <footer class="tui-statusbar">
   <span class="tag">LΞΞ7ΞÐ™ LIVE</span>
-  <span class="run" id="tickerTxt">◆ LΞΞ7ΞÐ™ · LEETERM[TUI]™ v1.33.7.012[beta] · LOOK+ NUR GRANATEN/C4/MESSER · MOUSE4 180° HOLD · [F12 / ROLLEN] LIVE-SYNC · ◀/▶ CROSSHAIRS &amp; SENS</span>
+  <span class="run" id="tickerTxt">◆ LΞΞ7ΞÐ™ · LEETERM[TUI]™ v1.33.7.013[beta] · LOOK+ NUR GRANATEN/C4/MESSER · MOUSE4 180° HOLD · [F12 / ROLLEN] LIVE-SYNC · ◀/▶ CROSSHAIRS &amp; SENS</span>
   <button type="button" class="tui-button sm" id="btnToggleDuckBar">DUCK SEARCH</button>
 </footer>
 
@@ -2337,7 +2355,7 @@
   refreshStatus();
 
   // =========================================================================
-  // v1.33.7.012[beta]: TABLET LIVE COMPANION HUB LOGIC
+  // v1.33.7.013[beta]: TABLET LIVE COMPANION HUB LOGIC
   // =========================================================================
   const TAB_CH_KEYS = ['normal', 'attax', 'postshot', 'space', 'knife'];
   const TAB_CH_LABELS = {
@@ -2452,7 +2470,100 @@
     }
   }
 
+  const TAB_ALT7_KEYS = ['alt1', 'alt2', 'alt3', 'alt4', 'alt5', 'alt6', 'alt7'];
+  const TAB_BASE57 = 'ABCDEFGHJKLMNOPQRSTUVWXYZabcdefhijkmnopqrstuvwxyz23456789';
+  let tabSpecialAttaxOff = false;
+  let tabAlt7Slots = {
+    alt1: { label: 'ALT 1 · Weiss S2 Wide', enabled: true, style: 2, recoil: 0, dot: 0, t: 0, gap: 2, length: 3, thickness: 10, drawoutline: 0, r: 255, g: 255, b: 255, a: 255, outR: 0, outG: 0, outB: 0, outA: 255, spreadLimit: 0, splitdist: 0, innermod: 1, outermod: 0.3, splitratio: 0.7, dotScale: 1, sharecode: 'CSaXPtXO7xr3bb2VxtCCzamzKChx8DCYQdbGxzBbDhXwGF' },
+    alt2: { label: 'ALT 2 · Schwarz Block S4', enabled: true, style: 4, recoil: 0, dot: 0, t: 0, gap: 3, length: 1, thickness: 32, drawoutline: 2, r: 0, g: 0, b: 0, a: 255, outR: 127, outG: 127, outB: 127, outA: 64, spreadLimit: 0, splitdist: 2, innermod: 1, outermod: 0.3, splitratio: 0.5, dotScale: 1, sharecode: 'CShAmW8N4t4uFnq3aPPJPchPz7cPqyxhvdSNpy8NB2xOym' },
+    alt3: { label: 'ALT 3 · Schwarz Dyn S3', enabled: true, style: 3, recoil: 0, dot: 0, t: 0, gap: 4, length: 10, thickness: 4, drawoutline: 1, r: 0, g: 0, b: 0, a: 128, outR: 191, outG: 191, outB: 191, outA: 64, spreadLimit: 0, splitdist: 2, innermod: 1, outermod: 0.3, splitratio: 1, dotScale: 1, sharecode: 'CS65OOdvv94f3uKETBQmN6AT2koOPfMVcFOeTZYyhDcCyG' },
+    alt4: { label: 'ALT 4 · Gruen Recoil S6', enabled: true, style: 6, recoil: 1, dot: 0, t: 0, gap: 1, length: 3, thickness: 2, drawoutline: 0, r: 11, g: 255, b: 0, a: 255, outR: 0, outG: 0, outB: 0, outA: 255, spreadLimit: 227, splitdist: 3, innermod: 0, outermod: 1, splitratio: 1, dotScale: 1, sharecode: 'CS6Ka6mzwmqPvMADrBRHP3Kjqph7FWP6kktXMnGBvOn3EN' },
+    alt5: { label: 'ALT 5 · Crimson T-Bar S2', enabled: true, style: 2, recoil: 0, dot: 0, t: 1, gap: 1, length: 100, thickness: 1, drawoutline: 2, r: 251, g: 32, b: 91, a: 249, outR: 0, outG: 0, outB: 0, outA: 192, spreadLimit: 0, splitdist: 0, innermod: 1, outermod: 0.3, splitratio: 0.98, dotScale: 1.5, sharecode: 'CS2bBsoiaRzb5tkWtXGMbPk9YKtjqnGnrzFLVUHrHQYhVP' },
+    alt6: { label: 'ALT 6 · Kleines X Mini-Gap', enabled: true, style: 4, recoil: 0, dot: 0, t: 0, gap: -2, length: 2, thickness: 1, drawoutline: 1, r: 182, g: 255, b: 0, a: 255, outR: 0, outG: 0, outB: 0, outA: 220, spreadLimit: 255, splitdist: 0, innermod: 0, outermod: 0.3, splitratio: 0, dotScale: 1, sharecode: 'CSWmfqqCi99VGpiFPeLnd8j4mdKdRdbe99OuDEMOO8oFQk' },
+    alt7: { label: 'ALT 7 · Micro-X Tight-Gap', enabled: true, style: 4, recoil: 0, dot: 0, t: 0, gap: -3, length: 1, thickness: 1, drawoutline: 2, r: 0, g: 255, b: 255, a: 255, outR: 0, outG: 0, outB: 0, outA: 180, spreadLimit: 255, splitdist: 0, innermod: 0, outermod: 0.3, splitratio: 0, dotScale: 1, sharecode: 'CSAsoUUTWMRE4ZHHVqpGQpT5GwbWKpmo2NtLB5heNGBWWM' }
+  };
+
+  function decodeTabCs2Sharecode(codeRaw) {
+    const rawStr = String(codeRaw || '').trim();
+    if (!rawStr) return null;
+    if (/cl_crosshair/i.test(rawStr)) {
+      const n = (rx) => { const m = rawStr.match(rx); return m ? Number(m[1]) : null; };
+      const res = {};
+      let cnt = 0;
+      [['style', /cl_crosshairstyle\s+["']?(-?\d+(?:\.\d+)?)/i], ['recoil', /cl_crosshair_recoil\s+["']?([01])/i], ['dot', /cl_crosshairdot\s+["']?([01])/i], ['t', /cl_crosshair_t\s+["']?([01])/i], ['gap', /cl_crosshair_?gap\s+["']?(-?\d+(?:\.\d+)?)/i], ['length', /cl_crosshair(?:_length|size)\s+["']?(\d+(?:\.\d+)?)/i], ['thickness', /cl_crosshair_?thickness\s+["']?(\d+(?:\.\d+)?)/i], ['drawoutline', /cl_crosshair_drawoutline\s+["']?([012])/i], ['r', /cl_crosshaircolor_r\s+["']?(\d+)/i], ['g', /cl_crosshaircolor_g\s+["']?(\d+)/i], ['b', /cl_crosshaircolor_b\s+["']?(\d+)/i], ['a', /cl_crosshair(?:color_a|alpha)\s+["']?(\d+)/i]].forEach(([k, rx]) => { const v = n(rx); if (v !== null && Number.isFinite(v)) { res[k] = v; cnt++; } });
+      return cnt >= 2 ? res : null;
+    }
+    const mt = rawStr.match(/(CSGO(?:-[A-HJ-NP-Za-km-z2-9]{5}){5}|CS[A-HJ-NP-Za-km-z2-9]{44})/);
+    const code = mt ? mt[1] : rawStr.replace(/["'`\s]/g, '');
+    if (code.length === 46 && code.startsWith('CS')) {
+      try {
+        let big = 0n;
+        for (let i = code.length - 1; i >= 2; i--) { const idx = TAB_BASE57.indexOf(code[i]); if (idx < 0) return null; big = big * 57n + BigInt(idx); }
+        const b = new Uint8Array(32);
+        for (let i = 31; i >= 0; i--) { b[i] = Number(big & 0xffn); big >>= 8n; }
+        let s = 0; for (let i = 1; i < 32; i++) s += b[i];
+        if (b[1] !== 1 || (s & 0xff) !== b[0]) return null;
+        const gr = b[14] | (b[15] << 8);
+        const pv = (b[18] | (b[19] << 8) | (b[20] << 16) | (b[21] << 24)) >>> 0;
+        return { style: Math.min(9, b[4] & 31), recoil: (b[4] & 32) ? 1 : 0, dot: (b[4] & 64) ? 1 : 0, t: (b[4] & 128) ? 1 : 0, r: b[5], g: b[6], b: b[7], a: b[8], outR: b[9], outG: b[10], outB: b[11], outA: b[12], thickness: Math.min(32, b[13] & 63), drawoutline: Math.min(2, b[13] >> 6), gap: Math.max(-3840, Math.min(3840, gr > 32767 ? gr - 65536 : gr)), length: b[16], spreadLimit: b[17], splitdist: pv & 127, innermod: Math.min(100, (pv >> 7) & 127) / 100, outermod: Math.round((Math.min(70, (pv >> 14) & 127) / 100 + 0.3) * 100) / 100, splitratio: Math.min(100, (pv >> 21) & 127) / 100, dotScale: Math.round((Math.min(190, b[22]) / 100 + 0.1) * 100) / 100, sharecode: code };
+      } catch (_) { return null; }
+    }
+    const stripped = code.replace(/^CSGO-/i, '').replace(/-/g, '');
+    if (stripped.length !== 25) return null;
+    try {
+      let big = 0n;
+      for (let i = stripped.length - 1; i >= 0; i--) { const idx = TAB_BASE57.indexOf(stripped[i]); if (idx < 0) return null; big = big * 57n + BigInt(idx); }
+      const b = new Uint8Array(18);
+      for (let i = 17; i >= 0; i--) { b[i] = Number(big & 0xffn); big >>= 8n; }
+      let s = 0; for (let i = 1; i < 18; i++) s += b[i];
+      if ((s & 0xff) !== b[0]) return null;
+      const fl = b[14]; const s8 = (v) => (v > 127 ? v - 256 : v);
+      return { gap: Math.round((s8(b[3]) / 10) * 10) / 10, drawoutline: (((fl >> 7) & 1) || b[4] > 0) ? 1 : 0, r: b[5], g: b[6], b: b[7], a: ((fl >> 5) & 1) ? b[8] : 255, style: (fl >> 1) & 7, dot: (fl >> 4) & 1, t: (fl >> 6) & 1, recoil: (b[16] >> 4) & 1, thickness: Math.round((b[13] / 10) * 10) / 10, length: Math.round((b[15] / 10) * 10) / 10, sharecode: code.startsWith('CSGO-') ? code : ('CSGO-' + stripped.match(/.{5}/g).join('-')) };
+    } catch (_) { return null; }
+  }
+
+  function renderTabAlt7() {
+    const host = document.getElementById('tabAlt7Grid');
+    if (!host) return;
+    host.innerHTML = TAB_ALT7_KEYS.map((ak, i) => {
+      const s = tabAlt7Slots[ak];
+      return `<div class="tab-ch-card" data-talt="${ak}">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;">
+          <b style="font-size:10px;">ALT ${i + 1}/7</b>
+          <button type="button" class="tui-button sm" style="padding:1px 4px;font-size:9px;" data-talt-use="${ak}">→ STD</button>
+        </div>
+        <canvas class="tab-ch-cv" id="tabAltCv_${ak}" style="height:52px;"></canvas>
+        <div style="display:flex;gap:3px;">
+          <input class="tui-input" style="flex:1;min-width:0;padding:2px 4px;height:22px;font-size:9.5px;" data-talt-code="${ak}" value="${esc(s.sharecode || '')}" placeholder="CS... / CSGO-...">
+          <button type="button" class="tui-button sm" style="padding:1px 5px;font-size:9px;" data-talt-dec="${ak}">OK</button>
+        </div>
+      </div>`;
+    }).join('');
+    TAB_ALT7_KEYS.forEach((ak) => {
+      drawTabCrosshair(document.getElementById(`tabAltCv_${ak}`), tabAlt7Slots[ak]);
+      const card = host.querySelector(`[data-talt="${ak}"]`);
+      if (!card) return;
+      card.querySelector(`[data-talt-use="${ak}"]`).addEventListener('click', () => {
+        tabChSlots.normal = Object.assign({}, tabAlt7Slots[ak], { label: 'NORMAL', enabled: true });
+        renderTabCrosshairs();
+        toast(`ALT ${ak.slice(3)} → NORMAL übernommen`);
+      });
+      const inp = card.querySelector(`[data-talt-code="${ak}"]`);
+      const doDec = () => {
+        const dec = decodeTabCs2Sharecode(inp.value);
+        if (!dec) { flashBanner('tabChToast', 'Code nicht erkannt (CS... 46C, CSGO-... oder cl_crosshair*).'); return; }
+        tabAlt7Slots[ak] = Object.assign({}, tabAlt7Slots[ak], dec);
+        renderTabAlt7();
+        flashBanner('tabChToast', `ALT ${ak.slice(3)} dekodiert!`);
+      };
+      card.querySelector(`[data-talt-dec="${ak}"]`).addEventListener('click', doDec);
+      inp.addEventListener('paste', () => setTimeout(doDec, 20));
+    });
+  }
+
   function renderTabCrosshairs() {
+    const masterChk = document.getElementById('tabSpecialAttaxOffChk');
+    if (masterChk) masterChk.checked = Boolean(tabSpecialAttaxOff);
     const qHost = document.getElementById('tabChQuickBar');
     if (qHost && !qHost.dataset.ready) {
       qHost.dataset.ready = '1';
@@ -2486,7 +2597,7 @@
       const hex = '#' + [s.r, s.g, s.b].map((n) => Math.max(0, Math.min(255, Math.round(n || 0))).toString(16).padStart(2, '0')).join('');
       const isOn = s.enabled !== false;
       const isRec = tabChIsRec(k);
-      return `<div class="tab-ch-card ${isOn ? '' : 'off'}" data-tch="${k}">
+      return `<div class="tab-ch-card ${isOn ? '' : 'off'} ${tabSpecialAttaxOff && k !== 'normal' ? 'paused' : ''}" data-tch="${k}">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;">
           <b style="font-size:10.5px;">${esc(TAB_CH_LABELS[k])}</b>
           <label class="tab-flag-chk" style="padding:2px 5px;font-size:9.5px;border-color:${isOn ? 'var(--ok)' : 'var(--tui-border)'};">
@@ -2504,6 +2615,10 @@
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;font-size:10px;">
           <label><input type="checkbox" data-tch-t="${k}" ${s.t ? 'checked' : ''}> T-Bar</label>
           <label><input type="checkbox" data-tch-dot="${k}" ${s.dot ? 'checked' : ''}> Dot</label>
+        </div>
+        <div style="display:flex;gap:3px;">
+          <input class="tui-input" style="flex:1;min-width:0;padding:2px 4px;height:22px;font-size:9.5px;" data-tch-code="${k}" value="${esc(s.sharecode || '')}" placeholder="CS... / CSGO-... / cl_*">
+          <button type="button" class="tui-button sm" style="padding:1px 5px;font-size:9px;" data-tch-dec="${k}">OK</button>
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;">
           <input type="color" class="tui-input" style="padding:1px;height:24px;" data-tch-hex="${k}" value="${hex}">
@@ -2543,8 +2658,29 @@
       card.querySelector(`[data-tch-len="${k}"]`).addEventListener('change', (e) => {
         tabChSlots[k].length = Number(e.target.value) || 0; drawTabCrosshair(document.getElementById(`tabChCv_${k}`), tabChSlots[k]);
       });
+      const cinp = card.querySelector(`[data-tch-code="${k}"]`);
+      const cbtn = card.querySelector(`[data-tch-dec="${k}"]`);
+      if (cinp && cbtn) {
+        const doMainDec = () => {
+          const dec = decodeTabCs2Sharecode(cinp.value);
+          if (!dec) { flashBanner('tabChToast', 'Code nicht erkannt (CS... 46C, CSGO-... oder cl_crosshair*).'); return; }
+          tabChSlots[k] = Object.assign({}, tabChSlots[k], dec);
+          renderTabCrosshairs();
+          flashBanner('tabChToast', `${TAB_CH_LABELS[k]} dekodiert!`);
+        };
+        cbtn.addEventListener('click', doMainDec);
+        cinp.addEventListener('paste', () => setTimeout(doMainDec, 20));
+      }
     });
+    renderTabAlt7();
   }
+
+  const spOffEl = document.getElementById('tabSpecialAttaxOffChk');
+  if (spOffEl) spOffEl.addEventListener('change', (e) => {
+    tabSpecialAttaxOff = e.target.checked;
+    if (tabSpecialAttaxOff && document.getElementById('tabAlt7Fold')) document.getElementById('tabAlt7Fold').open = true;
+    renderTabCrosshairs();
+  });
 
   async function loadTabCrosshairs() {
     try {
@@ -2552,6 +2688,8 @@
       if (r.ok) {
         const j = await r.json();
         if (j && j.slots) TAB_CH_KEYS.forEach((k) => { if (j.slots[k]) tabChSlots[k] = Object.assign({}, tabChSlots[k], j.slots[k]); });
+        if (j && typeof j.specialAttaxOff === 'boolean') tabSpecialAttaxOff = j.specialAttaxOff;
+        if (j && j.altSlots) TAB_ALT7_KEYS.forEach((ak) => { if (j.altSlots[ak]) tabAlt7Slots[ak] = Object.assign({}, tabAlt7Slots[ak], j.altSlots[ak]); });
       }
     } catch (_) {}
     renderTabCrosshairs();
@@ -2561,12 +2699,12 @@
     try {
       const r = await fetch(`${API_BASE}/api/crosshairs`, {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ slots: tabChSlots })
+        body: JSON.stringify({ slots: tabChSlots, altSlots: tabAlt7Slots, specialAttaxOff: tabSpecialAttaxOff })
       });
       const j = await r.json();
       if (j && j.ok) {
-        flashBanner('tabChToast', 'ALLE 5 CROSSHAIRS + AN/AUS GESPEICHERT! Druecke ingame [F12] oder [ROLLEN] -> sofort aktiv!');
-        toast('5 Crosshairs live sync bereit');
+        flashBanner('tabChToast', 'ALLE 5+7 CROSSHAIRS + AN/AUS GESPEICHERT! Druecke ingame [F12] oder [ROLLEN] -> sofort aktiv!');
+        toast('5+7 Crosshairs live sync bereit');
       }
     } catch (_) { flashBanner('tabChToast', 'Speichern fehlgeschlagen (:1337 offline?)'); }
   }
@@ -2844,6 +2982,66 @@
       editLabelOff: 'LAYOUT EDIT'
     });
   }
+
+  // v1.33.7.013: Hover/Focus Info-Popups fuer Startparameter-Maske (#gsLaunchMask)
+  (() => {
+    const mask = document.getElementById('gsLaunchMask');
+    if (!mask) return;
+    const tip = document.createElement('div');
+    tip.id = 'tabHoverTip';
+    document.body.appendChild(tip);
+    const docs = {
+      '-noforcemaccel': 'Ignoriert Windows-Mausbeschleunigung (MausFix 1/3).',
+      '-noforcemparms': 'Ignoriert Windows-Maustasten- & Threshold-Parameter (MausFix 2/3).',
+      '-noforcemspd': 'Ignoriert Windows-Mausgeschwindigkeit — 1:1 Sensor (MausFix 3/3).',
+      '+m_rawinput 1': 'Direkter USB-HID Maus-Input ohne Windows-Filter.',
+      '-nojoy': 'Deaktiviert Controller-/Joystick-Polling.',
+      '-high': 'Hohe CPU-Prozesspriorität für stabilere Frametimes.',
+      '-novid': 'Überspringt das CS2 Intro-Video.',
+      '-noreflex': 'NVIDIA Reflex AUS (optimal im starken CPU-Limit).',
+      '-console': 'Öffnet die Entwicklerkonsole direkt beim Start.',
+      '-softparticlesdefaultoff': 'Reduziert weiche Partikel/Smokes.',
+      '-limitvsconst': 'Begrenzt Vertex-Shader-Konstanten auf 256.',
+      '+cl_forcepreload 1': 'Lädt Map-/Modell-Assets vorab in RAM/VRAM.',
+      '+engine_low_latency_sleep_after_client_tick 1': 'Sub-Tick Frame-Pacing Sleep Sync.',
+      '-fullscreen': 'Exklusives Vollbild (niedrigste Latenz).',
+      '-noborder': 'Randloser Fenstermodus (schnelles Alt-Tab).',
+      '-d3d9ex': 'Legacy Alt-Tab Optimierung.',
+      '-vulkan': 'Vulkan Render-API statt DirectX 11.',
+      '-nohltv': 'Deaktiviert SourceTV / HLTV Subsystem.',
+      '-sdlaudiodriver wasapi': 'Direkter Windows WASAPI Low-Latency Audio-Output.',
+      '-allow_third_party_software': 'Erlaubt OBS / RTSS Overlays (Trust-Factor beachten!).'
+    };
+    const show = (el, t, d) => {
+      tip.innerHTML = `<b>${esc(t)}</b>${esc(d)}`;
+      tip.style.display = 'block';
+      const r = el.getBoundingClientRect(), tr = tip.getBoundingClientRect();
+      tip.style.left = `${Math.max(8, Math.min(window.innerWidth - tr.width - 8, r.left + r.width / 2 - tr.width / 2))}px`;
+      let top = r.bottom + 6;
+      if (top + tr.height > window.innerHeight - 8) top = Math.max(8, r.top - tr.height - 6);
+      tip.style.top = `${top}px`;
+    };
+    const hide = () => { tip.style.display = 'none'; };
+    mask.querySelectorAll('.tab-flag-chk').forEach((lbl) => {
+      const fl = (lbl.querySelector('input[data-lflag]') || {}).getAttribute ? lbl.querySelector('input[data-lflag]').getAttribute('data-lflag') : '';
+      lbl.removeAttribute('title');
+      lbl.addEventListener('mouseenter', () => show(lbl, fl, docs[fl] || 'CS2 Startparameter'));
+      lbl.addEventListener('mouseleave', hide);
+    });
+    [['btnTabMouseFix3', '3× MOUSEFIX + RAWINPUT', 'Schaltet -noforcemaccel, -noforcemparms, -noforcemspd & +m_rawinput 1 zusammen AN/AUS.'],
+     ['tabLaunchThreads', '-threads', 'Anzahl CS2 Worker-Threads (z. B. 12).'],
+     ['tabLaunchFreq', '-freq (Hz)', 'Monitor Refresh-Rate (999 Hz STD).'],
+     ['tabLaunchFps', '+fps_max', 'Framerate-Cap (999 FPS STD).'],
+     ['tabLaunchExec', '+exec Config', 'valve.rc (R14 PRO) oder autoexec.cfg.'],
+     ['tabLaunchPreview', 'Live-Startparameter', 'Direkte Eingabezeile (+exec bleibt am Ende).']].forEach(([id, t, d]) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('mouseenter', () => show(el, t, d));
+      el.addEventListener('focus', () => show(el, t, d));
+      el.addEventListener('mouseleave', hide);
+      el.addEventListener('blur', hide);
+    });
+  })();
 
   syncTabLaunchMaskFromString(state.settings.launchOptions);
   loadTabCrosshairs();
