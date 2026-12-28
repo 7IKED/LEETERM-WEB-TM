@@ -3,407 +3,704 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23060608'/%3E%3Cpath d='M16 14h10v26h22v10H16z' fill='%23fa1e4e'/%3E%3C/svg%3E">
-<title>LΞΞ7ΞÐ™ GAME MODE[TUI] — COMPACT PRO-GAMING HUD · v1.33.7.013[beta]</title>
-<link rel="stylesheet" href="./vendor/tuicss/tuicss-leeted.css">
+<title>LΞΞ7ΞÐ™ GAME MODE — MODULAR PRO-GAMING SHELL · v1.33.7.013[beta]</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="vendor/daisyui/daisyui-leeted.css">
+<link rel="stylesheet" href="vendor/gridstack/dkz-gridstack.css">
 <style>
-  #leeted-pro-bg {
-    position: fixed;
-    inset: 0;
-    width: 100vw;
-    height: 100vh;
-    z-index: 0;
-    pointer-events: none;
-    opacity: 0.72;
-  }
-  .gm-shell {
-    position: relative;
-    z-index: 1;
-    width: 100%;
-    max-width: 1280px;
-    margin: 0 auto;
-    padding: 10px 12px 58px;
-  }
-  .gm-grid {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: 10px;
-  }
-  .col-12 { grid-column: span 12; }
-  .col-7  { grid-column: span 7; }
-  .col-6  { grid-column: span 6; }
-  .col-5  { grid-column: span 5; }
-  @media (max-width: 980px) {
-    .col-7, .col-6, .col-5 { grid-column: span 12; }
-  }
+:root,
+[data-theme="dark"] {
+  --accent-fg: #ffffff;
+  --acc-rgb: 250, 30, 78;
+  --border-2: rgba(250, 30, 78, .50);
+  --cut: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+}
+[data-theme="light"] {
+  --accent-fg: #ffffff;
+  --acc-rgb: 200, 10, 54;
+  --border-2: rgba(200, 10, 54, .45);
+}
+[data-theme="matrix"] {
+  --surface-2: #121510;
+  --surface-3: #171d14;
+  --fg-3: #8fa678;
+  --accent-fg: #060608;
+  --acc-rgb: 182, 255, 0;
+  --border-1: rgba(182, 255, 0, .18);
+  --border-2: rgba(182, 255, 0, .55);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  min-height: 100vh;
+  max-width: 100vw;
+  background: var(--bg);
+  color: var(--fg-1);
+  font-family: var(--font-body, 'Archivo', system-ui, sans-serif);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: clamp(10px, 1.4vw, 18px) clamp(8px, 1.2vw, 14px) 52px;
+  overflow-x: hidden;
+  user-select: none;
+}
+.ltdev-drawer:not(.open) { visibility: hidden; pointer-events: none; }
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(var(--acc-rgb), .15), transparent 45%),
+    radial-gradient(circle at 80% 80%, rgba(0, 208, 132, .08), transparent 45%);
+}
+.mono { font-family: 'JetBrains Mono', monospace; }
+.disp { font-family: 'Archivo', sans-serif; font-stretch: 125%; text-transform: uppercase; letter-spacing: .05em; }
+#leeted-pro-bg {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+}
+.shell {
+  position: relative;
+  width: min(1240px, 100%);
+  max-width: 100%;
+  background: color-mix(in srgb, var(--surface-1) 91%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  clip-path: var(--cut);
+  box-shadow: inset 0 0 0 1px var(--border-2), var(--glow);
+  padding: clamp(12px, 1.5vw, 20px) clamp(12px, 1.6vw, 22px) clamp(14px, 1.6vw, 22px);
+  margin-bottom: 42px;
+  z-index: 1;
+}
+.top-row,
+.gm-topbar {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: auto;
+  min-height: 36px;
+  margin-bottom: 10px;
+  max-width: 100%;
+  overflow: hidden;
+}
+.gm-topbar-ctrl {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 5px 6px;
+  min-width: 0;
+  max-width: 100%;
+}
+.gm-brand { display: inline-flex; align-items: center; gap: 7px; flex-wrap: nowrap; flex: none; min-width: 0; max-width: 52%; overflow: hidden; }
+.gm-topbar.gm-stage-1 .gm-eyebrow,
+.gm-topbar.gm-stage-2 .gm-eyebrow,
+.gm-topbar.gm-stage-3 .gm-eyebrow { display: none; }
+.gm-topbar.gm-stage-2 #gmPersistBadge,
+.gm-topbar.gm-stage-3 #gmPersistBadge { display: none; }
+.gm-topbar.gm-stage-2 .badge,
+.gm-topbar.gm-stage-3 .badge { padding: 4px 7px; font-size: 9.5px; }
+.gm-emb { width: 28px; height: 28px; flex: none; }
+.gm-eyebrow {
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 10px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--fg-3);
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px;
+  background: rgba(var(--acc-rgb), .14);
+  box-shadow: inset 0 0 0 1px var(--border-2);
+  clip-path: var(--cut-s);
+  color: var(--accent-ink);
+  font-size: 10.5px;
+  font-weight: 700;
+  max-width: 100%;
+}
+.badge.ok-pill {
+  background: rgba(0, 208, 132, .12);
+  box-shadow: inset 0 0 0 1px rgba(0, 208, 132, .45);
+  color: var(--ok);
+}
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 10px var(--ok); flex: none; }
+.lt-seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  max-width: 100%;
+  background: var(--surface-3);
+  padding: 2px;
+  gap: 2px;
+  clip-path: var(--cut-s);
+  box-shadow: inset 0 0 0 1px var(--border-1);
+}
+.lt-seg button {
+  border: 0;
+  background: transparent;
+  color: var(--fg-2);
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 10px;
+  font-weight: 600;
+  padding: 5px 7px;
+  cursor: pointer;
+  clip-path: var(--cut-s);
+  white-space: nowrap;
+}
+.lt-seg button.on { background: var(--accent); color: var(--accent-fg, #ffffff); }
+.gm-winnet-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 7px;
+  margin-top: 4px;
+  font-size: 9.5px;
+  color: var(--ok);
+  background: rgba(0, 208, 132, .10);
+  box-shadow: inset 0 0 0 1px rgba(0, 208, 132, .38);
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.gm-bk-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+  padding: 7px 10px;
+  background: var(--surface-3);
+  box-shadow: inset 0 0 0 1px var(--border-1);
+  clip-path: var(--cut-s);
+  font-size: 10.5px;
+}
+.gm-bk-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.gm-bk-fixrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.gm-bk-fixrow .dkz-inp {
+  width: min(230px, 100%);
+  height: 30px;
+  font-size: 10.5px;
+}
+.head-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+h1 { font-size: clamp(20px, 2.5vw, 30px); margin-bottom: 4px; }
+p.lead { color: var(--fg-2); font-size: 12.2px; line-height: 1.48; max-width: 780px; }
 
-  .status-grid {
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 8px;
-  }
-  @media (max-width: 1120px) {
-    .status-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  }
-  @media (max-width: 640px) {
-    .status-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
-  .gm-tile {
-    border: 1px solid var(--tui-border);
-    background: var(--tui-panel-bg);
-    padding: 7px 9px;
-    min-width: 0;
-  }
-  .gm-tile span {
-    display: block;
-    font-size: 9.5px;
-    color: var(--fg-3);
-    text-transform: uppercase;
-  }
-  .gm-tile b {
-    display: block;
-    margin-top: 2px;
-    font-size: 11.5px;
-    color: var(--ok);
-    word-break: break-word;
-  }
+/* Vanilla 12-Col Modular Layout Engine */
+.gs-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 10px;
+  align-items: stretch;
+}
+.gs-item {
+  position: relative;
+  grid-column: span var(--gs-w, 12);
+  min-width: 0;
+  background: var(--surface-2);
+  clip-path: var(--cut-s);
+  box-shadow: inset 0 0 0 1px var(--border-1);
+  padding: 11px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  transition: box-shadow .16s ease, transform .14s ease, opacity .14s ease;
+}
+.gs-item[data-gs-h="2"] { min-height: 185px; }
+.gs-grid.is-edit .gs-item {
+  box-shadow: inset 0 0 0 1px var(--border-2);
+}
+.gs-item.dragging { opacity: .52; transform: scale(.99); }
+.gs-item.drag-over { box-shadow: inset 0 0 0 2px var(--ok), var(--glow); }
+@media (max-width: 1100px) {
+  .gs-item[data-gs-w="5"],
+  .gs-item[data-gs-w="7"] { grid-column: span 6; }
+  .gm-tune-split { grid-template-columns: 1fr !important; }
+}
+@media (max-width: 860px) {
+  .gs-item { grid-column: span 12 !important; }
+}
+.gs-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px solid var(--border-1);
+  padding-bottom: 6px;
+}
+.gs-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--fg-2);
+}
+.gs-drag {
+  display: none;
+  cursor: grab;
+  padding: 2px 6px;
+  font-size: 10px;
+  background: rgba(var(--acc-rgb), .18);
+  color: var(--accent-ink);
+  clip-path: var(--cut-s);
+}
+.gs-size-ctrl { display: none; align-items: center; gap: 4px; }
+.gs-grid.is-edit .gs-drag,
+.gs-grid.is-edit .gs-size-ctrl { display: inline-flex; }
+.gs-mini {
+  border: 0;
+  background: var(--surface-3);
+  color: var(--fg-1);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  cursor: pointer;
+  clip-path: var(--cut-s);
+}
+.gs-mini:hover { background: var(--accent); color: #060608; }
+.gs-resize {
+  display: none;
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 14px;
+  height: 14px;
+  cursor: ew-resize;
+  border-right: 2px solid var(--accent-ink);
+  border-bottom: 2px solid var(--accent-ink);
+  opacity: .75;
+}
+.gs-grid.is-edit .gs-resize { display: block; }
 
-  .lbl-tui {
-    display: block;
-    font-size: 10px;
-    font-weight: 700;
-    color: var(--fg-3);
-    text-transform: uppercase;
-    margin-bottom: 4px;
-  }
-  .tune-stack {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .tune-row-2 {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-  }
-  @media (max-width: 680px) {
-    .tune-row-2 { grid-template-columns: 1fr; }
-  }
-  .gm-throttle-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px;
-  }
-  .prof-bar {
-    display: grid;
-    grid-template-columns: minmax(170px, 1.15fr) minmax(150px, 1fr) auto auto auto auto;
-    gap: 6px;
-    align-items: center;
-  }
-  @media (max-width: 1020px) {
-    .prof-bar { grid-template-columns: 1fr 1fr; }
-  }
-  @media (max-width: 560px) {
-    .prof-bar { grid-template-columns: 1fr; }
-  }
-  .btn-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  .action-split {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
-  .btn-big {
-    padding: 11px 12px;
-    font-size: 12px;
-    width: 100%;
-  }
+/* Inner Widget Content */
+.status-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+}
+@media (max-width: 780px) { .status-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.tile {
+  background: var(--surface-3);
+  clip-path: var(--cut-s);
+  box-shadow: inset 0 0 0 1px var(--border-1);
+  padding: 9px 11px;
+}
+.tile span { font-size: 10px; color: var(--fg-3); display: block; }
+.tile b { font-size: 12.2px; color: var(--ok); display: block; margin-top: 3px; word-break: break-word; }
 
-  .feat-card {
-    border: 1px solid var(--tui-border);
-    background: var(--tui-panel-bg);
-    padding: 8px 10px;
-    margin-bottom: 7px;
-  }
-  .feat-head {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-  }
-  .feat-sub-list {
-    margin-top: 7px;
-    padding-top: 6px;
-    border-top: 1px dashed var(--tui-border);
-    display: grid;
-    gap: 5px;
-  }
-  .feat-sub-row {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 6px;
-    padding: 4px 6px;
-    background: var(--tui-bg);
-    border: 1px solid var(--border-1);
-    font-size: 11px;
-  }
+.sub-stack { display: flex; flex-direction: column; gap: 9px; }
+.tune-col label { display: block; font-size: 10px; color: var(--fg-3); margin-bottom: 4px; letter-spacing: .04em; }
+.gm-throttle-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 4px;
+  border-top: 1px dashed var(--border-1);
+}
+
+.prof-bar {
+  display: grid;
+  grid-template-columns: minmax(190px, 1.15fr) minmax(170px, 1fr) auto auto auto auto;
+  gap: 8px;
+  align-items: center;
+}
+@media (max-width: 960px) { .prof-bar { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .prof-bar { grid-template-columns: 1fr; } }
+
+.dkz-inp, .dkz-sel {
+  width: 100%;
+  height: 34px;
+  padding: 0 10px;
+  border: 0;
+  background: var(--surface-3);
+  color: var(--fg-1);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  clip-path: var(--cut-s);
+  box-shadow: inset 0 0 0 1px var(--border-1);
+  outline: none;
+}
+.dkz-inp:focus, .dkz-sel:focus { box-shadow: inset 0 0 0 1px var(--accent); }
+
+.tools-row { display: flex; flex-wrap: wrap; gap: 7px; }
+.btn {
+  border: 0;
+  cursor: pointer;
+  padding: 8px 12px;
+  font-family: 'Archivo', sans-serif;
+  font-stretch: 112%;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  background: var(--surface-3);
+  color: var(--fg-1);
+  clip-path: var(--cut-s);
+  box-shadow: inset 0 0 0 1px var(--border-1);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: transform .12s ease, box-shadow .16s ease;
+}
+.btn:hover { box-shadow: inset 0 0 0 1px var(--border-2); transform: translateY(-1px); }
+.btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+.btn.ok { color: var(--ok); box-shadow: inset 0 0 0 1px rgba(0, 208, 132, .45); }
+.btn.warn { color: var(--warn); box-shadow: inset 0 0 0 1px rgba(255, 184, 0, .45); }
+.btn.acc { background: var(--accent); color: var(--accent-fg, #ffffff); box-shadow: var(--glow); }
+.btn.on-toggle { background: var(--ok); color: #060608; }
+
+.action-split { display: grid; grid-template-columns: 1fr; gap: 9px; }
+.btn.start-gm {
+  padding: 13px 15px;
+  font-size: 12.5px;
+  background: var(--ok);
+  color: #060608;
+}
+.btn.exit {
+  padding: 13px 15px;
+  font-size: 12.5px;
+  background: var(--accent);
+  color: var(--accent-fg, #ffffff);
+  box-shadow: var(--glow);
+}
+.log-strip {
+  margin-top: 12px;
+  padding: 9px 12px;
+  background: var(--bg);
+  box-shadow: inset 0 0 0 1px var(--border-1);
+  font-size: 11px;
+  color: var(--fg-2);
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+/* v1.33.7.013: Inputs selectable/pasteable everywhere */
+input, textarea, select { user-select: text !important; -webkit-user-select: text !important; }
+/* v1.33.7.009: Fluid Topbar (Resolution-/DPI-unabhaengig) */
+.gm-bar-scroller { display: flex; align-items: center; gap: 4px; flex: 1 1 auto; min-width: 0; max-width: 100%; overflow: hidden; justify-content: flex-end; }
+.gm-bar-track { display: flex; align-items: center; gap: 5px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; scroll-behavior: smooth; min-width: 0; flex: 0 1 auto; padding: 1px; }
+.gm-bar-track::-webkit-scrollbar { display: none; }
+.gm-bar-arrow { display: none; flex: none; width: 22px; height: 28px; border: 0; background: var(--surface-3); color: var(--fg-1); cursor: pointer; box-shadow: inset 0 0 0 1px var(--border-2); font: 700 14px/1 monospace; align-items: center; justify-content: center; }
+.gm-bar-arrow:hover { background: var(--accent); color: var(--accent-fg, #fff); }
+.gm-bar-scroller.has-overflow .gm-bar-arrow { display: inline-flex; }
+.gm-ico { display: none; width: 14px; height: 14px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: square; }
+.gm-bar-track.is-compact-icons [data-gm-icon] { min-width: 30px; padding: 6px 7px !important; }
+.gm-bar-track.is-compact-icons [data-gm-icon] .gm-ico { display: inline-block; }
+.gm-bar-track.is-compact-icons [data-gm-icon] .gm-lbl { display: none; }
+#gmBarTooltip {
+  position: fixed; z-index: 12000; display: none; pointer-events: none; max-width: 300px;
+  padding: 7px 9px; background: var(--surface-1); color: var(--fg-1);
+  box-shadow: 0 12px 28px rgba(0,0,0,.68), inset 0 0 0 1px var(--accent);
+  clip-path: var(--cut-s); font-family: 'JetBrains Mono', monospace; font-size: 10px; line-height: 1.4;
+}
+#gmBarTooltip b { display: block; color: var(--accent-ink); text-transform: uppercase; margin-bottom: 2px; }
 </style>
 </head>
 <body>
 <canvas id="leeted-pro-bg" aria-hidden="true"></canvas>
-
-<div class="tui-screen">
-  <!-- TOP TUI MENUBAR -->
-  <header class="tui-menubar" role="navigation" aria-label="GameMode TUI Menubar">
-    <div class="tui-menubar-left">
-      <div class="tui-brand">■ LΞΞ7ΞÐ™ GAME MODE[TUI] · v1.33.7.013[beta]</div>
-      <span class="tui-badge ok" id="gmPersistBadge">BOOT-PERSIST AKTIV</span>
-      <button type="button" class="tui-menuitem" id="btnGmCfgModal"><span class="tui-key">[F4]</span> CS2 Funktionen</button>
-      <a class="tui-menuitem" href="./index.html"><span class="tui-key">[F1]</span> Workstation</a>
-      <a class="tui-menuitem" href="./taktik.html"><span class="tui-key">[F2]</span> Taktik-Board</a>
-      <button type="button" class="tui-menuitem" id="btnOpenDevEsc"><span class="tui-key">[ESC]</span> CMD</button>
-    </div>
-
-    <div class="tui-menubar-right">
-      <div class="tui-seg" id="gmThemeSeg" role="group" aria-label="Theme">
-        <button type="button" class="on" data-th="dark">Dunkel</button>
-        <button type="button" data-th="light">Hell</button>
-        <button type="button" data-th="matrix">Matrix</button>
+<main class="shell">
+  <div class="top-row gm-topbar">
+    <div class="gm-brand">
+      <div class="gm-emb" id="gmLogoEmb">
+        <svg viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><path d="M32 3 57 17.5v29L32 61 7 46.5v-29z" fill="rgba(var(--acc-rgb),.14)" stroke="var(--accent)" stroke-width="2.2"/><path d="M24 19v26h17" fill="none" stroke="var(--accent)" stroke-width="5" stroke-linecap="square"/><circle cx="41" cy="25" r="5" fill="none" stroke="var(--ok)" stroke-width="1.6"/><path d="M41 17v4M41 29v4M33 25h4M45 25h4" stroke="var(--ok)" stroke-width="1.6"/></svg>
       </div>
-      <div class="tui-seg" id="gmLangSeg" role="group" aria-label="Language">
-        <button type="button" class="on" data-l="de">DE</button>
-        <button type="button" data-l="en">EN</button>
-      </div>
-      <button type="button" class="tui-button sm" id="btnGmSound">TON · AN</button>
+      <div class="badge mono"><span class="dot"></span> LΞΞ7ΞÐ™ GAME MODE · v1.33.7.013[beta] · MODULAR OVERLAY</div>
+      <span class="badge ok-pill mono" id="gmPersistBadge">BOOT-PERSIST AKTIV</span>
+      <span class="gm-eyebrow" data-i18n="brandSub">LΞΞ7ΞÐ™ | Eine DkZ™ Entwicklung.</span>
     </div>
-  </header>
-
-  <main class="gm-shell">
-    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px;">
-      <h1 style="margin:0;font-size:16px;font-weight:800;letter-spacing:0.04em;" data-i18n="h1Title">LΞΞ7ΞÐ™ TUICSS COMPACT GAME MODE HUD</h1>
-      <span style="font-size:11px;color:var(--fg-3);" data-i18n="brandSub">LΞΞ7ΞÐ™ | Eine DkZ™ Entwicklung · 0-Overflow TUI</span>
-    </div>
-    <p style="margin:0 0 10px;font-size:11.5px;color:var(--fg-2);" data-i18n="leadHtml">
-      Kompaktes BIOS/TUI-Overlay fuer CS2 R14 PRO: Explorer &amp; Bloat-Isolation, Windows-AFD/CS2 Rate (inkl. GameMode <code>LOW 98304</code>), CS2 Extra Tick (<code>1</code> STD) &amp; Kill-Ragdolls (<code>1</code> EIN), Setup-Profile, Quick-Backup &amp; Reboot-Persistenz.
-    </p>
-
-    <section class="gm-grid">
-      <!-- WIN 01: LIVE TELEMETRY -->
-      <article class="tui-window tui-window-accent col-12">
-        <div class="tui-titlebar">
-          <div class="tui-titlebar-left"><span>[■]</span> <span>01 :: LIVE TELEMETRY &amp; KERNEL STATUS</span></div>
-          <div class="tui-titlebar-controls"><span>0.00ms SDL</span> <span>[─][□]</span></div>
+    <div class="gm-bar-scroller" id="gmTopScroller">
+      <button type="button" class="gm-bar-arrow" data-gm-dir="-1" aria-label="Links scrollen">‹</button>
+      <div class="gm-bar-track" id="gmTopTrack">
+        <button type="button" class="btn acc" id="btnGmCsFeatures" data-gm-icon="1" data-tip-title="CS2 FUNKTIONEN" data-tip-desc="Öffnet den modularen Alt/Neu &amp; Subfunktions-Umschalter." style="padding:6px 10px;font-size:10.5px;flex:none;">
+          <svg class="gm-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg>
+          <span class="gm-lbl">⚙ CS2 FUNKTIONEN</span>
+        </button>
+        <button type="button" class="btn warn" id="btnGridEdit" data-gm-icon="1" data-tip-title="LAYOUT EDIT / LOCK" data-tip-desc="Entsperrt das 12-Spalten Modul-Gerüst zum Verschieben." style="padding:6px 10px;font-size:10.5px;flex:none;">
+          <svg class="gm-ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+          <span class="gm-lbl">LAYOUT · LOCKED</span>
+        </button>
+        <button type="button" class="btn" id="btnGridReset" data-gm-icon="1" data-tip-title="LAYOUT RESET" data-tip-desc="Setzt das Modul-Layout auf die Standard-Aufteilung zurück." style="padding:6px 9px;font-size:10.5px;flex:none;">
+          <svg class="gm-ico" viewBox="0 0 24 24"><path d="M3 12a9 9 0 109-9 9 9 0 00-6.4 2.6L3 8"/><path d="M3 3v5h5"/></svg>
+          <span class="gm-lbl">LAYOUT RESET</span>
+        </button>
+        <div class="lt-seg" id="gmThemeSeg" style="flex:none">
+          <button type="button" class="on" data-th="dark">Dunkel</button>
+          <button type="button" data-th="light">Hell</button>
+          <button type="button" data-th="matrix">Matrix</button>
         </div>
-        <div class="tui-window-inner">
-          <div class="status-grid">
-            <div class="gm-tile"><span data-i18n="tileShell">DESKTOP SHELL</span><b id="gmShellState">WHITELIST BEREIT</b></div>
-            <div class="gm-tile"><span data-i18n="tileVideo">VIDEO &amp; NVIDIA</span><b id="gmPresetState">ULTIMATE · REFLEX 2</b></div>
-            <div class="gm-tile"><span data-i18n="tileRate">WINDOWS / CS2 RATE</span><b id="gmRateState">LOW · 98304 (64KB AFD)</b></div>
-            <div class="gm-tile"><span data-i18n="tileFreq">FREQUENZ / KERNEL</span><b id="gmFreqState">999 Hz · 0.5ms SDL</b></div>
-            <div class="gm-tile"><span>CS2 EXTRA TICK</span><b id="gmTickState">TICK 1 · JITTER-SHIELD</b></div>
-            <div class="gm-tile"><span>KILL-RAGDOLLS</span><b id="gmRagState">1 · EIN (CLIENT)</b></div>
-          </div>
+        <div class="lt-seg" id="gmLangSeg" style="flex:none">
+          <button type="button" class="on" data-l="de">DE</button>
+          <button type="button" data-l="en">EN</button>
         </div>
-      </article>
-
-      <!-- WIN 02: RATE & GAMEMODE THROTTLE -->
-      <article class="tui-window col-6">
-        <div class="tui-titlebar">
-          <div class="tui-titlebar-left"><span>[■]</span> <span>02 :: WINDOWS RATE &amp; GAMEMODE THROTTLE</span></div>
-          <div class="tui-titlebar-controls"><span>[─][□]</span></div>
-        </div>
-        <div class="tui-window-inner tune-stack">
-          <div>
-            <label class="lbl-tui" data-i18n="lblLiveRate">// AKTIVE WINDOWS AFD &amp; CS2 RATE (REBOOT-PERSISTENT)</label>
-            <div class="tui-seg" id="gmRateSeg" style="width:100%;">
-              <button type="button" class="on" data-rt="LOW" style="flex:1;">LOW · 98304</button>
-              <button type="button" data-rt="MID" style="flex:1;">MID · 393k</button>
-              <button type="button" data-rt="HIGH" style="flex:1;">HIGH · 524k</button>
-              <button type="button" data-rt="LAN" style="flex:1;">ULTRA · 786k</button>
-            </div>
-            <div style="margin-top:5px;">
-              <span class="tui-badge ok" id="gmAfdNote">WIN-AFD PARALLEL: 64 KB (65536 B)</span>
-            </div>
-          </div>
-          <div>
-            <label class="lbl-tui" data-i18n="lblGmRate">// ZIEL-RATE BEI GAMEMODE-START (AUF LOW DROSSELBAR)</label>
-            <div class="gm-throttle-row">
-              <button type="button" class="tui-button on-toggle sm" id="btnGmAutoThrottle">AUTO-DROSSEL: AN (LOW)</button>
-              <div class="tui-seg" id="gmTargetRateSeg" style="flex:1;min-width:190px;">
-                <button type="button" class="on" data-gmrt="LOW" style="flex:1;">LOW 98k</button>
-                <button type="button" data-gmrt="MID" style="flex:1;">MID 393k</button>
-                <button type="button" data-gmrt="HIGH" style="flex:1;">HIGH 524k</button>
-                <button type="button" data-gmrt="LAN" style="flex:1;">ULTRA 786k</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!-- WIN 03: FREQUENZ, VIDEO, TICK & RAGDOLLS -->
-      <article class="tui-window col-6">
-        <div class="tui-titlebar">
-          <div class="tui-titlebar-left"><span>[■]</span> <span>03 :: FREQUENZ · VIDEO · TICK · RAGDOLLS</span></div>
-          <div class="tui-titlebar-controls"><span>[─][□]</span></div>
-        </div>
-        <div class="tui-window-inner tune-stack">
-          <div class="tune-row-2">
-            <div>
-              <label class="lbl-tui">// FREQUENZ (999 HZ STD)</label>
-              <div class="tui-seg" id="gmFreqSeg" style="width:100%;">
-                <button type="button" class="on" data-fq="999" style="flex:1;">999 Hz</button>
-                <button type="button" data-fq="143" style="flex:1;">143 Hz</button>
-              </div>
-            </div>
-            <div>
-              <label class="lbl-tui">// VIDEO / NVIDIA PRESET</label>
-              <div class="tui-seg" id="gmPresetSeg" style="width:100%;">
-                <button type="button" class="on" data-vp="ULTIMATE" style="flex:1;">ULTIMATE</button>
-                <button type="button" data-vp="LEETED" style="flex:1;">LΞΞ7ΞÐ™</button>
-                <button type="button" data-vp="BOOST" style="flex:1;">BOOST</button>
-              </div>
-            </div>
-          </div>
-          <div class="tune-row-2">
-            <div>
-              <label class="lbl-tui">// CS2 EXTRA TICK (0/1/2)</label>
-              <div class="tui-seg" id="gmTickSeg" style="width:100%;">
-                <button type="button" data-tick="0" style="flex:1;">0 DIR</button>
-                <button type="button" class="on" data-tick="1" style="flex:1;">1 STD</button>
-                <button type="button" data-tick="2" style="flex:1;">2 LOSS</button>
-              </div>
-            </div>
-            <div>
-              <label class="lbl-tui">// KILL-RAGDOLLS &amp; KONSOLE</label>
-              <div style="display:flex;gap:5px;">
-                <div class="tui-seg" id="gmRagdollSeg" style="flex:1;">
-                  <button type="button" class="on" data-rag="1" style="flex:1;">RAG 1</button>
-                  <button type="button" data-rag="0" style="flex:1;">RAG 0</button>
-                </div>
-                <div class="tui-seg" id="gmDebugSeg" style="flex:1;">
-                  <button type="button" class="on" data-dbg="0" style="flex:1;">USER</button>
-                  <button type="button" data-dbg="1" style="flex:1;">DBG</button>
-                </div>
-              </div>
-            </div>
-          </div>
-          <span class="tui-badge" id="gmWinNetNote">WIN-NET PARALLEL: AckFreq=1 · TcpNoDelay=1 · ThrottlingIdx=10</span>
-        </div>
-      </article>
-
-      <!-- WIN 04: SETUP PROFILES -->
-      <article class="tui-window col-12">
-        <div class="tui-titlebar">
-          <div class="tui-titlebar-left"><span>[■]</span> <span>04 :: SETUP-PROFILE ANLEGEN, NUTZEN &amp; REBOOT-PERSISTENZ</span></div>
-          <div class="tui-titlebar-controls"><span>[─][□]</span></div>
-        </div>
-        <div class="tui-window-inner">
-          <div class="prof-bar">
-            <select class="tui-select" id="gmProfileSelect" aria-label="Setup-Profil waehlen"></select>
-            <input class="tui-input" id="gmProfileNameInput" type="text" maxlength="40" placeholder="Profil-Name (z.B. Match Low)" aria-label="Profil-Name">
-            <button type="button" class="tui-button pri sm" id="btnGmCreateProfile">+ PROFIL ANLEGEN</button>
-            <button type="button" class="tui-button ok sm" id="btnGmApplyProfile">PROFIL NUTZEN</button>
-            <button type="button" class="tui-button sm" id="btnGmDeleteProfile">LOESCHEN</button>
-            <button type="button" class="tui-button warn sm" id="btnGmResetDefaults">WERKSEINSTELLUNG</button>
-          </div>
-        </div>
-      </article>
-
-      <!-- WIN 05: PRO TOOLS & QUICK-BACKUP -->
-      <article class="tui-window col-7">
-        <div class="tui-titlebar">
-          <div class="tui-titlebar-left"><span>[■]</span> <span>05 :: PRO TOOLS, FUNKTIONEN &amp; QUICK-BACKUP</span></div>
-          <div class="tui-titlebar-controls"><span>[─][□]</span></div>
-        </div>
-        <div class="tui-window-inner tune-stack">
-          <div class="btn-row">
-            <button type="button" class="tui-button ok sm" id="btnGmCleanCs2">Clean &amp; CS2 (730)</button>
-            <button type="button" class="tui-button pri sm" id="btnGmModeCs2">GAME MODE + CS2</button>
-            <button type="button" class="tui-button sm" id="btnGmNpi">NVIDIA Inspector</button>
-            <button type="button" class="tui-button warn sm" id="btnGmToolsCfg">[F4] CS2 Funktionen</button>
-            <button type="button" class="tui-button sm" id="btnGmDiscord">Discord PiP</button>
-            <button type="button" class="tui-button sm" id="btnGmTs3">TeamSpeak 3</button>
-            <button type="button" class="tui-button sm" id="btnGmPicker">Server Picker</button>
-            <button type="button" class="tui-button sm" id="btnGmTaktik">Taktik-Board</button>
-            <button type="button" class="tui-button ok sm" id="btnGmNotes">Notes (F2)</button>
-            <button type="button" class="tui-button sm" id="btnGmWeb">Workstation</button>
-            <button type="button" class="tui-button sm" id="btnGmMinimize">Minimieren</button>
-          </div>
-          <fieldset class="tui-fieldset">
-            <legend>┌─ QUICK-BACKUP (DOKUMENTE\LEETED_BACKUPS) ─┐</legend>
-            <div class="btn-row">
-              <button type="button" class="tui-button pri sm" data-bk-mode="backup_fast">[5] Schnell-Komplett</button>
-              <button type="button" class="tui-button sm" data-bk-area="Netcode">[2] Netcode</button>
-              <button type="button" class="tui-button sm" data-bk-area="Mouse">[3] Maus</button>
-              <button type="button" class="tui-button sm" data-bk-area="GameFeeling">[4] Game-Feeling</button>
-              <button type="button" class="tui-button ok sm" data-bk-mode="gen_restore">[7] RESTORE_ALL.bat</button>
-            </div>
-          </fieldset>
-        </div>
-      </article>
-
-      <!-- WIN 06: SHELL ISOLATION -->
-      <article class="tui-window tui-window-accent col-5">
-        <div class="tui-titlebar">
-          <div class="tui-titlebar-left"><span>[■]</span> <span>06 :: SHELL ISOLATION</span></div>
-          <div class="tui-titlebar-controls"><span>[─][□]</span></div>
-        </div>
-        <div class="tui-window-inner action-split">
-          <button type="button" class="tui-button ok solid btn-big" id="btnStartGameMode">
-            GAME MODE ISOLATION AKTIVIEREN
-          </button>
-          <button type="button" class="tui-button err btn-big" id="btnExitGameMode">
-            GAME MODE BEENDEN &amp; EXPLORER STARTEN
-          </button>
-        </div>
-      </article>
-    </section>
-  </main>
-</div>
-
-<!-- CS2 FUNKTIONS- & SUBFUNKTIONS-UMSCHALTER MODAL -->
-<div class="modal-scrim" id="csFeatureModal" role="dialog" aria-modal="true" aria-label="CS2 Funktions-Umschalter">
-  <div class="tui-modal">
-    <div class="tui-titlebar">
-      <div class="tui-titlebar-left"><span>[■]</span> <span>CS2 R14 PRO :: FUNKTIONS- &amp; SUBFUNKTIONS-UMSCHALTER (ALT / NEU / AUS)</span></div>
-      <div class="tui-titlebar-controls">
-        <button type="button" class="tui-button sm" id="btnCloseCfgModal">ESC ×</button>
+        <button type="button" class="btn" id="btnGmSound" data-gm-icon="1" data-tip-title="TON AN/AUS" data-tip-desc="M4A1-S Klick-Synthese umschalten." style="padding:6px 10px;font-size:10.5px;flex:none;">
+          <svg class="gm-ico" viewBox="0 0 24 24"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M16 9a4 4 0 010 6"/></svg>
+          <span class="gm-lbl">TON · AN</span>
+        </button>
+        <button type="button" class="btn" id="btnOpenDevEsc" data-gm-icon="1" data-tip-title="[ESC] · CMD" data-tip-desc="Öffnet den lokalen LEETERM[DEV-CMD] Entwickler-Drawer." style="padding:6px 10px;font-size:10.5px;flex:none;">
+          <svg class="gm-ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16"/><path d="M7 9l3 3-3 3M12 15h5"/></svg>
+          <span class="gm-lbl">[ESC] · CMD</span>
+        </button>
       </div>
-    </div>
-    <div class="tui-modal-body tui-scroll">
-      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
-        <div class="btn-row">
-          <button type="button" class="tui-button pri sm" id="btnCfgAllNew">ALLE NEU (v1.33.7.008 STD)</button>
-          <button type="button" class="tui-button warn sm" id="btnCfgAllOld">ALLE ALT (v1.33.7.007 GOLD)</button>
-        </div>
-        <span class="tui-badge" id="cfgOptionsSource">SCHEMA: /api/cfg-options</span>
-      </div>
-      <div id="cfgFeatureList"></div>
-    </div>
-    <div class="tui-modal-foot">
-      <span id="cfgSaveNotice" style="font-size:11px;color:var(--fg-2);">Aenderungen werden in cfg/user/user_options.cfg verankert.</span>
-      <div class="btn-row">
-        <button type="button" class="tui-button sm" id="btnCancelCfgModal">Schliessen</button>
-        <button type="button" class="tui-button ok solid sm" id="btnSaveCfgOptions">SPEICHERN &amp; IN USER_OPTIONS.CFG SCHREIBEN</button>
-      </div>
+      <button type="button" class="gm-bar-arrow" data-gm-dir="1" aria-label="Rechts scrollen">›</button>
     </div>
   </div>
-</div>
 
-<!-- BOTTOM TUI STATUSBAR -->
-<footer class="tui-statusbar">
-  <span class="tag">GAME MODE TUI</span>
-  <span class="run" id="gmLog">Status: Bereit · Einstellungen bleiben bei Neustart aktiv (Reset nur manuell) · [ESC] = LEETERM CMD · [F4] = CS2 Funktionen.</span>
-  <span>LΞΞ7ΞÐ™ R14 PRO · v1.33.7.013[beta]</span>
-</footer>
+  <div class="head-bar">
+    <div>
+      <h1 class="disp" data-i18n="h1Title">LΞΞ7ΞÐ™ MODULAR PRO-GAMING OVERLAY</h1>
+      <p class="lead" data-i18n="leadHtml">
+        Modulares 12-Spalten Layout-Geruest fuer CS2 R14 PRO: Explorer &amp; Bloat-Isolation, live einstellbare Windows-AFD/CS2 Rate (inkl. GameMode <code>LOW 98304</code> Drosselung), benannte Setup-Profile und dauerhafte Reboot-Persistenz ohne unerwarteten Reset. Druecke <b>[ESC]</b> fuer <b>LEETERM[DEV-CMD]</b>.
+      </p>
+    </div>
+  </div>
 
+  <section class="gs-grid" id="gmGrid">
+    <!-- 1. TELEMETRY -->
+    <article class="gs-item" data-gs-id="gs-telemetry" data-gs-w="12" draggable="false">
+      <div class="gs-head">
+        <span class="gs-title"><span class="gs-drag">DRAG</span>// 01 LIVE TELEMETRY &amp; KERNEL STATUS</span>
+        <span class="gs-size-ctrl mono">
+          <button type="button" class="gs-mini" data-gs-delta="-2">-</button>
+          <span class="gs-wlbl">12/12</span>
+          <button type="button" class="gs-mini" data-gs-delta="2">+</button>
+        </span>
+      </div>
+      <div class="status-grid mono">
+        <div class="tile"><span data-i18n="tileShell">DESKTOP SHELL</span><b id="gmShellState">WHITELIST BEREIT</b></div>
+        <div class="tile"><span data-i18n="tileVideo">VIDEO &amp; NVIDIA</span><b id="gmPresetState">ULTIMATE · REFLEX 2</b></div>
+        <div class="tile"><span data-i18n="tileRate">WINDOWS / CS2 RATE</span><b id="gmRateState">LOW · 98304 (64KB AFD)</b></div>
+        <div class="tile"><span data-i18n="tileFreq">FREQUENZ / KERNEL</span><b id="gmFreqState">999 Hz · 0.5ms SDL</b></div>
+      </div>
+      <div class="gs-resize" title="Breite ziehen"></div>
+    </article>
+
+    <!-- 2. WINDOWS / CS2 RATE & GAMEMODE THROTTLE -->
+    <article class="gs-item" data-gs-id="gs-rate" data-gs-w="6" draggable="false">
+      <div class="gs-head">
+        <span class="gs-title"><span class="gs-drag">DRAG</span>// 02 WINDOWS RATE &amp; GAMEMODE THROTTLE</span>
+        <span class="gs-size-ctrl mono">
+          <button type="button" class="gs-mini" data-gs-delta="-2">-</button>
+          <span class="gs-wlbl">6/12</span>
+          <button type="button" class="gs-mini" data-gs-delta="2">+</button>
+        </span>
+      </div>
+      <div class="sub-stack mono">
+        <div class="tune-col">
+          <label data-i18n="lblLiveRate">// AKTIVE WINDOWS AFD &amp; CS2 RATE (REBOOT-PERSISTENT)</label>
+          <div class="lt-seg" id="gmRateSeg" style="width:100%;">
+            <button type="button" class="on" data-rt="LOW" style="flex:1;">LOW · 98304</button>
+            <button type="button" data-rt="MID" style="flex:1;">MID · 393k</button>
+            <button type="button" data-rt="HIGH" style="flex:1;">HIGH · 524k</button>
+            <button type="button" data-rt="LAN" style="flex:1;">ULTRA · 786k</button>
+          </div>
+        </div>
+        <div class="tune-col">
+          <label data-i18n="lblGmRate">// ZIEL-RATE BEI GAMEMODE-START (AUF LOW DROSSELBAR)</label>
+          <div class="gm-throttle-row">
+            <button type="button" class="btn on-toggle" id="btnGmAutoThrottle" style="padding:6px 10px;font-size:10.5px;">AUTO-DROSSEL: AN</button>
+            <div class="lt-seg" id="gmTargetRateSeg" style="flex:1;min-width:210px;">
+              <button type="button" class="on" data-gmrt="LOW" style="flex:1;">LOW 98304</button>
+              <button type="button" data-gmrt="MID" style="flex:1;">MID 393k</button>
+              <button type="button" data-gmrt="HIGH" style="flex:1;">HIGH 524k</button>
+              <button type="button" data-gmrt="LAN" style="flex:1;">ULTRA 786k</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="gs-resize" title="Breite ziehen"></div>
+    </article>
+
+    <!-- 3. FREQUENZ / VIDEO / TICK / RAGDOLLS / KONSOLE -->
+    <article class="gs-item" data-gs-id="gs-tuning" data-gs-w="6" draggable="false">
+      <div class="gs-head">
+        <span class="gs-title"><span class="gs-drag">DRAG</span>// 03 FREQUENZ, VIDEO, TICK &amp; RAGDOLLS</span>
+        <span class="gs-size-ctrl mono">
+          <button type="button" class="gs-mini" data-gs-delta="-2">-</button>
+          <span class="gs-wlbl">6/12</span>
+          <button type="button" class="gs-mini" data-gs-delta="2">+</button>
+        </span>
+      </div>
+      <div class="sub-stack mono">
+        <div class="tune-col">
+          <label>// FREQUENZ-MODUS &amp; NVIDIA / CS2 PRESET</label>
+          <div class="gm-tune-split" style="display:grid;grid-template-columns:1fr 1.35fr;gap:8px;">
+            <div class="lt-seg" id="gmFreqSeg" style="width:100%;">
+              <button type="button" class="on" data-fq="999" style="flex:1;">999 Hz</button>
+              <button type="button" data-fq="143" style="flex:1;">143 Hz</button>
+            </div>
+            <div class="lt-seg" id="gmPresetSeg" style="width:100%;">
+              <button type="button" class="on" data-vp="ULTIMATE" style="flex:1;">ULTIMATE</button>
+              <button type="button" data-vp="LEETED" style="flex:1;">LΞΞ7ΞÐ™</button>
+              <button type="button" data-vp="BOOST" style="flex:1;">BOOST</button>
+            </div>
+          </div>
+        </div>
+        <div class="tune-col">
+          <label>// CS2 EXTRA TICK (0/1/2) &amp; KILL-RAGDOLLS (1/0)</label>
+          <div class="gm-tune-split" style="display:grid;grid-template-columns:1.25fr 1fr;gap:8px;">
+            <div class="lt-seg" id="gmTickSeg" style="width:100%;">
+              <button type="button" data-tk="0" style="flex:1;">0 DIREKT</button>
+              <button type="button" class="on" data-tk="1" style="flex:1;">1 STD</button>
+              <button type="button" data-tk="2" style="flex:1;">2 LOSS</button>
+            </div>
+            <div class="lt-seg" id="gmRagdollSeg" style="width:100%;">
+              <button type="button" class="on" data-rg="1" style="flex:1;">RAGDOLL 1 EIN</button>
+              <button type="button" data-rg="0" style="flex:1;">0 AUS</button>
+            </div>
+          </div>
+          <div class="gm-winnet-badge" id="gmWinNetBadge">WIN-NET PARALLEL: ThrottlingIdx=10 · AckFreq=1 · NoDelay=1</div>
+        </div>
+        <div class="tune-col">
+          <label>// CS2 KONSOLE (USER / DEBUG)</label>
+          <div class="lt-seg" id="gmDebugSeg" style="width:100%;">
+            <button type="button" class="on" data-dbg="0" style="flex:1;">NORMAL (SAUBER)</button>
+            <button type="button" data-dbg="1" style="flex:1;">DEBUG (LOGS)</button>
+          </div>
+        </div>
+      </div>
+      <div class="gs-resize" title="Breite ziehen"></div>
+    </article>
+
+    <!-- 4. SETUP PROFILE MANAGER & REBOOT PERSISTENCE -->
+    <article class="gs-item" data-gs-id="gs-profiles" data-gs-w="12" draggable="false">
+      <div class="gs-head">
+        <span class="gs-title"><span class="gs-drag">DRAG</span>// 04 SETUP-PROFILE ANLEGEN, NUTZEN &amp; REBOOT-PERSISTENZ</span>
+        <span class="gs-size-ctrl mono">
+          <button type="button" class="gs-mini" data-gs-delta="-2">-</button>
+          <span class="gs-wlbl">12/12</span>
+          <button type="button" class="gs-mini" data-gs-delta="2">+</button>
+        </span>
+      </div>
+      <div class="prof-bar mono">
+        <select class="dkz-sel" id="gmProfileSelect" aria-label="Setup-Profil waehlen"></select>
+        <input class="dkz-inp" id="gmProfileNameInput" type="text" maxlength="40" placeholder="Profil-Name (z.B. Match Low)" aria-label="Profil-Name">
+        <button type="button" class="btn acc" id="btnGmCreateProfile">+ PROFIL ANLEGEN</button>
+        <button type="button" class="btn ok" id="btnGmApplyProfile">PROFIL NUTZEN</button>
+        <button type="button" class="btn" id="btnGmDeleteProfile">LOESCHEN</button>
+        <button type="button" class="btn warn" id="btnGmResetDefaults">WERKSEINSTELLUNG</button>
+      </div>
+      <div class="gs-resize" title="Breite ziehen"></div>
+    </article>
+
+    <!-- 5. PRO TOOLS -->
+    <article class="gs-item" data-gs-id="gs-tools" data-gs-w="7" draggable="false">
+      <div class="gs-head">
+        <span class="gs-title"><span class="gs-drag">DRAG</span>// 05 PRO TOOLS &amp; MATCH LAUNCHER</span>
+        <span class="gs-size-ctrl mono">
+          <button type="button" class="gs-mini" data-gs-delta="-1">-</button>
+          <span class="gs-wlbl">7/12</span>
+          <button type="button" class="gs-mini" data-gs-delta="1">+</button>
+        </span>
+      </div>
+      <div class="tools-row">
+        <button type="button" class="btn ok" id="btnGmCleanCs2">Clean &amp; CS2 Start (730)</button>
+        <button type="button" class="btn" id="btnGmModeCs2" style="box-shadow:inset 0 0 0 1px var(--border-2);color:var(--accent-ink);">GAME MODE + CS2 (730)</button>
+        <button type="button" class="btn" id="btnGmNpi">NVIDIA Inspector (BIG Clan)</button>
+        <button type="button" class="btn" id="btnGmDiscord">Discord PiP</button>
+        <button type="button" class="btn" id="btnGmTs3">TeamSpeak 3</button>
+        <button type="button" class="btn" id="btnGmPicker">CS2 Server Picker</button>
+        <button type="button" class="btn" id="btnGmTaktik">Taktik-Board</button>
+        <button type="button" class="btn ok" id="btnGmNotes">Notes (F2)</button>
+        <button type="button" class="btn" id="btnGmWeb">Landingpage (:1337)</button>
+        <button type="button" class="btn" id="btnGmHandbook">Handbuch (_19)</button>
+        <button type="button" class="btn" id="btnGmMinimize">Minimieren</button>
+      </div>
+      <div class="gs-resize" title="Breite ziehen"></div>
+    </article>
+
+    <!-- 6. GAMEMODE ISOLATION -->
+    <article class="gs-item" data-gs-id="gs-isolation" data-gs-w="5" draggable="false">
+      <div class="gs-head">
+        <span class="gs-title"><span class="gs-drag">DRAG</span>// 06 SHELL ISOLATION</span>
+        <span class="gs-size-ctrl mono">
+          <button type="button" class="gs-mini" data-gs-delta="-1">-</button>
+          <span class="gs-wlbl">5/12</span>
+          <button type="button" class="gs-mini" data-gs-delta="1">+</button>
+        </span>
+      </div>
+      <div class="action-split">
+        <button type="button" class="btn start-gm disp" id="btnStartGameMode">
+          GAME MODE ISOLATION AKTIVIEREN
+        </button>
+        <button type="button" class="btn exit disp" id="btnExitGameMode">
+          GAME MODE BEENDEN &amp; EXPLORER STARTEN
+        </button>
+      </div>
+      <div class="gs-resize" title="Breite ziehen"></div>
+    </article>
+
+    <!-- 7. GAME-FEELING BACKUP & RESTORE -->
+    <article class="gs-item" data-gs-id="gs-backup" data-gs-w="12" draggable="false">
+      <div class="gs-head">
+        <span class="gs-title"><span class="gs-drag">DRAG</span>// 07 GAME-FEELING BACKUP · DOKUMENTE\LEETED_BACKUPS</span>
+        <span class="gs-size-ctrl mono">
+          <button type="button" class="gs-mini" data-gs-delta="-2">-</button>
+          <span class="gs-wlbl">12/12</span>
+          <button type="button" class="gs-mini" data-gs-delta="2">+</button>
+        </span>
+      </div>
+      <div class="gm-bk-meta mono">
+        <span>⛨ PFAD: <b style="color:var(--ok)">C:\Users\BAZE²\Documents\LEETED_BACKUPS</b></span>
+        <span>SNAPSHOTS: <b id="gmBkCount" style="color:var(--accent-ink)">--</b> · LETZTES: <b id="gmBkLast" style="color:var(--fg-1)">Bereit</b></span>
+      </div>
+      <div class="gm-bk-actions">
+        <button type="button" class="btn" data-gmbk="Netcode">[2] Netcode</button>
+        <button type="button" class="btn" data-gmbk="Mouse">[3] Maus</button>
+        <button type="button" class="btn" data-gmbk="GameFeeling">[4] Game-Feeling</button>
+        <button type="button" class="btn acc" data-gmbk="fast">[5] Schnell-Komplett (inkl. CS2)</button>
+        <button type="button" class="btn warn" data-gmbk="Registry">[1] Voll-Registry</button>
+        <button type="button" class="btn ok" data-gmbk="gen_restore">[7] RESTORE_ALL.bat</button>
+        <button type="button" class="btn" data-gmbk="open_dir">Ordner oeffnen</button>
+      </div>
+      <div class="gm-bk-fixrow">
+        <input type="text" class="dkz-inp" id="gmBkFixName" maxlength="36" value="LEETED_Linear_Current" placeholder="MouseFix Name" aria-label="MouseFix Name">
+        <button type="button" class="btn ok" id="btnGmBkMouseFix">[6] Eigenen MouseFix erstellen</button>
+      </div>
+      <div class="gs-resize" title="Breite ziehen"></div>
+    </article>
+  </section>
+
+  <div class="log-strip mono">
+    <span id="gmLog">Status: Bereit · Einstellungen bleiben bei Neustart aktiv (Reset nur manuell) · [ESC] = LEETERM CMD.</span>
+    <span>LΞΞ7ΞÐ™ R14 PRO · v1.33.7.013[beta]</span>
+  </div>
+</main>
+
+<script src="vendor/gridstack/dkz-gridstack.js"></script>
+<script src="dkz-feature-toggles.js"></script>
 <script src="./dkz-leeterm-drawer.js"></script>
 <script>
 (() => {
@@ -411,70 +708,26 @@
   const API_BASE = window.location.protocol === 'file:' ? 'http://127.0.0.1:1337' : '';
   const isElectronOverlay = Boolean(window.leeted && window.leeted.gameMode);
   const PROFILES_LS_KEY = 'leeted_setup_profiles_v1';
-  const CFG_OPTS_LS_KEY = 'leeted_cfg_options_v008';
+  const GRID_LS_KEY = 'leeted_gm_gridstack_v1';
   const AFD_MAP = { LOW: '64KB AFD', MID: '128KB AFD', HIGH: '256KB AFD', LAN: '512KB AFD' };
-  const AFD_BYTES = { LOW: 65536, MID: 131072, HIGH: 262144, LAN: 524288 };
   const RATE_VAL_MAP = { LOW: 98304, MID: 393216, HIGH: 524288, LAN: 786432 };
-
   const DEFAULT_PROFILES = [
-    { id: 'PRO_STD', name: 'PRO STANDARD (MID · Tick 1 · 999 Hz)', builtin: true, settings: { ratePreset: 'MID', gameModeRatePreset: 'LOW', gameModeAutoThrottle: true, targetFreq: 999, videoPreset: 'ULTIMATE', debugMode: 0, cs2ExtraTick: 1, cs2KillRagdolls: 1 } },
-    { id: 'GAMEMODE_LOW_RATE', name: 'GAMEMODE LOW THROTTLE (98304)', builtin: true, settings: { ratePreset: 'LOW', gameModeRatePreset: 'LOW', gameModeAutoThrottle: true, targetFreq: 999, videoPreset: 'LEETED', debugMode: 0, cs2ExtraTick: 1, cs2KillRagdolls: 1 } },
-    { id: 'LTE_PRO', name: 'LTE / HOTSPOT PRO (LOW 98304)', builtin: true, settings: { ratePreset: 'LOW', gameModeRatePreset: 'LOW', gameModeAutoThrottle: true, targetFreq: 999, videoPreset: 'LEETED', debugMode: 0, cs2ExtraTick: 1, cs2KillRagdolls: 1 } },
-    { id: 'FPS_BOOST', name: 'MAX FPS BOOST (HIGH 524k)', builtin: true, settings: { ratePreset: 'HIGH', gameModeRatePreset: 'LOW', gameModeAutoThrottle: true, targetFreq: 999, videoPreset: 'BOOST', debugMode: 0, cs2ExtraTick: 0, cs2KillRagdolls: 1 } },
-    { id: 'SAFE_FACEIT', name: 'SAFE FACEIT / ULTRA (786k)', builtin: true, settings: { ratePreset: 'LAN', gameModeRatePreset: 'MID', gameModeAutoThrottle: false, targetFreq: 999, videoPreset: 'ULTIMATE', debugMode: 0, cs2ExtraTick: 1, cs2KillRagdolls: 1 } }
-  ];
-
-  const DEFAULT_CFG_SCHEMA = [
-    {
-      id: 'attax_chain', titleDe: '+attax Schuss-Kettenbind (Sub-Tick #1)', optKey: 'opt_attax_chain',
-      values: ['1', '0'], labels: { '1': 'NEU (Kette)', '0': 'ALT (Direkt)' }, val: '1',
-      subs: [
-        { optKey: 'opt_attax', label: 'ATTAX Schuss-Crosshair aktiv', values: ['1', '0'], labels: { '1': 'AN', '0': 'AUS' }, val: '1' },
-        { optKey: 'opt_attax_recoil', label: 'Follow Recoil beim Schuss', values: ['1', '0'], labels: { '1': 'AN', '0': 'AUS' }, val: '1' }
-      ]
-    },
-    {
-      id: 'postshot_cross', titleDe: 'Post-Shot Crosshair (CSH8ze... bis SPACE/Q/W)', optKey: 'opt_postshot_cross',
-      values: ['1', '0'], labels: { '1': 'NEU (CSH8)', '0': 'ALT (Sofort)' }, val: '1', subs: []
-    },
-    {
-      id: 'space_move', titleDe: 'SPACE Movement Sens 0.405 + CSOBVA Crosshair', optKey: 'opt_space_sens_0405',
-      values: ['1', '0'], labels: { '1': 'NEU (0.405)', '0': 'ALT (0.41)' }, val: '1',
-      subs: [{ optKey: 'opt_sub_space_cross', label: 'SPACE Move-Crosshair CSOBVA...', values: ['1', '0'], labels: { '1': 'NEU', '0': 'AUS' }, val: '1' }]
-    },
-    {
-      id: 'knife_mode', titleDe: 'Messer Kombi-Alias (r14_knife_attax_021)', optKey: 'opt_knife_attax_021',
-      values: ['1', '0'], labels: { '1': 'NEU (0.21+ATTAX)', '0': 'ALT (AUS)' }, val: '1',
-      subs: [
-        { optKey: 'opt_sub_knife_sens', label: 'Messer Sens 0.21', values: ['1', '0'], labels: { '1': 'AN', '0': 'AUS' }, val: '1' },
-        { optKey: 'opt_sub_knife_cross', label: 'Messer ATTAX Crosshair', values: ['1', '0'], labels: { '1': 'AN', '0': 'AUS' }, val: '1' }
-      ]
-    },
-    {
-      id: 'e_utility', titleDe: 'Taste E Utility-Kette (Flash>Smoke / Decoy>Waffe)', optKey: 'opt_e_flash_decoy',
-      values: ['1', '0'], labels: { '1': 'NEU (Flash/Decoy)', '0': 'ALT (C4/Smoke)' }, val: '1',
-      subs: [
-        { optKey: 'opt_sub_e_hold_flash', label: 'E Hold Flash>Smoke', values: ['1', '0'], labels: { '1': 'NEU', '0': 'ALT' }, val: '1' },
-        { optKey: 'opt_sub_e_rel_decoy', label: 'E Release Decoy>Waffe', values: ['1', '0'], labels: { '1': 'NEU', '0': 'ALT' }, val: '1' }
-      ]
-    },
-    {
-      id: 'net_ragdolls', titleDe: 'Start-Netcode Tick & Kill-Ragdolls', optKey: 'opt_extra_tick',
-      values: ['0', '1', '2'], labels: { '0': '0 DIREKT', '1': '1 NEU-STD', '2': '2 LOSS' }, val: '1',
-      subs: [{ optKey: 'opt_ragdolls_kills', label: 'Kill-Ragdolls Vorhersage', values: ['1', '0'], labels: { '1': '1 EIN', '0': '0 AUS' }, val: '1' }]
-    }
+    { id: 'PRO_STD', name: 'PRO STANDARD (MID · 999 Hz)', builtin: true, settings: { ratePreset: 'MID', gameModeRatePreset: 'LOW', gameModeAutoThrottle: true, targetFreq: 999, videoPreset: 'ULTIMATE', debugMode: 0 } },
+    { id: 'GAMEMODE_LOW_RATE', name: 'GAMEMODE LOW THROTTLE (98304)', builtin: true, settings: { ratePreset: 'LOW', gameModeRatePreset: 'LOW', gameModeAutoThrottle: true, targetFreq: 999, videoPreset: 'LEETED', debugMode: 0 } },
+    { id: 'LTE_PRO', name: 'LTE / HOTSPOT PRO (LOW 98304)', builtin: true, settings: { ratePreset: 'LOW', gameModeRatePreset: 'LOW', gameModeAutoThrottle: true, targetFreq: 999, videoPreset: 'LEETED', debugMode: 0 } },
+    { id: 'FPS_BOOST', name: 'MAX FPS BOOST (HIGH 524k)', builtin: true, settings: { ratePreset: 'HIGH', gameModeRatePreset: 'LOW', gameModeAutoThrottle: true, targetFreq: 999, videoPreset: 'BOOST', debugMode: 0 } },
+    { id: 'SAFE_FACEIT', name: 'SAFE FACEIT / LAN (786k)', builtin: true, settings: { ratePreset: 'LAN', gameModeRatePreset: 'MID', gameModeAutoThrottle: false, targetFreq: 999, videoPreset: 'ULTIMATE', debugMode: 0 } }
   ];
 
   let allowExit = !isElectronOverlay;
   let curSettings = {
     ratePreset: 'LOW', rateValue: 98304, gameModeRatePreset: 'LOW', gameModeAutoThrottle: true,
     targetFreq: 999, videoPreset: 'ULTIMATE', reflexMode: 2, debugMode: 0,
-    cs2ExtraTick: 1, cs2KillRagdolls: 1,
-    activeProfile: 'PRO_STD', gameModeActive: false
+    extraTick: 1, killRagdolls: 1,
+    activeProfile: 'PRO_STD', gameModeActive: false, launchOptions: '-high -threads 12 -novid -freq 999 +fps_max 999 +exec valve.rc'
   };
   let profilesList = [];
   let resetArmedUntil = 0;
-  let cfgSchema = JSON.parse(JSON.stringify(DEFAULT_CFG_SCHEMA));
 
   function esc(v) {
     return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -482,7 +735,6 @@
 
   window.addEventListener('keydown', (e) => {
     if (e.altKey && e.key === 'F4') { e.preventDefault(); e.stopPropagation(); }
-    if (e.key === 'F4' && !e.altKey) { e.preventDefault(); openCfgModal(); }
   }, true);
 
   window.addEventListener('beforeunload', (e) => {
@@ -503,6 +755,42 @@
   document.getElementById('btnOpenDevEsc').addEventListener('click', () => {
     if (window.DkZLeetermDrawer) window.DkZLeetermDrawer.toggle();
   });
+  document.getElementById('btnGmCsFeatures').addEventListener('click', () => {
+    if (window.DkZFeatureToggles) window.DkZFeatureToggles.open();
+  });
+
+  // --- Vanilla 12-Col Modular Layout Engine ---
+  const DEFAULT_LAYOUT = [
+    { id: 'gs-telemetry', w: 12 },
+    { id: 'gs-rate', w: 6 },
+    { id: 'gs-tuning', w: 6 },
+    { id: 'gs-profiles', w: 12 },
+    { id: 'gs-tools', w: 7 },
+    { id: 'gs-isolation', w: 5 },
+    { id: 'gs-backup', w: 12 }
+  ];
+  const gridEl = document.getElementById('gmGrid');
+  const gmGridCtrl = window.DkZGridstack.mount(gridEl, {
+    storageKey: GRID_LS_KEY,
+    defaultLayout: DEFAULT_LAYOUT,
+    minW: 4,
+    maxW: 12,
+    editBtn: document.getElementById('btnGridEdit'),
+    resetBtn: document.getElementById('btnGridReset'),
+    editLabelOn: 'LAYOUT · EDIT ON',
+    editLabelOff: 'LAYOUT · LOCKED',
+    onLog: (msg) => { logEl.textContent = msg; }
+  });
+  window.DkZGridstack.setEdit = gmGridCtrl.setEdit;
+  window.DkZGridstack.reset = gmGridCtrl.reset;
+  window.DkZGridstack.getLayout = gmGridCtrl.getLayout;
+
+  // --- Settings & Telemetry UI ---
+  function getWinNetLabelForTick(tk) {
+    if (tk === 0) return 'WIN-NET PARALLEL: ThrottlingIdx=0xFFFFFFFF · AckFreq=1 · NoDelay=1';
+    if (tk === 2) return 'WIN-NET PARALLEL: ThrottlingIdx=10 · AckFreq=2 · DelAck=1';
+    return 'WIN-NET PARALLEL: ThrottlingIdx=10 · AckFreq=1 · NoDelay=1';
+  }
 
   function syncSettingsUI(s) {
     if (!s) return;
@@ -510,36 +798,28 @@
     const fq = Number(curSettings.targetFreq) === 143 ? 143 : 999;
     const vp = curSettings.videoPreset || 'ULTIMATE';
     const dbg = Number(curSettings.debugMode) === 1 ? 1 : 0;
+    const tk = [0, 1, 2].includes(Number(curSettings.extraTick)) ? Number(curSettings.extraTick) : 1;
+    const rg = Number(curSettings.killRagdolls) === 0 ? 0 : 1;
     const rt = RATE_VAL_MAP[curSettings.ratePreset] ? curSettings.ratePreset : 'LOW';
     const rtVal = curSettings.rateValue || RATE_VAL_MAP[rt];
     const gmRt = RATE_VAL_MAP[curSettings.gameModeRatePreset] ? curSettings.gameModeRatePreset : 'LOW';
     const gmAuto = curSettings.gameModeAutoThrottle !== false;
-    const tick = Number(curSettings.cs2ExtraTick ?? 1);
-    const rag = Number(curSettings.cs2KillRagdolls ?? 1);
 
-    document.getElementById('gmFreqState').textContent = `${fq} Hz · 0.5ms SDL`;
+    document.getElementById('gmFreqState').textContent = `${fq} Hz · TICK ${tk} · RAG ${rg}`;
     document.getElementById('gmPresetState').textContent = `${vp} · REFLEX ${curSettings.reflexMode ?? 2}`;
     document.getElementById('gmRateState').textContent = `${rt} · ${rtVal} (${AFD_MAP[rt] || '64KB'})`;
-    document.getElementById('gmTickState').textContent = `TICK ${tick} · ${tick === 0 ? 'DIREKT' : tick === 2 ? 'LOSS-SHIELD' : 'JITTER-SHIELD'}`;
-    document.getElementById('gmRagState').textContent = rag === 1 ? '1 · EIN (CLIENT)' : '0 · AUS (SERVER)';
-    document.getElementById('gmAfdNote').textContent = `WIN-AFD PARALLEL: ${AFD_MAP[rt] || '64KB AFD'} (${AFD_BYTES[rt] || 65536} B)`;
-    const winNetMap = {
-      0: 'WIN-NET PARALLEL (TICK 0): AckFreq=1 · TcpNoDelay=1 · DelAck=0 · ThrottlingIdx=0xFFFFFFFF',
-      1: 'WIN-NET PARALLEL (TICK 1): AckFreq=1 · TcpNoDelay=1 · DelAck=0 · ThrottlingIdx=10',
-      2: 'WIN-NET PARALLEL (TICK 2): AckFreq=2 · TcpDelAckTicks=1 · ThrottlingIdx=10'
-    };
-    document.getElementById('gmWinNetNote').textContent = winNetMap[tick] || winNetMap[1];
-
     if (typeof curSettings.gameModeActive === 'boolean') {
       document.getElementById('gmShellState').textContent = curSettings.gameModeActive ? 'EXPLORER BEENDET' : 'WHITELIST BEREIT';
     }
     document.querySelectorAll('#gmFreqSeg button').forEach((b) => b.classList.toggle('on', Number(b.getAttribute('data-fq')) === fq));
     document.querySelectorAll('#gmPresetSeg button').forEach((b) => b.classList.toggle('on', b.getAttribute('data-vp') === vp));
     document.querySelectorAll('#gmDebugSeg button').forEach((b) => b.classList.toggle('on', Number(b.getAttribute('data-dbg')) === dbg));
+    document.querySelectorAll('#gmTickSeg button').forEach((b) => b.classList.toggle('on', Number(b.getAttribute('data-tk')) === tk));
+    document.querySelectorAll('#gmRagdollSeg button').forEach((b) => b.classList.toggle('on', Number(b.getAttribute('data-rg')) === rg));
     document.querySelectorAll('#gmRateSeg button').forEach((b) => b.classList.toggle('on', b.getAttribute('data-rt') === rt));
     document.querySelectorAll('#gmTargetRateSeg button').forEach((b) => b.classList.toggle('on', b.getAttribute('data-gmrt') === gmRt));
-    document.querySelectorAll('#gmTickSeg button').forEach((b) => b.classList.toggle('on', Number(b.getAttribute('data-tick')) === tick));
-    document.querySelectorAll('#gmRagdollSeg button').forEach((b) => b.classList.toggle('on', Number(b.getAttribute('data-rag')) === rag));
+    const wn = document.getElementById('gmWinNetBadge');
+    if (wn) wn.textContent = getWinNetLabelForTick(tk);
 
     const autoBtn = document.getElementById('btnGmAutoThrottle');
     autoBtn.textContent = gmAuto ? `AUTO-DROSSEL: AN (${gmRt})` : 'AUTO-DROSSEL: AUS';
@@ -559,20 +839,27 @@
     } catch (_) {}
     return DEFAULT_PROFILES.map((x) => ({ ...x, settings: { ...x.settings } }));
   }
+
   function saveLocalProfiles(list) {
     try { localStorage.setItem(PROFILES_LS_KEY, JSON.stringify(list)); } catch (_) {}
   }
+
   function renderProfileOptions(activeId) {
     const sel = document.getElementById('gmProfileSelect');
     sel.innerHTML = profilesList.map((p) => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('');
-    if (activeId && [...sel.options].some((o) => o.value === activeId)) sel.value = activeId;
-    else if (curSettings.activeProfile && [...sel.options].some((o) => o.value === curSettings.activeProfile)) sel.value = curSettings.activeProfile;
+    if (activeId && [...sel.options].some((o) => o.value === activeId)) {
+      sel.value = activeId;
+    } else if (curSettings.activeProfile && [...sel.options].some((o) => o.value === curSettings.activeProfile)) {
+      sel.value = curSettings.activeProfile;
+    }
     updateDeleteBtnState();
   }
+
   function updateDeleteBtnState() {
     const sel = document.getElementById('gmProfileSelect');
     const cur = profilesList.find((p) => p.id === sel.value);
-    document.getElementById('btnGmDeleteProfile').disabled = !cur || Boolean(cur.builtin);
+    const delBtn = document.getElementById('btnGmDeleteProfile');
+    delBtn.disabled = !cur || Boolean(cur.builtin);
   }
 
   async function loadStatus() {
@@ -588,12 +875,23 @@
     renderProfileOptions(savedActiveProf);
 
     try {
-      const [sr, pr] = await Promise.all([
+      const [sr, pr, cr] = await Promise.all([
         fetch(`${API_BASE}/api/status?fresh=1`, { cache: 'no-store' }),
-        fetch(`${API_BASE}/api/profiles`, { cache: 'no-store' })
+        fetch(`${API_BASE}/api/profiles`, { cache: 'no-store' }),
+        fetch(`${API_BASE}/api/cfg-options`, { cache: 'no-store' }).catch(() => null)
       ]);
       const sj = await sr.json();
       const pj = await pr.json();
+      if (cr && cr.ok) {
+        const cj = await cr.json();
+        const opts = cj && cj.options;
+        if (opts) {
+          syncSettingsUI({
+            extraTick: [0, 1, 2].includes(Number(opts.opt_extra_tick)) ? Number(opts.opt_extra_tick) : 1,
+            killRagdolls: Number(opts.opt_ragdolls_kills) === 0 ? 0 : 1
+          });
+        }
+      }
       if (pj && pj.ok && Array.isArray(pj.profiles)) {
         profilesList = pj.profiles;
         saveLocalProfiles(profilesList);
@@ -632,9 +930,104 @@
     }
   }
 
-  document.querySelectorAll('#gmFreqSeg button').forEach((b) => b.addEventListener('click', () => pushSetting({ targetFreq: Number(b.getAttribute('data-fq')) }, `${b.getAttribute('data-fq')} Hz`)));
-  document.querySelectorAll('#gmPresetSeg button').forEach((b) => b.addEventListener('click', () => pushSetting({ videoPreset: b.getAttribute('data-vp') }, `Video ${b.getAttribute('data-vp')}`)));
-  document.querySelectorAll('#gmDebugSeg button').forEach((b) => b.addEventListener('click', () => pushSetting({ debugMode: Number(b.getAttribute('data-dbg')) }, `Konsole ${b.getAttribute('data-dbg') === '1' ? 'DEBUG' : 'NORMAL'}`)));
+  document.querySelectorAll('#gmFreqSeg button').forEach((b) => {
+    b.addEventListener('click', () => pushSetting({ targetFreq: Number(b.getAttribute('data-fq')) }, `${b.getAttribute('data-fq')} Hz`));
+  });
+  document.querySelectorAll('#gmPresetSeg button').forEach((b) => {
+    b.addEventListener('click', () => pushSetting({ videoPreset: b.getAttribute('data-vp') }, `Video ${b.getAttribute('data-vp')}`));
+  });
+  document.querySelectorAll('#gmDebugSeg button').forEach((b) => {
+    b.addEventListener('click', () => pushSetting({ debugMode: Number(b.getAttribute('data-dbg')) }, `Konsole ${b.getAttribute('data-dbg') === '1' ? 'DEBUG' : 'NORMAL'}`));
+  });
+  document.querySelectorAll('#gmTickSeg button').forEach((b) => {
+    b.addEventListener('click', () => {
+      const tk = Number(b.getAttribute('data-tk'));
+      if (window.leeted && window.leeted.run) window.leeted.run('tick_ragdoll_set', '', curSettings.ratePreset, { extraTick: tk, killRagdolls: curSettings.killRagdolls });
+      if (window.DkZFeatureToggles) window.DkZFeatureToggles.setValues({ opt_extra_tick: tk });
+      pushSetting({ extraTick: tk }, `CS2 Extra Tick ${tk} + Windows Net-Sync`);
+    });
+  });
+  document.querySelectorAll('#gmRagdollSeg button').forEach((b) => {
+    b.addEventListener('click', () => {
+      const rg = Number(b.getAttribute('data-rg'));
+      if (window.leeted && window.leeted.run) window.leeted.run('tick_ragdoll_set', '', curSettings.ratePreset, { extraTick: curSettings.extraTick, killRagdolls: rg });
+      if (window.DkZFeatureToggles) window.DkZFeatureToggles.setValues({ opt_ragdolls_kills: rg });
+      pushSetting({ killRagdolls: rg }, `Kill-Ragdolls ${rg === 1 ? 'EIN (STD)' : 'AUS'}`);
+    });
+  });
+  window.addEventListener('leeted:cfg-options-updated', (ev) => {
+    const opts = ev && ev.detail && ev.detail.options;
+    if (opts) {
+      syncSettingsUI({
+        extraTick: Number(opts.opt_extra_tick),
+        killRagdolls: Number(opts.opt_ragdolls_kills),
+        debugMode: Number(opts.opt_debug_mode)
+      });
+    }
+    if (ev && ev.detail && ev.detail.message) logEl.textContent = ev.detail.message;
+  });
+
+  function applyGmBackupMeta(obj) {
+    if (!obj) return;
+    const v = obj.vault || obj.result || obj;
+    const cntEl = document.getElementById('gmBkCount');
+    const lstEl = document.getElementById('gmBkLast');
+    if (cntEl && v.snapshotCount != null) cntEl.textContent = String(v.snapshotCount);
+    if (lstEl && (v.lastBackupStamp || v.lastBackupTime || v.latestSnapshot)) {
+      lstEl.textContent = String(v.lastBackupStamp || v.lastBackupTime || v.latestSnapshot);
+    }
+  }
+
+  async function refreshGmBackups() {
+    try {
+      const r = await fetch(`${API_BASE}/api/backups`, { cache: 'no-store' });
+      if (!r.ok) return;
+      const j = await r.json();
+      applyGmBackupMeta(j);
+    } catch (_) {}
+  }
+
+  async function triggerGmBackup(action, extra) {
+    if (action === 'open_dir') {
+      logEl.textContent = 'Oeffne Backup-Ordner C:\\Users\\BAZE²\\Documents\\LEETED_BACKUPS ...';
+      if (window.leeted && window.leeted.openDirect) window.leeted.openDirect('backups_dir');
+      try {
+        await fetch(`${API_BASE}/api/backups`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'open_dir' }) });
+      } catch (_) {}
+      return;
+    }
+    const apiActMap = {
+      Netcode: { action: 'net', backupMode: 'backup_area', areas: 'Netcode' },
+      Mouse: { action: 'mouse', backupMode: 'backup_area', areas: 'Mouse' },
+      GameFeeling: { action: 'game', backupMode: 'backup_area', areas: 'GameFeeling' },
+      Registry: { action: 'reg', backupMode: 'backup_area', areas: 'Registry' },
+      fast: { action: 'backup_fast', backupMode: 'backup_fast' },
+      gen_restore: { action: 'gen_restore', backupMode: 'gen_restore' },
+      mousefix: { action: 'mousefix', backupMode: 'mousefix', fixName: (extra && extra.fixName) || 'LEETED_Linear_Current' }
+    };
+    const payload = apiActMap[action] || { action: 'backup_fast', backupMode: 'backup_fast' };
+    logEl.textContent = `Backup gestartet (${payload.action}${payload.areas ? ' · ' + payload.areas : ''}) -> Dokumente\\LEETED_BACKUPS ...`;
+    if (window.leeted && window.leeted.run) window.leeted.run('backup', '', curSettings.ratePreset, payload);
+    try {
+      const r = await fetch(`${API_BASE}/api/backups`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      const j = await r.json();
+      if (j && j.ok !== false) {
+        applyGmBackupMeta(j);
+        const v = j.vault || j.result || j;
+        logEl.textContent = `Backup abgeschlossen: ${v.latestSnapshot || payload.action} (${v.snapshotCount ?? '?'} Snapshots in Dokumente\\LEETED_BACKUPS).`;
+        return;
+      }
+    } catch (_) {}
+    logEl.textContent = `Backup-Auftrag uebermittelt (${payload.action}) — Dokumente\\LEETED_BACKUPS.`;
+  }
+
+  document.querySelectorAll('[data-gmbk]').forEach((btn) => {
+    btn.addEventListener('click', () => triggerGmBackup(btn.getAttribute('data-gmbk')));
+  });
+  document.getElementById('btnGmBkMouseFix').addEventListener('click', () => {
+    const nm = (document.getElementById('gmBkFixName').value || 'LEETED_Linear_Current').trim();
+    triggerGmBackup('mousefix', { fixName: nm });
+  });
   document.querySelectorAll('#gmRateSeg button').forEach((b) => {
     b.addEventListener('click', () => {
       const rt = b.getAttribute('data-rt');
@@ -647,29 +1040,26 @@
       pushSetting({ gameModeRatePreset: gmrt, gameModeAutoThrottle: true }, `GameMode Ziel-Rate ${gmrt}`);
     });
   });
-  document.querySelectorAll('#gmTickSeg button').forEach((b) => {
-    b.addEventListener('click', () => {
-      const tick = Number(b.getAttribute('data-tick'));
-      pushSetting({ cs2ExtraTick: tick }, `CS2 Extra Tick ${tick} + Win-Net Sync`);
-    });
-  });
-  document.querySelectorAll('#gmRagdollSeg button').forEach((b) => {
-    b.addEventListener('click', () => {
-      const rag = Number(b.getAttribute('data-rag'));
-      pushSetting({ cs2KillRagdolls: rag }, `Kill-Ragdolls ${rag === 1 ? 'EIN' : 'AUS'}`);
-    });
-  });
   document.getElementById('btnGmAutoThrottle').addEventListener('click', () => {
     const next = !(curSettings.gameModeAutoThrottle !== false);
     pushSetting({ gameModeAutoThrottle: next }, `GameMode Auto-Drossel ${next ? 'AN' : 'AUS'}`);
   });
 
-  // Profiles
+  // Setup-Profiles Create / Apply / Delete / Explicit Factory Reset
   document.getElementById('gmProfileSelect').addEventListener('change', updateDeleteBtnState);
+
   document.getElementById('btnGmCreateProfile').addEventListener('click', async () => {
     const inp = document.getElementById('gmProfileNameInput');
     const rawName = inp.value.trim() || `Setup ${curSettings.ratePreset} ${curSettings.videoPreset}`;
-    const snap = { ...curSettings };
+    const snap = {
+      ratePreset: curSettings.ratePreset,
+      gameModeRatePreset: curSettings.gameModeRatePreset,
+      gameModeAutoThrottle: curSettings.gameModeAutoThrottle !== false,
+      targetFreq: curSettings.targetFreq,
+      videoPreset: curSettings.videoPreset,
+      reflexMode: curSettings.reflexMode,
+      debugMode: curSettings.debugMode
+    };
     const localId = `USR_${rawName.toUpperCase().replace(/[^A-Z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 22) || Date.now()}`;
     const entry = { id: localId, name: rawName, builtin: false, settings: snap };
     const idx = profilesList.findIndex((p) => p.id === localId);
@@ -695,7 +1085,7 @@
         localStorage.setItem('leeted_gm_active_prof', j.activeProfile);
         localStorage.setItem('leeted_gm_last_settings_v1', JSON.stringify(curSettings));
         renderProfileOptions(j.activeProfile);
-        logEl.textContent = `Setup-Profil angelegt & gespeichert: "${rawName}".`;
+        logEl.textContent = `Setup-Profil angelegt & gespeichert: "${rawName}" (bleibt nach Reboot erhalten).`;
         return;
       }
     } catch (_) {}
@@ -717,7 +1107,7 @@
       if (j && j.ok && j.settings) {
         syncSettingsUI(j.settings);
         localStorage.setItem('leeted_gm_last_settings_v1', JSON.stringify(j.settings));
-        logEl.textContent = `Setup-Profil aktiv: "${found.name}" -> Rate ${j.settings.ratePreset} · Video ${j.settings.videoPreset}.`;
+        logEl.textContent = `Setup-Profil aktiv: "${found.name}" -> Rate ${j.settings.ratePreset} · Video ${j.settings.videoPreset} (${j.settings.targetFreq} Hz).`;
         return;
       }
     } catch (_) {}
@@ -754,14 +1144,14 @@
     const btn = document.getElementById('btnGmResetDefaults');
     if (now > resetArmedUntil) {
       resetArmedUntil = now + 4500;
-      btn.textContent = 'SICHER? NOCHMAL';
+      btn.textContent = 'SICHER? NOCHMAL KLICKEN';
       logEl.textContent = 'Werkseinstellung scharf: Innerhalb von 4s erneut klicken zum expliziten Reset.';
       setTimeout(() => { if (Date.now() > resetArmedUntil) btn.textContent = 'WERKSEINSTELLUNG'; }, 4600);
       return;
     }
     resetArmedUntil = 0;
     btn.textContent = 'WERKSEINSTELLUNG';
-    await pushSetting({ resetDefaults: true, cs2ExtraTick: 1, cs2KillRagdolls: 1 }, 'Factory-Reset (Tick 1, Ragdolls 1)');
+    await pushSetting({ resetDefaults: true }, 'Expliziter Factory-Reset (MID 393k / GameMode LOW 98304 / ULTIMATE 999Hz)');
   });
 
   window.addEventListener('leeted:settings-updated', (ev) => syncSettingsUI(ev.detail));
@@ -788,8 +1178,9 @@
     const gmRt = curSettings.gameModeRatePreset || 'LOW';
     logEl.textContent = `GAME MODE + CS2 (730) startet · Rate drosselt auf ${gmRt}...`;
     document.getElementById('gmShellState').textContent = 'EXPLORER BEENDET';
-    if (window.leeted && window.leeted.gameMode) window.leeted.gameMode(true, true);
-    else {
+    if (window.leeted && window.leeted.gameMode) {
+      window.leeted.gameMode(true, true);
+    } else {
       try {
         await fetch(`${API_BASE}/api/gamemode`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ active: true, withCs2: true }) });
         setTimeout(loadStatus, 1800);
@@ -800,7 +1191,9 @@
     if (window.leeted && window.leeted.run) {
       window.leeted.run('npi_open');
       logEl.textContent = 'NVIDIA Profile Inspector (BIG Clan / 999 FPS) geoeffnet.';
-    } else runAction('npi_open', 'NVIDIA Profile Inspector (BIG Clan / 999 FPS) gestartet.');
+    } else {
+      runAction('npi_open', 'NVIDIA Profile Inspector (BIG Clan / 999 FPS) gestartet.');
+    }
   });
   document.getElementById('btnGmMinimize').addEventListener('click', () => {
     if (window.leeted && window.leeted.minimizeGameMode) window.leeted.minimizeGameMode();
@@ -824,131 +1217,21 @@
     else window.location.href = './taktik.html';
   });
   document.getElementById('btnGmWeb').addEventListener('click', () => {
-    if (window.leeted && window.leeted.openLeetermWeb) { window.leeted.openLeetermWeb('/'); logEl.textContent = 'LEETERM[TUI]™ (:1337) geoeffnet.'; }
+    if (window.leeted && window.leeted.openLeetermWeb) { window.leeted.openLeetermWeb('/'); logEl.textContent = 'LEETERM[WEB]™* (:1337) geoeffnet.'; }
     else window.location.href = './index.html';
   });
-
-  // Quick-Backup via /api/backups
-  async function triggerQuickBackup(payload, label) {
-    logEl.textContent = `Backup wird erstellt: ${label}...`;
-    try {
-      const r = await fetch(`${API_BASE}/api/backups`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-      const j = await r.json();
-      if (j && j.ok) {
-        logEl.textContent = `✓ Backup OK (${label}) -> ${j.latestSnapshot || j.baseDir || 'Dokumente\\LEETED_BACKUPS'}`;
-        return;
-      }
-      logEl.textContent = `× ${j.error || 'Backup-Endpunkt nicht verfuegbar'}`;
-    } catch (_) {
-      logEl.textContent = '× Server :1337 offline — nutze GameFeeling_Backup_Restore.bat in Dokumente\\LEETED_BACKUPS.';
-    }
-  }
-  document.querySelectorAll('[data-bk-mode]').forEach((b) => b.addEventListener('click', () => triggerQuickBackup({ mode: b.getAttribute('data-bk-mode') }, b.textContent.trim())));
-  document.querySelectorAll('[data-bk-area]').forEach((b) => b.addEventListener('click', () => triggerQuickBackup({ mode: 'backup_area', areas: b.getAttribute('data-bk-area') }, b.textContent.trim())));
-
-  // CS2 Feature Toggles Modal
-  function renderCfgFeatureList() {
-    const host = document.getElementById('cfgFeatureList');
-    if (!host) return;
-    host.innerHTML = cfgSchema.map((grp) => {
-      const btns = grp.values.map((v) => `<button type="button" class="${String(grp.val) === String(v) ? 'on' : ''}" data-cfg-opt="${esc(grp.optKey)}" data-cfg-val="${esc(v)}">${esc((grp.labels && grp.labels[v]) || v)}</button>`).join('');
-      const subs = (grp.subs || []).length
-        ? `<div class="feat-sub-list">${grp.subs.map((sub) => {
-            const sb = sub.values.map((v) => `<button type="button" class="${String(sub.val) === String(v) ? 'on' : ''}" data-cfg-opt="${esc(sub.optKey)}" data-cfg-val="${esc(v)}">${esc((sub.labels && sub.labels[v]) || v)}</button>`).join('');
-            return `<div class="feat-sub-row"><span>▸ ${esc(sub.label)}</span><div class="tui-seg">${sb}</div></div>`;
-          }).join('')}</div>`
-        : '';
-      return `<div class="feat-card"><div class="feat-head"><div style="font-weight:800;font-size:12px;">${esc(grp.titleDe)}</div><div class="tui-seg">${btns}</div></div>${subs}</div>`;
-    }).join('');
-    host.querySelectorAll('[data-cfg-opt]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const k = btn.getAttribute('data-cfg-opt');
-        const v = btn.getAttribute('data-cfg-val');
-        for (const grp of cfgSchema) {
-          if (grp.optKey === k) grp.val = v;
-          for (const sub of (grp.subs || [])) if (sub.optKey === k) sub.val = v;
-        }
-        renderCfgFeatureList();
-      });
-    });
-  }
-  async function openCfgModal() {
-    document.getElementById('csFeatureModal').classList.add('open');
-    try {
-      const saved = JSON.parse(localStorage.getItem(CFG_OPTS_LS_KEY) || 'null');
-      if (saved) {
-        for (const grp of cfgSchema) {
-          if (saved[grp.optKey] !== undefined) grp.val = String(saved[grp.optKey]);
-          for (const sub of (grp.subs || [])) if (saved[sub.optKey] !== undefined) sub.val = String(saved[sub.optKey]);
-        }
-      }
-    } catch (_) {}
-    try {
-      const r = await fetch(`${API_BASE}/api/cfg-options`, { cache: 'no-store' });
-      if (r.ok) {
-        const j = await r.json();
-        if (j && j.options) {
-          for (const grp of cfgSchema) {
-            if (j.options[grp.optKey] !== undefined) grp.val = String(j.options[grp.optKey]);
-            for (const sub of (grp.subs || [])) if (j.options[sub.optKey] !== undefined) sub.val = String(j.options[sub.optKey]);
-          }
-          document.getElementById('cfgOptionsSource').textContent = 'LIVE: /api/cfg-options';
-        }
-      }
-    } catch (_) {
-      document.getElementById('cfgOptionsSource').textContent = 'OFFLINE SCHEMA (localStorage)';
-    }
-    renderCfgFeatureList();
-  }
-  const closeCfgModal = () => document.getElementById('csFeatureModal').classList.remove('open');
-  document.getElementById('btnGmCfgModal').addEventListener('click', openCfgModal);
-  document.getElementById('btnGmToolsCfg').addEventListener('click', openCfgModal);
-  document.getElementById('btnCloseCfgModal').addEventListener('click', closeCfgModal);
-  document.getElementById('btnCancelCfgModal').addEventListener('click', closeCfgModal);
-  document.getElementById('btnCfgAllNew').addEventListener('click', () => {
-    for (const grp of cfgSchema) {
-      grp.val = grp.optKey === 'opt_extra_tick' ? '1' : '1';
-      for (const sub of (grp.subs || [])) sub.val = '1';
-    }
-    renderCfgFeatureList();
-  });
-  document.getElementById('btnCfgAllOld').addEventListener('click', () => {
-    for (const grp of cfgSchema) {
-      grp.val = '0';
-      for (const sub of (grp.subs || [])) sub.val = '0';
-    }
-    renderCfgFeatureList();
-  });
-  document.getElementById('btnSaveCfgOptions').addEventListener('click', async () => {
-    const options = {};
-    for (const grp of cfgSchema) {
-      options[grp.optKey] = String(grp.val);
-      for (const sub of (grp.subs || [])) options[sub.optKey] = String(sub.val);
-    }
-    try { localStorage.setItem(CFG_OPTS_LS_KEY, JSON.stringify(options)); } catch (_) {}
-    try {
-      const r = await fetch(`${API_BASE}/api/cfg-options`, {
-        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ options })
-      });
-      if (r.ok) {
-        document.getElementById('cfgSaveNotice').textContent = 'Gespeichert — im Spiel [EINFG] fuer Live-Refresh druecken';
-        logEl.textContent = 'CS2 Funktionen gespeichert — im Spiel [EINFG] fuer Live-Refresh druecken.';
-        return;
-      }
-    } catch (_) {}
-    document.getElementById('cfgSaveNotice').textContent = 'Lokal gespeichert — im Spiel [EINFG] fuer Live-Refresh druecken';
+  document.getElementById('btnGmHandbook').addEventListener('click', () => {
+    if (window.leeted && window.leeted.openLeetermWeb) { window.leeted.openLeetermWeb('/handbooks/LEETED-Config-Manager-Handbuch-v1.01.1_19.pdf'); logEl.textContent = 'Handbuch v1.01.1_19 (65 S.) geoeffnet.'; }
+    else window.open(`${API_BASE}/handbooks/LEETED-Config-Manager-Handbuch-v1.01.1_19.pdf`, '_blank');
   });
 
   document.getElementById('btnStartGameMode').addEventListener('click', async () => {
     const gmRt = curSettings.gameModeRatePreset || 'LOW';
     logEl.textContent = `GAME MODE Isolation aktiv · Rate drosselt automatisch auf ${gmRt} (${RATE_VAL_MAP[gmRt] || 98304})...`;
     document.getElementById('gmShellState').textContent = 'EXPLORER BEENDET';
-    if (window.leeted && window.leeted.gameMode) window.leeted.gameMode(true, false);
-    else {
+    if (window.leeted && window.leeted.gameMode) {
+      window.leeted.gameMode(true, false);
+    } else {
       try {
         await fetch(`${API_BASE}/api/gamemode`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ active: true }) });
         setTimeout(loadStatus, 1800);
@@ -960,8 +1243,9 @@
     allowExit = true;
     logEl.textContent = 'GAME MODE beendet · Rate & Windows Explorer werden wiederhergestellt...';
     document.getElementById('gmShellState').textContent = 'WHITELIST BEREIT';
-    if (window.leeted && window.leeted.gameMode) window.leeted.gameMode(false, false);
-    else {
+    if (window.leeted && window.leeted.gameMode) {
+      window.leeted.gameMode(false, false);
+    } else {
       try {
         await fetch(`${API_BASE}/api/gamemode`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ active: false }) });
         setTimeout(loadStatus, 1800);
@@ -969,7 +1253,7 @@
     }
   });
 
-  // Bilingual & M4A1-S Click Audio
+  // DkZ_LEETED v4.0 Language (DE / EN) & M4A1-S Click Audio + Animated CS2 Pro-Gaming Canvas
   let gmLang = localStorage.getItem('dkz-leeted-lang') || 'de';
   let gmSoundOn = localStorage.getItem('leeted-snd') !== '0';
   let gmAc = null;
@@ -993,9 +1277,9 @@
 
   const GM_I18N = {
     de: {
-      brandSub: 'LΞΞ7ΞÐ™ | Eine DkZ™ Entwicklung · 0-Overflow TUI',
-      h1Title: 'LΞΞ7ΞÐ™ TUICSS COMPACT GAME MODE HUD',
-      leadHtml: 'Kompaktes BIOS/TUI-Overlay fuer CS2 R14 PRO: Explorer &amp; Bloat-Isolation, Windows-AFD/CS2 Rate (inkl. GameMode <code>LOW 98304</code>), CS2 Extra Tick (<code>1</code> STD) &amp; Kill-Ragdolls (<code>1</code> EIN), Setup-Profile, Quick-Backup &amp; Reboot-Persistenz.',
+      brandSub: 'LΞΞ7ΞÐ™ | Eine DkZ™ Entwicklung.',
+      h1Title: 'LΞΞ7ΞÐ™ MODULAR PRO-GAMING OVERLAY',
+      leadHtml: 'Modulares 12-Spalten Layout-Geruest fuer CS2 R14 PRO: Explorer &amp; Bloat-Isolation, live einstellbare Windows-AFD/CS2 Rate (inkl. GameMode <code>LOW 98304</code> Drosselung), benannte Setup-Profile und dauerhafte Reboot-Persistenz ohne unerwarteten Reset. Druecke <b>[ESC]</b> fuer <b>LEETERM[DEV-CMD]</b>.',
       tileShell: 'DESKTOP SHELL', tileVideo: 'VIDEO & NVIDIA', tileRate: 'WINDOWS / CS2 RATE', tileFreq: 'FREQUENZ / KERNEL',
       lblLiveRate: '// AKTIVE WINDOWS AFD & CS2 RATE (REBOOT-PERSISTENT)',
       lblGmRate: '// ZIEL-RATE BEI GAMEMODE-START (AUF LOW DROSSELBAR)',
@@ -1003,9 +1287,9 @@
       sndOn: 'TON · AN', sndOff: 'TON · AUS'
     },
     en: {
-      brandSub: 'LΞΞ7ΞÐ™ | Engineered by DkZ™ · 0-Overflow TUI',
-      h1Title: 'LΞΞ7ΞÐ™ TUICSS COMPACT GAME MODE HUD',
-      leadHtml: 'Compact BIOS/TUI overlay for CS2 R14 PRO: Explorer &amp; bloat isolation, Windows AFD &amp; CS2 rate throttle (incl. GameMode <code>LOW 98304</code>), CS2 Extra Tick (<code>1</code> STD) &amp; Kill-Ragdolls (<code>1</code> ON), setup profiles, quick backup &amp; reboot persistence.',
+      brandSub: 'LΞΞ7ΞÐ™ | Engineered by DkZ™.',
+      h1Title: 'LΞΞ7ΞÐ™ MODULAR PRO-GAMING OVERLAY',
+      leadHtml: 'Modular 12-col layout shell for CS2 R14 PRO: Explorer &amp; bloat isolation, live Windows AFD &amp; CS2 rate throttle (incl. GameMode <code>LOW 98304</code>), named setup profiles, and persistent reboot storage without forced reset. Press <b>[ESC]</b> for <b>LEETERM[DEV-CMD]</b>.',
       tileShell: 'DESKTOP SHELL', tileVideo: 'VIDEO & NVIDIA', tileRate: 'WINDOWS / CS2 RATE', tileFreq: 'FREQUENCY / KERNEL',
       lblLiveRate: '// ACTIVE WINDOWS AFD & CS2 RATE (REBOOT-PERSISTENT)',
       lblGmRate: '// GAMEMODE TARGET RATE (THROTTLE TO LOW)',
@@ -1025,7 +1309,10 @@
     });
     document.getElementById('btnStartGameMode').textContent = d.btnStart;
     document.getElementById('btnExitGameMode').textContent = d.btnExit;
-    document.getElementById('btnGmSound').textContent = gmSoundOn ? d.sndOn : d.sndOff;
+    const sndEl = document.getElementById('btnGmSound');
+    const sndLbl = sndEl && sndEl.querySelector('.gm-lbl');
+    if (sndLbl) sndLbl.textContent = gmSoundOn ? d.sndOn : d.sndOff;
+    else if (sndEl) sndEl.textContent = gmSoundOn ? d.sndOn : d.sndOff;
     document.querySelectorAll('#gmLangSeg button').forEach((b) => b.classList.toggle('on', b.getAttribute('data-l') === gmLang));
   }
   document.querySelectorAll('#gmLangSeg button').forEach((b) => b.addEventListener('click', () => { gmSfxClick(); applyGmLang(b.getAttribute('data-l')); }));
@@ -1035,10 +1322,10 @@
     applyGmLang(gmLang);
     gmSfxClick();
   });
-  document.querySelectorAll('.tui-button, .tui-seg button').forEach((el) => el.addEventListener('click', gmSfxClick));
+  document.querySelectorAll('.btn, .lt-seg button').forEach((el) => el.addEventListener('click', gmSfxClick));
   applyGmLang(gmLang);
 
-  // CS2 Radar & Vector Canvas
+  // Animierter CS2 Pro-Gaming Radar- & Vektor-Canvas
   (() => {
     const cv = document.getElementById('leeted-pro-bg');
     if (!cv) return;
@@ -1071,14 +1358,106 @@
       }
       ctx.beginPath(); ctx.moveTo(rx, ry); ctx.arc(rx, ry, rmax, t * 0.9, t * 0.9 + 0.55); ctx.closePath();
       ctx.fillStyle = acc + '0.11)'; ctx.fill();
-      if (!reduce) requestAnimationFrame(frame);
+      if (!reduce && !document.hidden) {
+        rafId = requestAnimationFrame(frame);
+      } else {
+        rafId = 0;
+      }
     }
+    let rafId = 0;
     resize();
     window.addEventListener('resize', resize);
-    requestAnimationFrame(frame);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      } else if (!document.hidden && !reduce && !rafId) {
+        rafId = requestAnimationFrame(frame);
+      }
+    });
+    if (!document.hidden) rafId = requestAnimationFrame(frame);
   })();
 
   loadStatus();
+  refreshGmBackups();
+
+  // v1.33.7.009: 4-Stage Progressive Fluid Topbar (1-row, Resolution-/DPI-unabhaengig)
+  (() => {
+    const topbar = document.querySelector('.gm-topbar');
+    const sc = document.getElementById('gmTopScroller');
+    const track = document.getElementById('gmTopTrack');
+    const tip = document.createElement('div');
+    tip.id = 'gmBarTooltip';
+    document.body.appendChild(tip);
+    if (!topbar || !sc || !track) return;
+    function gmEsc(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+    function measureTrack() {
+      let tot = 0, vis = 0;
+      const gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap) || 5;
+      for (const ch of track.children) {
+        if (getComputedStyle(ch).display === 'none') continue;
+        tot += ch.getBoundingClientRect().width; vis++;
+      }
+      return Math.ceil(tot + Math.max(0, vis - 1) * gap + 4);
+    }
+    let raf = 0;
+    function updateBar() {
+      topbar.classList.remove('gm-stage-1', 'gm-stage-2', 'gm-stage-3');
+      track.classList.remove('is-compact-icons');
+      sc.classList.remove('has-overflow');
+      let st = 0;
+      if (measureTrack() > sc.clientWidth - 2) {
+        topbar.classList.add('gm-stage-1');
+        st = 1;
+        if (measureTrack() > sc.clientWidth - 2) {
+          topbar.classList.remove('gm-stage-1');
+          topbar.classList.add('gm-stage-2');
+          track.classList.add('is-compact-icons');
+          st = 2;
+          if (measureTrack() > sc.clientWidth - 1) {
+            topbar.classList.add('gm-stage-3');
+            sc.classList.add('has-overflow');
+            st = 3;
+          }
+        }
+      }
+      topbar.setAttribute('data-bar-stage', String(st));
+    }
+    const sched = () => { if (raf) cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { raf = 0; updateBar(); }); };
+    sc.querySelectorAll('.gm-bar-arrow').forEach((b) => b.addEventListener('click', () => {
+      const dir = Number(b.getAttribute('data-gm-dir')) || 1;
+      track.scrollBy({ left: dir * 160, behavior: 'smooth' });
+    }));
+    track.addEventListener('wheel', (ev) => {
+      if (Math.abs(ev.deltaY) > Math.abs(ev.deltaX) && track.scrollWidth > track.clientWidth + 1) {
+        track.scrollLeft += ev.deltaY;
+        ev.preventDefault();
+      }
+    }, { passive: false });
+    track.querySelectorAll('[data-tip-title]').forEach((el) => {
+      const show = () => {
+        tip.innerHTML = `<b>${gmEsc(el.getAttribute('data-tip-title'))}</b>${gmEsc(el.getAttribute('data-tip-desc'))}`;
+        tip.style.display = 'block';
+        const r = el.getBoundingClientRect();
+        const tr = tip.getBoundingClientRect();
+        tip.style.left = `${Math.max(8, Math.min(window.innerWidth - tr.width - 8, r.left + r.width / 2 - tr.width / 2))}px`;
+        tip.style.top = `${Math.min(window.innerHeight - tr.height - 8, r.bottom + 8)}px`;
+      };
+      el.addEventListener('mouseenter', show);
+      el.addEventListener('focus', show);
+      el.addEventListener('mouseleave', () => { tip.style.display = 'none'; });
+      el.addEventListener('blur', () => { tip.style.display = 'none'; });
+    });
+    if (typeof ResizeObserver === 'function') {
+      const ro = new ResizeObserver(sched);
+      ro.observe(document.documentElement);
+      ro.observe(topbar);
+    }
+    window.addEventListener('resize', sched);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(sched);
+    setTimeout(updateBar, 80);
+    setTimeout(updateBar, 350);
+  })();
 })();
 </script>
 </body>
