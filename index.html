@@ -6,12 +6,12 @@
 <meta name="theme-color" content="#fa1e4e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23060608'/%3E%3Cpath d='M16 14h10v26h22v10H16z' fill='%23fa1e4e'/%3E%3C/svg%3E">
 <link rel="manifest" href="./manifest.json">
-<title>LEETERM[TUI]™ · v1.33.7.010[beta] | LΞΞ7ΞÐ™ R14 PRO TABLET COMPANION</title>
+<title>LEETERM[TUI]™ · v1.33.7.011[beta] | LΞΞ7ΞÐ™ R14 PRO TABLET COMPANION</title>
 <link rel="stylesheet" href="./vendor/tuicss/tuicss-leeted.css">
 <link rel="stylesheet" href="./vendor/gridstack/dkz-gridstack.css">
 <script src="./vendor/gridstack/dkz-gridstack.js"></script>
 <style>
-  /* v1.33.7.010 Tablet GridStack Companion Styles */
+  /* v1.33.7.011 Tablet Live Companion Styles */
   .comp-sync-banner {
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
     gap: 8px; padding: 8px 12px; margin-bottom: 10px;
@@ -23,6 +23,17 @@
   }
   .comp-sync-toast.show { display: block; }
   #tabletCompanionGrid { margin-bottom: 12px; }
+  main.tui-container { padding-bottom: 76px; }
+  .tab-cyc-row { display: flex; align-items: center; gap: 3px; }
+  .tab-cyc-btn {
+    border: 1px solid var(--tui-border-hi); background: var(--tui-win-bg); color: var(--fg-1);
+    font: 800 10px/1 'JetBrains Mono', monospace; height: 24px; min-width: 24px; padding: 0 5px; cursor: pointer;
+  }
+  .tab-cyc-btn:hover { background: var(--accent); color: #060608; }
+  .tab-src-bdg { font-size: 9px; font-weight: 800; padding: 1px 5px; border: 1px solid var(--tui-border); }
+  .tab-src-bdg.rec { color: var(--ok); border-color: var(--ok); }
+  .tab-src-bdg.usr { color: #ffb800; border-color: #ffb800; }
+  .tab-hint { font-size: 9.5px; color: var(--fg-3); line-height: 1.25; }
   .tab-quick-grid {
     display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin-bottom: 10px;
   }
@@ -423,7 +434,7 @@
   <!-- TOP TUI MENUBAR -->
   <header class="tui-menubar" role="navigation" aria-label="TUI Menubar">
     <div class="tui-menubar-left">
-      <div class="tui-brand">■ LΞΞ7ΞÐ™ LEETERM[TUI] v1.33.7.010[beta]</div>
+      <div class="tui-brand">■ LΞΞ7ΞÐ™ LEETERM[TUI] v1.33.7.011[beta]</div>
       <a class="tui-menuitem active" href="#tabletCompanionGrid"><span class="tui-key">[F1]</span> Tablet Hub</a>
       <a class="tui-menuitem" href="./taktik.html" id="topTaktikLink"><span class="tui-key">[F2]</span> Taktik-Board</a>
       <a class="tui-menuitem" href="./gamemode.html" id="topGameModeLink"><span class="tui-key">[F3]</span> GameMode TUI</a>
@@ -460,7 +471,7 @@
           <div class="tui-titlebar-controls"><span class="tui-badge">BASELINE: R14-GOLD-2026-12-12</span> <span>[─][□]</span></div>
         </div>
         <div class="tui-window-inner">
-          <div class="tui-badge pri" id="brandSub">◆ LΞΞ7ΞÐ™ R14 PRO · v1.33.7.010[beta] · TABLET GRIDSTACK COMPANION</div>
+          <div class="tui-badge pri" id="brandSub">◆ LΞΞ7ΞÐ™ R14 PRO · v1.33.7.011[beta] · TABLET LIVE COMPANION</div>
           <p id="heroDesc" style="margin:8px 0 0;font-size:12px;color:var(--fg-2);">
             Echtzeit-Telemetrie fuer Partner, Investoren und Pro-Teams: Source 2 R14 PRO Sub-Tick Config-Matrix (0.00ms SDL), kalibrierte Netzwerk-Pipeline (MTU 1460 / VPN 1420 · Live-TTL), Reflex/Kontrast-Profile, Backup-Vault und DUCK SEARCH Adressleiste.
           </p>
@@ -515,7 +526,7 @@
       </article>
     </section>
 
-    <!-- v1.33.7.010 TABLET & SMARTPHONE GRIDSTACK COMPANION HUB -->
+    <!-- v1.33.7.011 TABLET & SMARTPHONE LIVE COMPANION HUB -->
     <div class="comp-sync-banner" id="tabletSyncBanner">
       <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
         <span class="tui-badge ok">TABLET LIVE HUB</span>
@@ -526,12 +537,12 @@
         <a class="tui-button sm" href="#gsSens">3-Stufen Sens</a>
         <a class="tui-button sm" href="#gsLaunchMask">Startparameter</a>
         <a class="tui-button sm" href="#gsTaktikPicker">Taktik &amp; Picker</a>
-        <button type="button" class="tui-button pri sm" id="btnTabGridEdit">GRID EDIT</button>
+        <button type="button" class="tui-button pri sm" id="btnTabGridEdit">LAYOUT EDIT</button>
         <button type="button" class="tui-button sm" id="btnTabGridReset">Reset</button>
       </div>
     </div>
 
-    <section id="tabletCompanionGrid" class="dkz-gs-grid" aria-label="Tablet GridStack Companion Hub">
+    <section id="tabletCompanionGrid" class="dkz-gs-grid" aria-label="Tablet Live Companion Hub">
       <!-- WIDGET A: LIVE CROSSHAIR SWITCHER & 5-ZUSTANDS-BOARD -->
       <article id="gsCrosshairs" class="dkz-gs-item tui-window tui-window-accent" data-gs-id="tab-crosshairs" data-gs-w="12" style="--gs-w:12">
         <div class="dkz-gs-bar">
@@ -572,8 +583,13 @@
               <input type="checkbox" id="tabSensMasterChk" checked>
               <b>3-STUFEN SENS GESAMT AN/AUS</b>
             </label>
-            <button type="button" class="tui-button ok solid sm" id="btnTabSensSave">✓ Sens live syncen</button>
+            <label class="tab-flag-chk" style="border-color:var(--ok);">
+              <input type="checkbox" id="tabM4HoldChk" checked>
+              <b>MOUSE4 180° HOLD ZURÜCK ★</b>
+            </label>
+            <button type="button" class="tui-button ok solid sm" id="btnTabSensSave">✓ Sens + MOUSE4 syncen</button>
           </div>
+          <div class="tab-hint" style="margin-bottom:6px;">[i] ◀/▶ blättert Presets vor &amp; zurück · Jede eigene Zahl wird sofort übernommen &amp; berechnet MOUSE4 ±180° neu · Ingame [F12] / [ROLLEN] · LOOK+ nur auf Granaten/C4/Messer!</div>
           <div class="tab-sens-grid" id="tabSensGrid"></div>
           <div class="comp-sync-toast" id="tabSensToast"></div>
         </div>
@@ -590,12 +606,30 @@
           </span>
         </div>
         <div class="tui-window-inner">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
+            <span class="lbl-tui" style="margin:0;">MAUSFIX, RAW-INPUT &amp; PRO-FLAGS</span>
+            <button type="button" class="tui-button ok sm" id="btnTabMouseFix3">[ 🖱 3× MOUSEFIX + RAWINPUT ]</button>
+          </div>
           <div class="tab-mask-flags" id="tabLaunchFlags">
+            <label class="tab-flag-chk" title="Windows-Mausbeschleunigung AUS"><input type="checkbox" data-lflag="-noforcemaccel"> -noforcemaccel</label>
+            <label class="tab-flag-chk" title="Windows-Thresholds AUS"><input type="checkbox" data-lflag="-noforcemparms"> -noforcemparms</label>
+            <label class="tab-flag-chk" title="Windows-Speed-Skalierung AUS"><input type="checkbox" data-lflag="-noforcemspd"> -noforcemspd</label>
+            <label class="tab-flag-chk" title="Raw Input/Output 1:1"><input type="checkbox" data-lflag="+m_rawinput 1"> +m_rawinput 1</label>
+            <label class="tab-flag-chk"><input type="checkbox" data-lflag="-nojoy"> -nojoy</label>
             <label class="tab-flag-chk"><input type="checkbox" data-lflag="-high" checked> -high</label>
             <label class="tab-flag-chk"><input type="checkbox" data-lflag="-novid" checked> -novid</label>
             <label class="tab-flag-chk"><input type="checkbox" data-lflag="-noreflex"> -noreflex</label>
+            <label class="tab-flag-chk"><input type="checkbox" data-lflag="-console"> -console</label>
+            <label class="tab-flag-chk"><input type="checkbox" data-lflag="-softparticlesdefaultoff"> -softparticlesdefaultoff</label>
+            <label class="tab-flag-chk"><input type="checkbox" data-lflag="-limitvsconst"> -limitvsconst</label>
+            <label class="tab-flag-chk"><input type="checkbox" data-lflag="+cl_forcepreload 1"> +cl_forcepreload 1</label>
+            <label class="tab-flag-chk"><input type="checkbox" data-lflag="+engine_low_latency_sleep_after_client_tick 1"> +low_latency_sleep 1</label>
+            <label class="tab-flag-chk"><input type="checkbox" data-lflag="-fullscreen"> -fullscreen</label>
+            <label class="tab-flag-chk"><input type="checkbox" data-lflag="-noborder"> -noborder</label>
+            <label class="tab-flag-chk"><input type="checkbox" data-lflag="-d3d9ex"> -d3d9ex</label>
             <label class="tab-flag-chk"><input type="checkbox" data-lflag="-vulkan"> -vulkan</label>
-            <label class="tab-flag-chk"><input type="checkbox" data-lflag="-nojoy"> -nojoy</label>
+            <label class="tab-flag-chk"><input type="checkbox" data-lflag="-nohltv"> -nohltv</label>
+            <label class="tab-flag-chk"><input type="checkbox" data-lflag="-sdlaudiodriver wasapi"> -sdlaudiodriver wasapi</label>
             <label class="tab-flag-chk"><input type="checkbox" data-lflag="-allow_third_party_software"> -allow_third_party</label>
           </div>
           <div class="ctrl-2" style="margin-bottom:8px;">
@@ -978,7 +1012,7 @@
   <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:8px;border-bottom:2px solid var(--tui-border-hi);">
     <div>
       <div style="font-size:14px;font-weight:800;">LΞΞ7ΞÐ™ · LEETERM[TUI]</div>
-      <div style="font-size:10px;color:var(--fg-3);">NAVIGATION &amp; PRO TOOLS · v1.33.7.010</div>
+      <div style="font-size:10px;color:var(--fg-3);">NAVIGATION &amp; PRO TOOLS · v1.33.7.011</div>
     </div>
     <button type="button" class="tui-button sm" id="btnHamClose">×</button>
   </div>
@@ -1014,7 +1048,7 @@
 <!-- BOTTOM TUI STATUSBAR -->
 <footer class="tui-statusbar">
   <span class="tag">LΞΞ7ΞÐ™ LIVE</span>
-  <span class="run" id="tickerTxt">◆ LΞΞ7ΞÐ™ · LEETERM[TUI]™ v1.33.7.010[beta] · [F12 / ROLLEN] TABLET LIVE-SYNC · [ESC] CMD KONSOLE · [F4] CS2 FUNKTIONEN · DUCK SEARCH</span>
+  <span class="run" id="tickerTxt">◆ LΞΞ7ΞÐ™ · LEETERM[TUI]™ v1.33.7.011[beta] · LOOK+ NUR GRANATEN/C4/MESSER · MOUSE4 180° HOLD · [F12 / ROLLEN] LIVE-SYNC · ◀/▶ CROSSHAIRS &amp; SENS</span>
   <button type="button" class="tui-button sm" id="btnToggleDuckBar">DUCK SEARCH</button>
 </footer>
 
@@ -2271,7 +2305,7 @@
   refreshStatus();
 
   // =========================================================================
-  // v1.33.7.010[beta]: TABLET GRIDSTACK COMPANION HUB LOGIC
+  // v1.33.7.011[beta]: TABLET LIVE COMPANION HUB LOGIC
   // =========================================================================
   const TAB_CH_KEYS = ['normal', 'attax', 'postshot', 'space', 'knife'];
   const TAB_CH_LABELS = {
@@ -2298,6 +2332,7 @@
   };
   let tabSens = {
     masterEnabled: true,
+    mouse4HoldBack: true,
     aspect: '4:3',
     stages: {
       normal: { val: 0.33, enabled: true, label: 'NORMAL (Basis)' },
@@ -2306,6 +2341,32 @@
       knife: { val: 0.21, enabled: true, label: 'MESSER (Knife)' }
     }
   };
+  const TAB_SENS_PRESETS = [0.18, 0.205, 0.21, 0.25, 0.30, 0.33, 0.36, 0.405, 0.41, 0.45, 0.50, 0.66, 0.75, 1.00];
+  const TAB_SENS_REC = { normal: 0.33, shoot: 0.205, space: 0.405, knife: 0.21 };
+  const TAB_CH_REC = {
+    normal: TAB_QUICK_PRESETS[0].cfg,
+    attax: { label: 'ATTAX', enabled: true, style: 1, recoil: 1, dot: 1, t: 1, gap: 18, length: 255, thickness: 1, drawoutline: 2, r: 255, g: 0, b: 0, a: 64, outR: 255, outG: 255, outB: 255, outA: 128 },
+    postshot: TAB_QUICK_PRESETS[1].cfg,
+    space: TAB_QUICK_PRESETS[2].cfg,
+    knife: TAB_QUICK_PRESETS[3].cfg
+  };
+  function tabYaw180(s) { return (180 / (Math.max(0.05, Number(s) || 0.33) * 0.022)).toFixed(2); }
+  function tabChIsRec(k) {
+    const s = tabChSlots[k], r = TAB_CH_REC[k];
+    if (!s || !r) return false;
+    return Number(s.style) === Number(r.style) && Number(s.dot) === Number(r.dot) && Number(s.t) === Number(r.t) &&
+      Number(s.gap) === Number(r.gap) && Number(s.length) === Number(r.length) &&
+      Number(s.r) === Number(r.r) && Number(s.g) === Number(r.g) && Number(s.b) === Number(r.b);
+  }
+  function tabChCycle(k, dir) {
+    const all = [TAB_CH_REC.attax, ...TAB_QUICK_PRESETS.map((p) => p.cfg)];
+    const s = tabChSlots[k];
+    let idx = all.findIndex((p) => Number(p.style) === Number(s.style) && Number(p.gap) === Number(s.gap) && Number(p.r) === Number(s.r) && Number(p.g) === Number(s.g) && Number(p.b) === Number(s.b) && Number(p.t) === Number(s.t));
+    if (idx < 0) idx = 0;
+    const nxt = all[(idx + dir + all.length) % all.length];
+    tabChSlots[k] = { ...nxt, enabled: s.enabled !== false };
+    renderTabCrosshairs();
+  }
   let tabSpRegions = [];
   let tabSpSelected = new Set(['fra', 'vie', 'ams']);
 
@@ -2390,12 +2451,20 @@
       const s = tabChSlots[k];
       const hex = '#' + [s.r, s.g, s.b].map((n) => Math.max(0, Math.min(255, Math.round(n || 0))).toString(16).padStart(2, '0')).join('');
       const isOn = s.enabled !== false;
+      const isRec = tabChIsRec(k);
       return `<div class="tab-ch-card ${isOn ? '' : 'off'}" data-tch="${k}">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;">
           <b style="font-size:10.5px;">${esc(TAB_CH_LABELS[k])}</b>
           <label class="tab-flag-chk" style="padding:2px 5px;font-size:9.5px;border-color:${isOn ? 'var(--ok)' : 'var(--tui-border)'};">
             <input type="checkbox" data-tch-en="${k}" ${isOn ? 'checked' : ''}> ${isOn ? 'AN' : 'AUS'}
           </label>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;">
+          <span class="tab-src-bdg ${isRec ? 'rec' : 'usr'}">${isRec ? '★ PRO-STD' : '✎ EIGENE'}</span>
+          <div class="tab-cyc-row">
+            <button type="button" class="tab-cyc-btn" data-tch-cyc="${k}" data-dir="-1" title="Zurück">◀</button>
+            <button type="button" class="tab-cyc-btn" data-tch-cyc="${k}" data-dir="1" title="Vorwärts">▶</button>
+          </div>
         </div>
         <canvas class="tab-ch-cv" id="tabChCv_${k}"></canvas>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;font-size:10px;">
@@ -2415,6 +2484,9 @@
       if (!card) return;
       card.querySelector(`[data-tch-en="${k}"]`).addEventListener('change', (e) => {
         tabChSlots[k].enabled = e.target.checked; renderTabCrosshairs();
+      });
+      card.querySelectorAll(`[data-tch-cyc="${k}"]`).forEach((btn) => {
+        btn.addEventListener('click', () => tabChCycle(k, Number(btn.getAttribute('data-dir')) || 1));
       });
       card.querySelector(`[data-tch-t="${k}"]`).addEventListener('change', (e) => {
         tabChSlots[k].t = e.target.checked ? 1 : 0; drawTabCrosshair(document.getElementById(`tabChCv_${k}`), tabChSlots[k]);
@@ -2468,11 +2540,15 @@
   function renderTabSens() {
     const mChk = document.getElementById('tabSensMasterChk');
     if (mChk) mChk.checked = tabSens.masterEnabled !== false;
+    const hChk = document.getElementById('tabM4HoldChk');
+    if (hChk) hChk.checked = tabSens.mouse4HoldBack !== false;
     const host = document.getElementById('tabSensGrid');
     if (!host) return;
     host.innerHTML = ['normal', 'shoot', 'space', 'knife'].map((k) => {
       const st = tabSens.stages[k];
       const on = tabSens.masterEnabled !== false && st.enabled !== false;
+      const curVal = Number(st.val);
+      const isRec = Math.abs(curVal - TAB_SENS_REC[k]) < 0.0005;
       return `<div class="tab-sens-card ${on ? '' : 'off'}">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;">
           <b style="font-size:10.5px;">${esc(st.label)}</b>
@@ -2480,10 +2556,16 @@
             <input type="checkbox" data-ts-en="${k}" ${st.enabled !== false ? 'checked' : ''} ${k === 'normal' ? 'disabled' : ''}> ${st.enabled !== false ? 'AN' : 'AUS'}
           </label>
         </div>
-        <div style="display:flex;gap:4px;align-items:center;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;">
+          <span class="tab-src-bdg ${isRec ? 'rec' : 'usr'}">${isRec ? '★ ' + TAB_SENS_REC[k] : '✎ EIGENE'}</span>
+          <span class="tab-hint" style="color:var(--info);">M4 ±${tabYaw180(on ? curVal : tabSens.stages.normal.val)}</span>
+        </div>
+        <div style="display:flex;gap:3px;align-items:center;">
+          <button type="button" class="tab-cyc-btn" data-ts-cyc="${k}" data-dir="-1" title="Preset zurück">◀</button>
           <button type="button" class="tui-button sm" data-ts-step="${k}" data-d="-0.005">−</button>
           <input type="number" class="tui-input" step="0.005" min="0.05" max="5" data-ts-val="${k}" value="${st.val}" style="text-align:center;flex:1;">
           <button type="button" class="tui-button sm" data-ts-step="${k}" data-d="0.005">+</button>
+          <button type="button" class="tab-cyc-btn" data-ts-cyc="${k}" data-dir="1" title="Preset vorwärts">▶</button>
         </div>
         <input type="range" min="0.1" max="1.2" step="0.005" data-ts-rng="${k}" value="${Math.min(1.2, Math.max(0.1, st.val))}">
       </div>`;
@@ -2493,12 +2575,28 @@
       if (en && k !== 'normal') en.addEventListener('change', (e) => { tabSens.stages[k].enabled = e.target.checked; renderTabSens(); });
       const valInp = host.querySelector(`[data-ts-val="${k}"]`);
       const rngInp = host.querySelector(`[data-ts-rng="${k}"]`);
-      valInp.addEventListener('change', (e) => { tabSens.stages[k].val = Number(e.target.value) || tabSens.stages[k].val; rngInp.value = tabSens.stages[k].val; });
+      valInp.addEventListener('change', (e) => { tabSens.stages[k].val = Number(e.target.value) || tabSens.stages[k].val; renderTabSens(); });
       rngInp.addEventListener('input', (e) => { tabSens.stages[k].val = Number(e.target.value); valInp.value = tabSens.stages[k].val; });
       host.querySelectorAll(`[data-ts-step="${k}"]`).forEach((b) => {
         b.addEventListener('click', () => {
           const next = Math.max(0.05, Math.min(5, Math.round((Number(tabSens.stages[k].val) + Number(b.getAttribute('data-d'))) * 1000) / 1000));
-          tabSens.stages[k].val = next; valInp.value = next; rngInp.value = Math.min(1.2, next);
+          tabSens.stages[k].val = next; renderTabSens();
+        });
+      });
+      host.querySelectorAll(`[data-ts-cyc="${k}"]`).forEach((b) => {
+        b.addEventListener('click', () => {
+          const dir = Number(b.getAttribute('data-dir')) || 1;
+          const cur = Number(tabSens.stages[k].val);
+          let idx = TAB_SENS_PRESETS.findIndex((p) => Math.abs(p - cur) < 0.0005);
+          if (idx < 0) {
+            const gt = TAB_SENS_PRESETS.findIndex((p) => p > cur);
+            if (gt < 0) idx = TAB_SENS_PRESETS.length - 1;
+            else idx = dir < 0 ? Math.max(0, gt - 1) : Math.max(0, gt);
+            tabSens.stages[k].val = TAB_SENS_PRESETS[idx];
+          } else {
+            tabSens.stages[k].val = TAB_SENS_PRESETS[(idx + dir + TAB_SENS_PRESETS.length) % TAB_SENS_PRESETS.length];
+          }
+          renderTabSens();
         });
       });
     });
@@ -2509,7 +2607,7 @@
       const r = await fetch(`${API_BASE}/api/sens-profiles`, { cache: 'no-store' });
       if (r.ok) {
         const j = await r.json();
-        if (j && j.stages) tabSens = { masterEnabled: j.masterEnabled !== false, aspect: j.aspect || '4:3', stages: j.stages };
+        if (j && j.stages) tabSens = { masterEnabled: j.masterEnabled !== false, mouse4HoldBack: j.mouse4HoldBack !== false, aspect: j.aspect || '4:3', stages: j.stages };
       }
     } catch (_) {}
     renderTabSens();
@@ -2529,18 +2627,41 @@
     } catch (_) { flashBanner('tabSensToast', 'Sens-Sync fehlgeschlagen (:1337 offline?)'); }
   }
 
+  const TAB_MOUSEFIX3_FLAGS = ['-noforcemaccel', '-noforcemparms', '-noforcemspd', '+m_rawinput 1'];
+  function escTabRx(fl) {
+    return String(fl).replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+');
+  }
+  function hasTabFlag(str, fl) {
+    return new RegExp(`(?:^|\\s)${escTabRx(fl)}(?=\\s|$)`, 'i').test(String(str || ''));
+  }
+  function stripTabFlag(str, fl) {
+    return String(str || '').replace(new RegExp(`(?:^|\\s)${escTabRx(fl)}(?=\\s|$)`, 'gi'), ' ').replace(/\s+/g, ' ').trim();
+  }
   function assembleTabLaunchString() {
+    let extra = document.getElementById('tabLaunchPreview').value || '';
+    extra = extra.replace(/(?:^|\s)-threads\s+\d+(?=\s|$)/gi, ' ')
+                 .replace(/(?:^|\s)-freq\s+\d+(?=\s|$)/gi, ' ')
+                 .replace(/(?:^|\s)\+fps_max\s+\d+(?=\s|$)/gi, ' ')
+                 .replace(/(?:^|\s)\+exec\s+[^\s]+(?=\s|$)/gi, ' ');
     const parts = [];
     document.querySelectorAll('#tabLaunchFlags input[data-lflag]').forEach((chk) => {
-      if (chk.checked) parts.push(chk.getAttribute('data-lflag'));
+      const fl = chk.getAttribute('data-lflag');
+      extra = stripTabFlag(extra, fl);
+      if (chk.checked) parts.push(fl);
     });
     const thr = document.getElementById('tabLaunchThreads').value;
     const fq = document.getElementById('tabLaunchFreq').value;
     const fps = document.getElementById('tabLaunchFps').value;
     const exc = document.getElementById('tabLaunchExec').value;
-    parts.push(`-threads ${thr}`, `-freq ${fq}`, `+fps_max ${fps}`, `+exec ${exc}`);
-    const s = parts.join(' ');
+    const customTail = extra.replace(/\s+/g, ' ').trim();
+    const s = [...parts, `-threads ${thr}`, `-freq ${fq}`, `+fps_max ${fps}`, customTail, `+exec ${exc}`]
+      .filter(Boolean).join(' ').replace(/\s+/g, ' ').trim();
     document.getElementById('tabLaunchPreview').value = s;
+    const mfBtn = document.getElementById('btnTabMouseFix3');
+    if (mfBtn) {
+      const allOn = TAB_MOUSEFIX3_FLAGS.every(f => hasTabFlag(s, f));
+      mfBtn.classList.toggle('solid', allOn);
+    }
     return s;
   }
 
@@ -2548,7 +2669,7 @@
     const v = String(str || '');
     document.querySelectorAll('#tabLaunchFlags input[data-lflag]').forEach((chk) => {
       const fl = chk.getAttribute('data-lflag');
-      chk.checked = new RegExp(`(?:^|\\s)${fl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?=\\s|$)`, 'i').test(v);
+      chk.checked = hasTabFlag(v, fl);
     });
     const mT = v.match(/-threads\s+(\d+)/i);
     if (mT) document.getElementById('tabLaunchThreads').value = mT[1];
@@ -2559,6 +2680,10 @@
     const mE = v.match(/\+exec\s+([^\s]+)/i);
     if (mE) document.getElementById('tabLaunchExec').value = mE[1];
     document.getElementById('tabLaunchPreview').value = v;
+    const mfBtn = document.getElementById('btnTabMouseFix3');
+    if (mfBtn) {
+      mfBtn.classList.toggle('solid', TAB_MOUSEFIX3_FLAGS.every(f => hasTabFlag(v, f)));
+    }
   }
 
   async function loadTabServerPicker(doPing) {
@@ -2596,10 +2721,21 @@
   document.getElementById('btnTabChReload').addEventListener('click', loadTabCrosshairs);
   document.getElementById('btnTabChSave').addEventListener('click', saveTabCrosshairs);
   document.getElementById('tabSensMasterChk').addEventListener('change', (e) => { tabSens.masterEnabled = e.target.checked; renderTabSens(); });
+  document.getElementById('tabM4HoldChk').addEventListener('change', (e) => { tabSens.mouse4HoldBack = e.target.checked; renderTabSens(); });
   document.getElementById('btnTabSensSave').addEventListener('click', saveTabSens);
   document.querySelectorAll('#tabLaunchFlags input, #tabLaunchThreads, #tabLaunchFreq, #tabLaunchFps, #tabLaunchExec').forEach((el) => {
     el.addEventListener('change', assembleTabLaunchString);
   });
+  const btnTabMf3 = document.getElementById('btnTabMouseFix3');
+  if (btnTabMf3) {
+    btnTabMf3.addEventListener('click', () => {
+      const chks = TAB_MOUSEFIX3_FLAGS.map(f => document.querySelector(`#tabLaunchFlags input[data-lflag="${f}"]`)).filter(Boolean);
+      const allOn = chks.every(c => c.checked);
+      chks.forEach(c => { c.checked = !allOn; });
+      assembleTabLaunchString();
+    });
+  }
+  document.getElementById('tabLaunchPreview').addEventListener('input', (e) => syncTabLaunchMaskFromString(e.target.value));
   document.getElementById('btnTabLaunchSave').addEventListener('click', async () => {
     const launchOptions = document.getElementById('tabLaunchPreview').value.trim();
     const targetFreq = Number(document.getElementById('tabLaunchFreq').value) === 143 ? 143 : 999;
@@ -2649,8 +2785,8 @@
       minW: 4, maxW: 12,
       editBtn: document.getElementById('btnTabGridEdit'),
       resetBtn: document.getElementById('btnTabGridReset'),
-      editLabelOn: 'GRID EDIT · AN',
-      editLabelOff: 'GRID EDIT'
+      editLabelOn: 'LAYOUT EDIT · AN',
+      editLabelOff: 'LAYOUT EDIT'
     });
   }
 
