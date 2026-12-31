@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#fa1e4e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23060608'/%3E%3Cpath d='M16 14h10v26h22v10H16z' fill='%23fa1e4e'/%3E%3C/svg%3E">
 <link rel="manifest" href="./manifest.json">
-<title>LEETERM[TUI]™ · v1.33.7.013[beta] | LΞΞ7ΞÐ™ R14 PRO TABLET COMPANION</title>
+<title>LEETERM[TUI]™ · v1.33.7.014[beta] | LΞΞ7ΞÐ™ R14 PRO TABLET COMPANION</title>
 <link rel="stylesheet" href="./vendor/tuicss/tuicss-leeted.css">
 <link rel="stylesheet" href="./vendor/gridstack/dkz-gridstack.css">
 <script src="./vendor/gridstack/dkz-gridstack.js"></script>
@@ -795,7 +795,7 @@
               <button type="button" data-rate="LAN" style="flex:1;">ULTRA · 786k</button>
             </div>
             <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;margin-top:6px;font-size:11px;">
-              <span class="tui-badge ok" id="webAfdReadout">WIN-AFD PARALLEL: 64 KB (65536 B) · TcpWindowSize=65536</span>
+              <span class="tui-badge ok" id="webAfdReadout">WIN-AFD PARALLEL: 32 KB (32768 B) · TcpWindowSize=32768</span>
               <span class="tui-badge pri" id="webRateValBadge">rate 98304</span>
             </div>
           </fieldset>
@@ -1109,7 +1109,7 @@
   const API_BASE = window.location.protocol === 'file:' ? 'http://127.0.0.1:1337' : '';
   const PROFILES_LS_KEY = 'leeted_setup_profiles_v1';
   const CFG_OPTS_LS_KEY = 'leeted_cfg_options_v008';
-  const AFD_MAP = { LOW: 65536, MID: 131072, HIGH: 262144, LAN: 524288 };
+  const AFD_MAP = { LOW: 32768, MID: 131072, HIGH: 262144, LAN: 524288 };
   const RATE_VAL_MAP = { LOW: 98304, MID: 393216, HIGH: 524288, LAN: 786432 };
 
   const DEFAULT_PROFILES = [
@@ -1229,7 +1229,7 @@
     { id: 'CFG-07', cat: 'CFG', key: 'SPACE + 2xSHIFT & ALT+SHIFT', val: 'Freihand Sneak-Toggle', tier: 'R14', desc: 'Dauer-Schleichen bleibt freihand AN; Schuss / next-SPACE / 3. SHIFT = AUS.' },
     { id: 'CFG-08', cat: 'CFG', key: 'cl_net_buffer_ticks & cl_predict_kill_ragdolls', val: 'Tick=1 · Ragdolls=1', tier: 'R14', desc: 'Startup-Standard v1.33.7.008: 1 Extra-Tick Jitter-Schutz + Client Kill-Ragdolls EIN.' },
     { id: 'NET-01', cat: 'NET', key: 'TCP-Optimizer 1:1 & MTU', val: 'Eth=1460 · VPN=1420', tier: 'SYS', desc: 'CTCP CongestionProvider=5, AutoTuning=3, ECN=1, TcpAckFrequency=1, TcpNoDelay=1.' },
-    { id: 'NET-02', cat: 'NET', key: 'Windows AFD / CS2 Rate & GameMode Throttle', val: 'LOW 98k (64KB)..ULTRA 786k (512KB)', tier: 'PRO', desc: 'Synchronisiert AFD DefaultReceive/SendWindow & TcpWindowSize parallel zur CS2 Rate.' },
+    { id: 'NET-02', cat: 'NET', key: 'Windows AFD / CS2 Rate & GameMode Throttle', val: 'LOW 98k (32KB)..ULTRA 786k (512KB)', tier: 'PRO', desc: 'Synchronisiert AFD DefaultReceive/SendWindow & TcpWindowSize parallel zur CS2 Rate.' },
     { id: 'NET-03', cat: 'NET', key: 'Parallel Windows Tick Net-Sync', val: 'AckFreq=1 · ThrottlingIdx=10', tier: 'PRO', desc: 'Schaltet bei Tick 0/1/2 parallel TcpAckFrequency, TcpDelAckTicks & NetworkThrottlingIndex.' },
     { id: 'SYS-01', cat: 'SYS', key: 'NtSetTimerResolution + Standby Purge', val: '0.50 ms', tier: 'PRO', desc: 'NT-Kernel Timer Lock + NtSetSystemInformation Standby-List Purge.' },
     { id: 'SYS-02', cat: 'SYS', key: 'Game-Feeling Backup & Restore Vault', val: 'Dokumente\\LEETED_BACKUPS', tier: 'PRO', desc: 'Snapshots + LATEST + RESTORE_ALL.bat fuer Registry, Netcode, Maus, Game-Feeling & CS2 CFG.' },
@@ -1241,7 +1241,7 @@
 
   const state = {
     theme: localStorage.getItem('leeterm_theme') || 'dark',
-    lang: localStorage.getItem('leeterm_lang') || 'de',
+    lang: localStorage.getItem('dkz-leeted-lang') || localStorage.getItem('leeterm_lang') || 'de',
     cat: 'ALL',
     search: '',
     shareMode: 'lan',
@@ -1258,7 +1258,7 @@
     settings: {
       ratePreset: 'LOW',
       rateValue: 98304,
-      afdWindowBytes: 65536,
+      afdWindowBytes: 32768,
       gameModeRatePreset: 'LOW',
       gameModeAutoThrottle: true,
       targetMtu: 1460,
@@ -1453,6 +1453,7 @@
   function setLang(lang) {
     state.lang = lang === 'en' ? 'en' : 'de';
     localStorage.setItem('leeterm_lang', state.lang);
+    localStorage.setItem('dkz-leeted-lang', state.lang);
     document.querySelectorAll('[data-lang-btn]').forEach((b) => {
       b.classList.toggle('on', b.getAttribute('data-lang-btn') === state.lang);
     });
@@ -1465,6 +1466,9 @@
       heroTitle.textContent = 'LEETERM[TUI]™ · R14 PRO WORKSTATION';
       heroDesc.textContent = 'Echtzeit-Telemetrie fuer Partner, Investoren und Pro-Teams: Source 2 R14 PRO Sub-Tick Config-Matrix (0.00ms SDL), kalibrierte Netzwerk-Pipeline (MTU 1460 / VPN 1420 · Live-TTL), Reflex/Kontrast-Profile, Backup-Vault und DUCK SEARCH Adressleiste.';
     }
+    if (window.DkZFeatureToggles && window.DkZFeatureToggles.setLang) window.DkZFeatureToggles.setLang(state.lang);
+    if (window.DkZLeetermDrawer && window.DkZLeetermDrawer.setLang) window.DkZLeetermDrawer.setLang(state.lang);
+    window.dispatchEvent(new CustomEvent('leeted:lang-changed', { detail: { lang: state.lang } }));
     renderCfgFeatureList();
   }
 
@@ -1481,7 +1485,7 @@
     const tick = Number(s.cs2ExtraTick ?? sys.cs2ExtraTick ?? 1);
     const rag = Number(s.cs2KillRagdolls ?? sys.cs2KillRagdolls ?? 1);
     const rt = s.ratePreset || 'LOW';
-    const afdBytes = s.afdWindowBytes || AFD_MAP[rt] || 65536;
+    const afdBytes = s.afdWindowBytes || AFD_MAP[rt] || 32768;
     const afdKb = Math.round(afdBytes / 1024);
     const tcpAck = tick === 2 ? 'AckFreq=2 / DelAck=1' : 'AckFreq=1 / NoDelay=1';
     const thrIdx = tick === 0 ? '0xFFFFFFFF (OFF)' : '10 (JITTER-SHIELD)';
@@ -1574,7 +1578,7 @@
   function renderLiveState() {
     const s = state.settings;
     const rt = s.ratePreset || 'LOW';
-    const afdBytes = s.afdWindowBytes || AFD_MAP[rt] || 65536;
+    const afdBytes = s.afdWindowBytes || AFD_MAP[rt] || 32768;
     const afdKb = Math.round(afdBytes / 1024);
     const tick = Number(s.cs2ExtraTick ?? 1);
     const rag = Number(s.cs2KillRagdolls ?? 1);
@@ -1725,7 +1729,7 @@
   async function pushSetting(patch, label) {
     if (patch.ratePreset) {
       patch.rateValue = RATE_VAL_MAP[patch.ratePreset] || 98304;
-      patch.afdWindowBytes = AFD_MAP[patch.ratePreset] || 65536;
+      patch.afdWindowBytes = AFD_MAP[patch.ratePreset] || 32768;
     }
     state.settings = { ...state.settings, ...patch };
     renderLiveState();
